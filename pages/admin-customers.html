@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>HOUSEPREDICT 2.0 - Customer Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg-main: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --text-light: #94A3B8;
+      --navy-dark: #0B192C;
+      --cyan-primary: #0284C7;
+      --cyan-tint: #E0F2FE;
+      --border-color: #E2E8F0;
+      --border-subtle: #F1F5F9;
+      --status-green: #10B981;
+      --status-green-bg: #ECFDF5;
+      --status-amber: #F59E0B;
+      --status-amber-bg: #FFFBEB;
+      --status-purple: #8B5CF6;
+      --status-purple-bg: #F5F3FF;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-pill: 9999px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, .stat-num, .brand-logo {
+      font-family: 'Plus Jakarta Sans', var(--font-sans);
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: transparent; }
+
+    /* Layout */
+    .app-container { display: flex; flex-direction: column; min-height: 100vh; }
+    .dashboard-layout {
+      display: flex;
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 24px 20px;
+      gap: 28px;
+    }
+    .admin-sidebar { width: 240px; flex-shrink: 0; }
+    .admin-main { flex: 1; min-width: 0; }
+    @media (max-width: 1024px) {
+      .dashboard-layout { flex-direction: column; padding: 16px; }
+      .admin-sidebar { width: 100%; }
+    }
+
+    /* Cards & Badges */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      border-radius: var(--radius-pill);
+      line-height: 1;
+    }
+    .badge-cyan { background: var(--cyan-tint); color: #0369A1; }
+    .badge-green { background: var(--status-green-bg); color: #047857; }
+    .badge-amber { background: var(--status-amber-bg); color: #B45309; }
+    .badge-purple { background: var(--status-purple-bg); color: #6D28D9; }
+
+    /* Buttons */
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 16px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: #FFFFFF;
+      color: var(--text-main);
+      transition: all 0.15s ease;
+      gap: 6px;
+    }
+    .btn-action:hover { background: #F8FAFC; border-color: #CBD5E1; }
+    .btn-primary {
+      background: var(--navy-dark);
+      color: #FFFFFF;
+      border: 1px solid var(--navy-dark);
+    }
+    .btn-primary:hover { background: #1E293B; border-color: #1E293B; }
+
+    .icon { width: 18px; height: 18px; flex-shrink: 0; }
+    .status-dot {
+      width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px;
+    }
+    .dot-green { background-color: var(--status-green); }
+
+    /* Tables */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.85rem;
+    }
+    .data-table th {
+      padding: 12px 16px;
+      background: #F8FAFC;
+      color: #64748B;
+      font-weight: 600;
+      border-bottom: 1px solid var(--border-color);
+      letter-spacing: 0.02em;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .data-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      vertical-align: middle;
+    }
+    .data-table tbody tr {
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .data-table tbody tr:hover { background: #F8FAFC; }
+    .data-table tbody tr.selected-row { background: #F0F9FF; }
+
+    /* Header Nav */
+    .header-nav {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border-color);
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      letter-spacing: -0.02em;
+    }
+    .brand-pill {
+      background: #E0F2FE;
+      color: #0284C7;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: var(--radius-sm);
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+    .nav-links a:hover { color: var(--cyan-primary); }
+    .profile-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 10px 4px 4px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-color);
+      cursor: pointer;
+    }
+    .profile-avatar {
+      width: 32px;
+      height: 32px;
+      background: var(--cyan-primary);
+      color: #FFFFFF;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    /* Sidebar Menu */
+    .sidebar-menu {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .sidebar-item a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+    .sidebar-item a:hover { background: #F1F5F9; color: var(--navy-dark); }
+    .sidebar-item.active a {
+      background: #E0F2FE;
+      color: #0284C7;
+      font-weight: 600;
+    }
+    .sidebar-item-content { display: flex; align-items: center; gap: 10px; }
+
+    /* Footer */
+    .app-footer {
+      background: #0B192C;
+      color: #94A3B8;
+      font-size: 0.84rem;
+      margin-top: auto;
+      border-top: 1px solid #1E293B;
+    }
+    .footer-grid {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 48px 24px 32px 24px;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+      gap: 32px;
+    }
+    @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { .footer-grid { grid-template-columns: 1fr; } }
+
+    /* Toast */
+    .toast-popup {
+      position: fixed;
+      top: 80px;
+      right: 24px;
+      z-index: 9999;
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-10px);
+      transition: all 0.25s ease;
+    }
+    .toast-popup.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+  </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link rel="stylesheet" href="../assets/css/admin.css"/>
+</head>
+<body>
+<div class="app-container">
+
+  <!-- BEGIN: MainHeader (Matches Overview) -->
+  <!-- BEGIN: MainHeader -->
+<header class="header-nav" data-purpose="top-navigation">
+  <div style="display: flex; align-items: center; gap: 32px;">
+    <a class="brand-logo" href="../index.html">
+      <svg fill="currentColor" style="width: 24px; height: 24px; color: #0284C7;" viewBox="0 0 24 24">
+        <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"></path>
+      </svg>
+      <span>HOUSEPREDICT</span>
+      <span class="brand-pill">2.0</span>
+    </a>
+    <nav class="nav-links" data-purpose="nav-menu">
+      <a href="../index.html">Home</a>
+      <a href="../pages/properties.html">Properties</a>
+      <a href="../pages/prediction.html">Price Prediction</a>
+      <a href="../index.html#how-it-works">How It Works</a>
+      <a href="../index.html#about">About</a>
+    </nav>
+  </div>
+  <div class="nav-user-actions">
+    <button aria-label="Notifications" style="position: relative; padding: 6px; color: #475569;">
+      <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+      </svg>
+      <span style="position: absolute; top: 4px; right: 5px; width: 8px; height: 8px; background: #0284C7; border-radius: 50%; border: 2px solid #FFF;"></span>
+    </button>
+    <div class="profile-pill" data-purpose="admin-profile-pill">
+      <div class="profile-avatar">M</div>
+      <div style="text-align: left;">
+        <div style="font-size: 0.85rem; font-weight: 700; line-height: 1.1; color: var(--navy-dark);">Manan</div>
+        <div style="font-size: 0.70rem; color: #0284C7; font-weight: 600;">Administrator</div>
+      </div>
+      <svg fill="none" stroke="currentColor" style="width: 14px; height: 14px; color: #94A3B8; margin-left: 2px;" viewBox="0 0 24 24">
+        <path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+      </svg>
+    </div>
+  </div>
+</header>
+<!-- END: MainHeader -->
+
+  <!-- BEGIN: DashboardLayout (Matches Overview) -->
+  <div class="dashboard-layout">
+
+    <!-- BEGIN: Left AdminSidebar -->
+    <aside class="admin-sidebar" data-purpose="admin-sidebar-nav">
+  <div class="card" style="padding: 16px;">
+    <div style="font-size: 0.7rem; font-weight: 700; color: #94A3B8; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px; padding-left: 8px;">ADMIN DASHBOARD</div>
+    <ul class="sidebar-menu">
+      <li class="sidebar-item">
+        <a href="../pages/admin-dashboard.html">
+          <span class="sidebar-item-content">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            Overview
+          </span>
+        </a>
+      </li>
+      <li class="sidebar-item active">
+        <a href="../pages/admin-customers.html">
+          <span class="sidebar-item-content">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            Customers
+          </span>
+        <span class="badge badge-cyan">1,248</span>
+        </a>
+      </li>
+      <li class="sidebar-item">
+        <a href="../pages/admin-property-management.html">
+          <span class="sidebar-item-content">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            Properties
+          </span>
+        <span class="badge badge-cyan">326</span>
+        </a>
+      </li>
+      <li class="sidebar-item">
+        <a href="../pages/admin-categories.html">
+          <span class="sidebar-item-content">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            Categories
+          </span>
+        </a>
+      </li>
+      <li class="sidebar-item">
+        <a href="../pages/admin-locations.html">
+          <span class="sidebar-item-content">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            Locations
+          </span>
+        </a>
+      </li>
+      <li class="sidebar-item">
+        <a href="../pages/admin-predictions.html">
+          <span class="sidebar-item-content">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            Predictions
+          </span>
+        <span class="badge badge-cyan">2,841</span>
+        </a>
+      </li>
+      <li class="sidebar-item">
+        <a href="../pages/admin-payments.html">
+          <span class="sidebar-item-content">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            Payments
+          </span>
+        <span class="badge badge-cyan">86</span>
+        </a>
+      </li>
+      <li class="sidebar-item">
+        <a href="../pages/admin-ml-model.html">
+          <span class="sidebar-item-content">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            ML Model
+          </span>
+        <span class="badge badge-amber">Demo</span>
+        </a>
+      </li>
+      <li class="sidebar-item">
+        <a href="../pages/admin-reports.html">
+          <span class="sidebar-item-content">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            Reports
+          </span>
+        </a>
+      </li>
+      <li class="sidebar-item">
+        <a href="../pages/admin-settings.html">
+          <span class="sidebar-item-content">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            System Settings
+          </span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</aside>
+
+    <!-- BEGIN: MainContent Area -->
+    <main class="admin-main">
+
+      <!-- Breadcrumbs -->
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 8px;">
+        <div style="font-size: 0.8rem; color: #64748B; display: flex; align-items: center; gap: 6px;">
+          <a href="../index.html" style="color: #64748B;">Home</a>
+          <span>/</span>
+          <a href="admin-dashboard.html" style="color: #64748B;">Admin Dashboard</a>
+          <span>/</span>
+          <span style="color: #0284C7; font-weight: 600;">Customers</span>
+        </div>
+        <div style="background: #FFFFFF; border: 1px solid var(--border-color); border-radius: var(--radius-pill); padding: 5px 12px; font-size: 0.78rem; color: #334155; display: flex; align-items: center; gap: 6px;">
+          <span class="status-dot dot-green"></span>
+          <span>ENVIRONMENT: LIVE REPOSITORY · ACTIVE DIRECTORY</span>
+        </div>
+      </div>
+
+      <!-- Page Header -->
+      <section style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; flex-wrap: wrap; gap: 16px;">
+        <div>
+          <div style="font-size: 0.75rem; font-weight: 700; color: #0284C7; letter-spacing: 0.05em; text-transform: uppercase;">CUSTOMER MANAGEMENT · DIRECTORY</div>
+          <h1 style="font-size: 1.6rem; font-weight: 800; color: var(--navy-dark); margin-top: 2px;">Customer Management</h1>
+          <p style="color: var(--text-muted); font-size: 0.88rem; margin-top: 4px;">View and manage registered buyer and seller accounts across the HOUSEPREDICT ecosystem.</p>
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button id="btnExportSummary" class="btn-action" type="button">
+            <svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="16"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+            Export CSV
+          </button>
+          <button id="btnAddCustomer" class="btn-action btn-primary" type="button">
+            <svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="16"><path d="M12 4v16m8-8H4"></path></svg>
+            Add Customer
+          </button>
+        </div>
+      </section>
+
+      <!-- 4 KPI Cards -->
+      <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px;">
+        <div class="card" style="padding: 18px; display: flex; align-items: center; justify-content: space-between;">
+          <div>
+            <div id="kpiTotalCustomers" style="font-size: 1.65rem; font-weight: 800; color: var(--navy-dark); line-height: 1.1;">0</div>
+            <div style="font-size: 0.85rem; font-weight: 600; color: #334155; margin-top: 2px;">Total Customers</div>
+            <div style="font-size: 0.72rem; color: #94A3B8;">Registered MySQL accounts</div>
+          </div>
+          <div style="background: #E0F2FE; width: 42px; height: 42px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; color: #0284C7;">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+          </div>
+        </div>
+
+        <div class="card" style="padding: 18px; display: flex; align-items: center; justify-content: space-between;">
+          <div>
+            <div id="kpiActiveCustomers" style="font-size: 1.65rem; font-weight: 800; color: #059669; line-height: 1.1;">0</div>
+            <div style="font-size: 0.85rem; font-weight: 600; color: #334155; margin-top: 2px;">Active Customers</div>
+            <div id="kpiActiveRate" style="font-size: 0.72rem; color: #059669; font-weight: 600;">100% Active Rate</div>
+          </div>
+          <div style="background: #ECFDF5; width: 42px; height: 42px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; color: #059669;">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+          </div>
+        </div>
+
+        <div class="card" style="padding: 18px; display: flex; align-items: center; justify-content: space-between;">
+          <div>
+            <div id="kpiBuyers" style="font-size: 1.65rem; font-weight: 800; color: #0284C7; line-height: 1.1;">0</div>
+            <div style="font-size: 0.85rem; font-weight: 600; color: #334155; margin-top: 2px;">Buyers</div>
+            <div id="kpiBuyerRate" style="font-size: 0.72rem; color: #0284C7; font-weight: 600;">Demand accounts</div>
+          </div>
+          <div style="background: #E0F2FE; width: 42px; height: 42px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; color: #0284C7;">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+          </div>
+        </div>
+
+        <div class="card" style="padding: 18px; display: flex; align-items: center; justify-content: space-between;">
+          <div>
+            <div id="kpiSellers" style="font-size: 1.65rem; font-weight: 800; color: #8B5CF6; line-height: 1.1;">0</div>
+            <div style="font-size: 0.85rem; font-weight: 600; color: #334155; margin-top: 2px;">Sellers</div>
+            <div id="kpiSellerRate" style="font-size: 0.72rem; color: #8B5CF6; font-weight: 600;">Originators</div>
+          </div>
+          <div style="background: #F5F3FF; width: 42px; height: 42px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; color: #8B5CF6;">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filter Panel -->
+      <div class="card" style="padding: 20px; margin-bottom: 24px;">
+        <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 14px; margin-bottom: 16px;">
+          <div>
+            <label style="display: block; font-size: 0.75rem; font-weight: 700; color: #475569; margin-bottom: 6px;">SEARCH CUSTOMER / EMAIL</label>
+            <input id="searchInput" type="text" placeholder="Search by name, email or customer ID..." style="width: 100%; padding: 9px 12px; font-size: 0.85rem; border-radius: 6px; border: 1px solid var(--border-color); outline: none; background: #F8FAFC;"/>
+          </div>
+          <div>
+            <label style="display: block; font-size: 0.75rem; font-weight: 700; color: #475569; margin-bottom: 6px;">ROLE</label>
+            <select id="roleFilter" style="width: 100%; padding: 9px 12px; font-size: 0.85rem; border-radius: 6px; border: 1px solid var(--border-color); outline: none; background: #F8FAFC;">
+              <option value="ALL">All Roles</option>
+              <option value="Buyer">Buyer</option>
+              <option value="Seller">Seller</option>
+            </select>
+          </div>
+          <div>
+            <label style="display: block; font-size: 0.75rem; font-weight: 700; color: #475569; margin-bottom: 6px;">STATUS</label>
+            <select id="statusFilter" style="width: 100%; padding: 9px 12px; font-size: 0.85rem; border-radius: 6px; border: 1px solid var(--border-color); outline: none; background: #F8FAFC;">
+              <option value="ALL">All Statuses</option>
+              <option value="Active">Active</option>
+              <option value="Pending">Pending</option>
+              <option value="Suspended">Suspended</option>
+            </select>
+          </div>
+          <div>
+            <label style="display: block; font-size: 0.75rem; font-weight: 700; color: #475569; margin-bottom: 6px;">LOCATION</label>
+            <select id="locationFilter" style="width: 100%; padding: 9px 12px; font-size: 0.85rem; border-radius: 6px; border: 1px solid var(--border-color); outline: none; background: #F8FAFC;">
+              <option value="ALL">All Locations</option>
+              <option value="Ahmedabad">Ahmedabad Metro</option>
+              <option value="Bodakdev">Bodakdev</option>
+              <option value="Satellite">Satellite</option>
+              <option value="Vastrapur">Vastrapur</option>
+            </select>
+          </div>
+          <div>
+            <label style="display: block; font-size: 0.75rem; font-weight: 700; color: #475569; margin-bottom: 6px;">SORT BY</label>
+            <select id="sortFilter" style="width: 100%; padding: 9px 12px; font-size: 0.85rem; border-radius: 6px; border: 1px solid var(--border-color); outline: none; background: #F8FAFC;">
+              <option value="newest">Newest First</option>
+              <option value="oldest">Oldest First</option>
+              <option value="az">Name A-Z</option>
+            </select>
+          </div>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; pt: 8px;">
+          <span style="font-size: 0.78rem; color: #64748B;">Showing active accounts with real-time filtering</span>
+          <div style="display: flex; gap: 8px;">
+            <button id="btnClearFilters" class="btn-action" type="button">Clear Filters</button>
+            <button id="btnApplyFilters" class="btn-action btn-primary" type="button">Apply Filters</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Customer Directory Table Card -->
+      <div class="card" style="overflow: hidden; margin-bottom: 24px;">
+        <div style="padding: 16px 20px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <h3 style="font-size: 1.05rem; font-weight: 700; color: var(--navy-dark);">Customer Directory</h3>
+            <p style="font-size: 0.78rem; color: #64748B;">Click any customer to inspect detailed profile metrics below</p>
+          </div>
+          <span id="recordCountLabel" class="badge badge-cyan">Showing 8 of 1,248 accounts</span>
+        </div>
+        <div style="overflow-x: auto;">
+          <table class="data-table" id="customersTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Customer</th>
+                <th>Role</th>
+                <th>Location</th>
+                <th>Activity</th>
+                <th>Predictions</th>
+                <th>Joined</th>
+                <th>Status</th>
+                <th style="text-align: right;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="customersTableBody">
+              <tr>
+                <td colspan="9" style="text-align: center; padding: 40px; color: #64748B;">
+                  <div style="display: inline-block; width: 22px; height: 22px; border: 2px solid #0284C7; border-top-color: transparent; border-radius: 50%; animation: spin 0.8s linear infinite; vertical-align: middle; margin-right: 8px;"></div>
+                  Loading registered customer records from MySQL database...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Dedicated Inspection Panel: Selected Account Overview -->
+      <div class="card" id="customerInspectionPanel" style="padding: 24px; margin-bottom: 24px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--border-color); flex-wrap: wrap; gap: 8px;">
+          <div>
+            <span style="font-size: 0.75rem; font-weight: 700; color: #0284C7; letter-spacing: 0.05em; text-transform: uppercase;">SELECTED ACCOUNT INSPECTION</span>
+            <h3 id="panelCustId" style="font-size: 1.25rem; font-weight: 800; color: var(--navy-dark); margin-top: 2px;">CUST-HP-1001</h3>
+          </div>
+          <div id="panelStatusBadge">
+            <span class="badge badge-green" style="padding: 4px 10px; font-size: 0.78rem;">Active Live State</span>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1.5fr; gap: 24px;">
+          <!-- Left Identity -->
+          <div>
+            <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 16px;">
+              <div id="panelAvatar" style="width: 54px; height: 54px; border-radius: 12px; background: #0284C7; color: #FFF; font-size: 1.2rem; font-weight: 800; display: flex; align-items: center; justify-content: center;">MB</div>
+              <div>
+                <h4 id="panelName" style="font-size: 1.1rem; font-weight: 800; color: var(--navy-dark);">Manan Barad</h4>
+                <div id="panelEmail" style="font-size: 0.82rem; color: #64748B;">manan.barad@example.com</div>
+                <div style="display: flex; gap: 6px; margin-top: 4px;">
+                  <span id="panelRole" class="badge badge-cyan">Buyer</span>
+                  <span id="panelLocation" style="font-size: 0.75rem; color: #64748B; font-weight: 600;">Ahmedabad, Gujarat</span>
+                </div>
+              </div>
+            </div>
+            <div style="background: #F8FAFC; border: 1px solid var(--border-color); border-radius: 8px; padding: 12px 14px; font-size: 0.82rem;">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+                <span style="color: #64748B;">Registration Date:</span>
+                <strong id="panelJoined">18 Sep 2026</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+                <span style="color: #64748B;">Platform Node:</span>
+                <strong>Cluster IN-WEST-01</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between;">
+                <span style="color: #64748B;">KYC Verification:</span>
+                <strong style="color: #059669;">Verified (Tier 1)</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Activity Metrics -->
+          <div>
+            <div style="font-size: 0.75rem; font-weight: 700; color: #64748B; text-transform: uppercase; margin-bottom: 10px;">Platform Engagement Metrics</div>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px;">
+              <div style="background: #F8FAFC; border: 1px solid var(--border-color); border-radius: 8px; padding: 10px; text-align: center;">
+                <span style="font-size: 0.72rem; color: #64748B;">Shortlisted</span>
+                <div id="metricShortlisted" style="font-size: 1.25rem; font-weight: 800; color: var(--navy-dark); margin: 2px 0;">8</div>
+                <span style="font-size: 0.68rem; color: #0284C7; font-weight: 600;">Active parcels</span>
+              </div>
+              <div style="background: #F8FAFC; border: 1px solid var(--border-color); border-radius: 8px; padding: 10px; text-align: center;">
+                <span style="font-size: 0.72rem; color: #64748B;">Predictions</span>
+                <div id="metricPredictions" style="font-size: 1.25rem; font-weight: 800; color: var(--navy-dark); margin: 2px 0;">12</div>
+                <span style="font-size: 0.68rem; color: #059669; font-weight: 600;">Hedonic runs</span>
+              </div>
+              <div style="background: #F8FAFC; border: 1px solid var(--border-color); border-radius: 8px; padding: 10px; text-align: center;">
+                <span style="font-size: 0.72rem; color: #64748B;">Comparisons</span>
+                <div id="metricComparisons" style="font-size: 1.25rem; font-weight: 800; color: var(--navy-dark); margin: 2px 0;">5</div>
+                <span style="font-size: 0.68rem; color: #64748B;">Multi-asset</span>
+              </div>
+              <div style="background: #F8FAFC; border: 1px solid var(--border-color); border-radius: 8px; padding: 10px; text-align: center;">
+                <span style="font-size: 0.72rem; color: #64748B;">Enquiries</span>
+                <div id="metricEnquiries" style="font-size: 1.25rem; font-weight: 800; color: var(--navy-dark); margin: 2px 0;">8</div>
+                <span style="font-size: 0.68rem; color: #8B5CF6; font-weight: 600;">Sent pings</span>
+              </div>
+              <div style="background: #F8FAFC; border: 1px solid var(--border-color); border-radius: 8px; padding: 10px; text-align: center;">
+                <span style="font-size: 0.72rem; color: #64748B;">Escrow Orders</span>
+                <div id="metricPurchases" style="font-size: 1.25rem; font-weight: 800; color: var(--navy-dark); margin: 2px 0;">3</div>
+                <span style="font-size: 0.68rem; color: #059669; font-weight: 600;">Settled</span>
+              </div>
+              <div style="background: #F8FAFC; border: 1px solid var(--border-color); border-radius: 8px; padding: 10px; text-align: center;">
+                <span style="font-size: 0.72rem; color: #64748B;">Reviews</span>
+                <div id="metricReviews" style="font-size: 1.25rem; font-weight: 800; color: var(--navy-dark); margin: 2px 0;">6</div>
+                <span style="font-size: 0.68rem; color: #64748B;">Verified</span>
+              </div>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button class="btn-action" onclick="showToast('Loading full customer history profile...')" type="button">View Profile</button>
+              <button class="btn-action" onclick="showToast('Telemetry activity stream loaded')" type="button">Activity Log</button>
+              <button class="btn-action" onclick="window.location.href='admin-predictions.html'" type="button">Valuation History</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- BEGIN: Site Footer (Matches Overview exactly) -->
+  <!-- BEGIN: MainFooter -->
+<footer class="app-footer" data-purpose="platform-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="brand-logo" style="color: #FFFFFF; margin-bottom: 12px;">
+        <svg fill="currentColor" style="width: 22px; height: 22px; color: #0284C7;" viewBox="0 0 24 24">
+          <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"></path>
+        </svg>
+        <span>HOUSEPREDICT</span>
+      </div>
+      <div style="font-size: 0.72rem; font-weight: 800; color: #0284C7; letter-spacing: 0.06em; margin-bottom: 10px;">
+        DISCOVER. UNDERSTAND. DECIDE.
+      </div>
+      <p style="font-size: 0.8rem; line-height: 1.5; color: #94A3B8; margin-bottom: 16px;">
+        AI-powered real estate insights for smarter property decisions. Delivering transparency to home buyers, sellers, and property owners.
+      </p>
+      <div style="font-size: 0.8rem; display: flex; flex-direction: column; gap: 6px; color: #94A3B8;">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <svg class="icon" fill="none" stroke="currentColor" style="width: 14px; height: 14px;" viewBox="0 0 24 24">
+            <path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+          </svg>
+          Ahmedabad, Gujarat, India
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <svg class="icon" fill="none" stroke="currentColor" style="width: 14px; height: 14px;" viewBox="0 0 24 24">
+            <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+          </svg>
+          hello@housepredict.co
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <svg class="icon" fill="none" stroke="currentColor" style="width: 14px; height: 14px;" viewBox="0 0 24 24">
+            <path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+          </svg>
+          +91 79 4000 0000
+        </div>
+      </div>
+    </div>
+    <div>
+      <div style="color: #FFFFFF; font-weight: 700; font-size: 0.88rem; margin-bottom: 14px;">PLATFORM</div>
+      <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px;">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../pages/properties.html">Properties</a></li>
+        <li><a href="../pages/prediction.html">Price Prediction</a></li>
+        <li><a href="../index.html#how-it-works">How It Works</a></li>
+        <li><a href="../index.html#about">About Us</a></li>
+      </ul>
+    </div>
+    <div>
+      <div style="color: #FFFFFF; font-weight: 700; font-size: 0.88rem; margin-bottom: 14px;">FOR BUYERS</div>
+      <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px;">
+        <li><a href="../pages/properties.html">Browse Properties</a></li>
+        <li><a href="../pages/compare.html">Compare Properties</a></li>
+        <li><a href="../pages/shortlist.html">Shortlisted Properties</a></li>
+        <li><a href="../pages/prediction-history.html">Prediction History</a></li>
+      </ul>
+    </div>
+    <div>
+      <div style="color: #FFFFFF; font-weight: 700; font-size: 0.88rem; margin-bottom: 14px;">FOR SELLERS</div>
+      <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px;">
+        <li><a href="../pages/add-property.html">List Your Property</a></li>
+        <li><a href="../pages/seller-properties.html">Manage Properties</a></li>
+        <li><a href="../pages/seller-enquiries.html">Property Enquiries</a></li>
+        <li><a href="../pages/prediction.html">Price Prediction</a></li>
+      </ul>
+    </div>
+    <div>
+      <div style="color: #FFFFFF; font-weight: 700; font-size: 0.88rem; margin-bottom: 14px;">ADMIN PORTAL</div>
+      <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px;">
+        <li><a href="../pages/admin-dashboard.html">Overview</a></li>
+        <li><a href="../pages/admin-customers.html">Customers</a></li>
+        <li><a href="../pages/admin-property-management.html">Properties</a></li>
+        <li><a href="../pages/admin-settings.html">System Settings</a></li>
+      </ul>
+    </div>
+  </div>
+  <div style="border-top: 1px solid #1E293B; padding: 18px 24px; font-size: 0.76rem; color: #64748B;">
+    <div style="max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+      <div>© 2026 HOUSEPREDICT. All rights reserved.</div>
+      <div>AI-powered real estate platform</div>
+    </div>
+  </div>
+</footer>
+<!-- END: MainFooter -->
+
+  <!-- Toast Notification Popup -->
+  <div class="toast-popup" id="toastPopup">
+    <svg fill="none" height="18" stroke="#38BDF8" stroke-width="2" viewBox="0 0 24 24" width="18"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+    <span id="toastMessage">Action completed</span>
+  </div>
+
+</div>
+
+<!-- Scripts -->
+<script src="../assets/js/api.js"></script>
+<script>
+  let toastTimer;
+  function showToast(msg) {
+    clearTimeout(toastTimer);
+    const toast = document.getElementById('toastPopup');
+    const msgEl = document.getElementById('toastMessage');
+    if (!toast || !msgEl) return;
+    msgEl.textContent = msg;
+    toast.classList.add('show');
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+  }
+
+  // Filter & Search Logic
+  const searchInput = document.getElementById('searchInput');
+  const roleFilter = document.getElementById('roleFilter');
+  const statusFilter = document.getElementById('statusFilter');
+  const locationFilter = document.getElementById('locationFilter');
+  const sortFilter = document.getElementById('sortFilter');
+  const tableBody = document.getElementById('customersTableBody');
+  let rows = [];
+  const recordCountLabel = document.getElementById('recordCountLabel');
+
+  function filterTable() {
+    const query = (searchInput.value || '').trim().toLowerCase();
+    const roleVal = roleFilter.value;
+    const statusVal = statusFilter.value;
+    const locVal = locationFilter.value;
+    let visible = 0;
+
+    rows.forEach(r => {
+      const id = r.getAttribute('data-id').toLowerCase();
+      const name = r.getAttribute('data-name').toLowerCase();
+      const email = r.getAttribute('data-email').toLowerCase();
+      const role = r.getAttribute('data-role');
+      const st = r.getAttribute('data-status');
+      const loc = r.getAttribute('data-location');
+
+      const matchQ = !query || id.includes(query) || name.includes(query) || email.includes(query);
+      const matchR = roleVal === 'ALL' || role === roleVal;
+      const matchS = statusVal === 'ALL' || st === statusVal;
+      const matchL = locVal === 'ALL' || loc.includes(locVal);
+
+      if (matchQ && matchR && matchS && matchL) {
+        r.style.display = '';
+        visible++;
+      } else {
+        r.style.display = 'none';
+      }
+    });
+
+    if (recordCountLabel) recordCountLabel.textContent = `Showing ${visible} of ${rows.length} accounts`;
+  }
+
+  function sortTable() {
+    const val = sortFilter.value;
+    const sorted = [...rows];
+    if (val === 'az') {
+      sorted.sort((a, b) => a.getAttribute('data-name').localeCompare(b.getAttribute('data-name')));
+    } else if (val === 'oldest') {
+      sorted.sort((a, b) => a.getAttribute('data-joined').localeCompare(b.getAttribute('data-joined')));
+    } else {
+      sorted.sort((a, b) => b.getAttribute('data-id').localeCompare(a.getAttribute('data-id')));
+    }
+    sorted.forEach(r => tableBody.appendChild(r));
+  }
+
+  // Row Inspection Selection
+  function selectCustomerRow(row) {
+    if (!row) return;
+    rows.forEach(r => r.classList.remove('selected-row'));
+    row.classList.add('selected-row');
+
+    const id = row.getAttribute('data-id');
+    const name = row.getAttribute('data-name');
+    const email = row.getAttribute('data-email');
+    const role = row.getAttribute('data-role');
+    const location = row.getAttribute('data-location');
+    const status = row.getAttribute('data-status');
+    const joined = row.getAttribute('data-joined');
+
+    document.getElementById('panelCustId').textContent = id;
+    document.getElementById('panelName').textContent = name;
+    document.getElementById('panelEmail').textContent = email;
+    document.getElementById('panelRole').textContent = role;
+    document.getElementById('panelLocation').textContent = `${location}, Gujarat`;
+    document.getElementById('panelJoined').textContent = joined;
+
+    const initials = name.split(' ').map(n => n[0]).filter(Boolean).join('').substring(0, 2).toUpperCase() || 'U';
+    document.getElementById('panelAvatar').textContent = initials;
+
+    document.getElementById('metricShortlisted').textContent = row.getAttribute('data-shortlisted') || '0';
+    document.getElementById('metricPredictions').textContent = row.getAttribute('data-predictions') || '0';
+    document.getElementById('metricComparisons').textContent = row.getAttribute('data-comparisons') || '0';
+    document.getElementById('metricEnquiries').textContent = row.getAttribute('data-enquiries') || '0';
+    document.getElementById('metricPurchases').textContent = row.getAttribute('data-purchases') || '0';
+    document.getElementById('metricReviews').textContent = row.getAttribute('data-reviews') || '0';
+
+    const statusBadge = document.getElementById('panelStatusBadge');
+    if (status === 'Active') {
+      statusBadge.innerHTML = `<span class="badge badge-green" style="padding: 4px 10px; font-size: 0.78rem;">Active Live State</span>`;
+    } else if (status === 'Pending') {
+      statusBadge.innerHTML = `<span class="badge badge-amber" style="padding: 4px 10px; font-size: 0.78rem;">Pending Approval</span>`;
+    } else {
+      statusBadge.innerHTML = `<span class="badge" style="background:#FEE2E2; color:#DC2626; padding: 4px 10px; font-size: 0.78rem;">Suspended</span>`;
+    }
+  }
+
+  searchInput.addEventListener('input', filterTable);
+  roleFilter.addEventListener('change', filterTable);
+  statusFilter.addEventListener('change', filterTable);
+  locationFilter.addEventListener('change', filterTable);
+  sortFilter.addEventListener('change', () => { sortTable(); filterTable(); });
+
+  document.getElementById('btnApplyFilters').addEventListener('click', () => {
+    filterTable();
+    showToast('Customer filters applied.');
+  });
+  document.getElementById('btnClearFilters').addEventListener('click', () => {
+    searchInput.value = '';
+    roleFilter.value = 'ALL';
+    statusFilter.value = 'ALL';
+    locationFilter.value = 'ALL';
+    sortFilter.value = 'newest';
+    filterTable();
+    sortTable();
+    showToast('Filters cleared.');
+  });
+  document.getElementById('btnExportSummary').addEventListener('click', () => {
+    let csv = "User ID,Name,Email,Role,Status,Location\n";
+    document.querySelectorAll('.customer-row').forEach(r => {
+      csv += `"${r.getAttribute('data-id')}","${r.getAttribute('data-name')}","${r.getAttribute('data-email')}","${r.getAttribute('data-role')}","${r.getAttribute('data-status')}","${r.getAttribute('data-location')}"\n`;
+    });
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `housepredict_customers_${new Date().toISOString().split('T')[0]}.csv`;
+    a.click();
+    showToast('Customer directory exported to CSV.');
+  });
+
+  document.getElementById('btnAddCustomer').addEventListener('click', async () => {
+    const name = prompt('Enter customer full name:');
+    if (!name || !name.trim()) return;
+    const email = prompt('Enter customer email address:', `${name.toLowerCase().replace(/\s+/g, '')}@example.com`);
+    if (!email || !email.trim()) return;
+    const role = confirm('Click OK for Buyer role, or Cancel for Seller role.') ? 'Buyer' : 'Seller';
+    const loc = prompt('Enter primary micro-market location (e.g. Bodakdev, Satellite, Vastrapur):', 'Bodakdev');
+
+    try {
+      if (window.HP_API && typeof window.HP_API.register === 'function') {
+        await window.HP_API.register({
+          name: name.trim(),
+          email: email.trim().toLowerCase(),
+          password: 'UserPass2026',
+          role: role,
+          phone: '+91 9898012345',
+          address: loc || 'Ahmedabad'
+        });
+      }
+      showToast(`Customer account created for ${name.trim()}.`);
+      await loadAdminCustomersFromApi();
+    } catch (err) {
+      alert(`Could not create customer: ${err.message || err}`);
+    }
+  });
+
+  async function loadAdminCustomersFromApi() {
+    if (window.HP_API && typeof window.HP_API.getAdminUsers === 'function') {
+      try {
+        const res = await window.HP_API.getAdminUsers();
+        if (res && res.data && Array.isArray(res.data)) {
+          function formatJoinedDate(val) {
+            if (!val) return 'Recently';
+            try {
+              const d = new Date(val);
+              if (isNaN(d.getTime())) return String(val).split('T')[0];
+              return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+            } catch (e) {
+              return String(val).split('T')[0];
+            }
+          }
+
+          tableBody.innerHTML = '';
+          rows = [];
+
+          res.data.forEach(u => {
+            const idCode = `CUST-HP-${u.customer_id || u.user_id}`;
+            const tr = document.createElement('tr');
+            tr.className = 'customer-row';
+            const name = (u.name || 'User').trim();
+            const email = (u.email || 'user@example.com').trim();
+            const role = (u.role || 'Buyer').trim();
+            const status = (u.status || 'Active').trim();
+            const loc = u.address ? u.address.split(',')[0].trim() : 'Ahmedabad';
+            const joined = formatJoinedDate(u.created_date);
+
+            const shortCount = String(u.shortlists_count != null ? u.shortlists_count : '0');
+            const predCount = String(u.predictions_count != null ? u.predictions_count : '0');
+            const propCount = String(u.properties_count != null ? u.properties_count : '0');
+            const payCount = String(u.payments_count != null ? u.payments_count : '0');
+            const revCount = String(u.reviews_count != null ? u.reviews_count : '0');
+
+            tr.setAttribute('data-id', idCode);
+            tr.setAttribute('data-name', name);
+            tr.setAttribute('data-email', email);
+            tr.setAttribute('data-role', role);
+            tr.setAttribute('data-status', status);
+            tr.setAttribute('data-location', loc);
+            tr.setAttribute('data-joined', joined);
+            tr.setAttribute('data-shortlisted', shortCount);
+            tr.setAttribute('data-predictions', predCount);
+            tr.setAttribute('data-properties', propCount);
+            tr.setAttribute('data-comparisons', '0');
+            tr.setAttribute('data-enquiries', role === 'Seller' ? propCount : '0');
+            tr.setAttribute('data-purchases', payCount);
+            tr.setAttribute('data-reviews', revCount);
+
+            const initials = name.split(' ').map(n => n[0]).filter(Boolean).join('').substring(0, 2).toUpperCase() || 'U';
+            const avatarBg = role === 'Buyer' ? '#0284C7' : (role === 'Seller' ? '#059669' : '#F59E0B');
+            const roleBadge = role === 'Buyer' ? 'badge-cyan' : (role === 'Seller' ? 'badge-purple' : 'badge-amber');
+            const activityText = role === 'Seller' ? `${propCount} Properties` : `${shortCount} Shortlisted`;
+            const predText = `${predCount} Runs`;
+            const statusBadge = status === 'Active' ? 'badge-green' : (status === 'Pending' ? 'badge-amber' : '');
+            const statusStyle = (status === 'Inactive' || status === 'Suspended') ? 'style="background:#FEE2E2; color:#DC2626;"' : '';
+
+            tr.innerHTML = `
+              <td style="font-weight: 700; color: #0284C7; white-space: nowrap;">${idCode}</td>
+              <td>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <div style="width: 34px; height: 34px; border-radius: 50%; background: ${avatarBg}; color: #FFF; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 0.8rem;">${initials}</div>
+                  <div>
+                    <div style="font-weight: 700;">${name}</div>
+                    <div style="font-size: 0.75rem; color: #64748B;">${email}</div>
+                  </div>
+                </div>
+              </td>
+              <td style="white-space: nowrap;"><span class="badge ${roleBadge}">${role}</span></td>
+              <td>${loc}</td>
+              <td>${activityText}</td>
+              <td>${predText}</td>
+              <td style="color: #64748B; white-space: nowrap;">${joined}</td>
+              <td style="white-space: nowrap;"><span class="badge ${statusBadge}" ${statusStyle}>${status}</span></td>
+              <td style="text-align: right; white-space: nowrap;"><button class="btn-action" style="padding: 4px 10px; font-size: 0.75rem;">Inspect</button></td>
+            `;
+            tr.addEventListener('click', () => selectCustomerRow(tr));
+            tableBody.appendChild(tr);
+            rows.push(tr);
+          });
+
+          // Dynamic KPI metrics directly from MySQL
+          const totalUsers = res.data.length;
+          const activeUsers = res.data.filter(u => (u.status || '').toLowerCase() === 'active').length;
+          const buyerUsers = res.data.filter(u => (u.role || '').toLowerCase() === 'buyer').length;
+          const sellerUsers = res.data.filter(u => (u.role || '').toLowerCase() === 'seller').length;
+
+          const kpiTotal = document.getElementById('kpiTotalCustomers');
+          const kpiActive = document.getElementById('kpiActiveCustomers');
+          const kpiBuyers = document.getElementById('kpiBuyers');
+          const kpiSellers = document.getElementById('kpiSellers');
+
+          if (kpiTotal) kpiTotal.textContent = totalUsers.toLocaleString();
+          if (kpiActive) kpiActive.textContent = activeUsers.toLocaleString();
+          if (kpiBuyers) kpiBuyers.textContent = buyerUsers.toLocaleString();
+          if (kpiSellers) kpiSellers.textContent = sellerUsers.toLocaleString();
+
+          filterTable();
+          if (rows.length > 0) selectCustomerRow(rows[0]);
+        }
+      } catch (e) {
+        console.warn('API users sync error:', e);
+      }
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    loadAdminCustomersFromApi();
+    if (rows.length > 0) selectCustomerRow(rows[0]);
+  });
+</script>
+<script defer src="../app.js"></script>
+</body>
+</html>

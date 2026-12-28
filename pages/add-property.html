@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>HOUSEPREDICT 2.0 - Add New Property</title>
+  <link rel="stylesheet" href="../assets/css/seller-workspace.css"/>
+  <style>
+    /* Specific Add Property Wizard Styles */
+    .hp-progress-nav {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 16px 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+    .hp-steps-track {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .hp-step-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .hp-step-item.active {
+      background: #F0F9FF;
+    }
+    .hp-step-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #F1F5F9;
+      border: 1.5px solid #CBD5E1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #64748B;
+    }
+    .hp-step-item.active .hp-step-badge {
+      border-color: #0284C7;
+      background: #0284C7;
+      color: #FFFFFF;
+    }
+    .hp-step-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #334155;
+    }
+    .hp-step-item.active .hp-step-label {
+      color: #0284C7;
+    }
+    .hp-step-sub {
+      font-size: 0.72rem;
+      color: #94A3B8;
+    }
+
+    /* 2-Col Workspace: Form & Sticky Live Preview */
+    .hp-workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .hp-workspace-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hp-form-flow {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .hp-card-header {
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #F1F5F9;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .hp-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .hp-col-span-2 {
+      grid-column: span 2;
+    }
+    @media (max-width: 640px) {
+      .hp-form-grid {
+        grid-template-columns: 1fr;
+      }
+      .hp-col-span-2 {
+        grid-column: span 1;
+      }
+      .hp-steps-track {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .hp-amenities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .hp-chip-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #E2E8F0;
+      background: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #475569;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+    .hp-chip-item:hover {
+      border-color: #0284C7;
+      color: #0284C7;
+    }
+    .hp-chip-item.selected {
+      background: #F0F9FF;
+      border-color: #0284C7;
+      color: #0284C7;
+    }
+    .hp-chip-check {
+      margin-left: auto;
+      font-size: 0.75rem;
+    }
+
+    /* Upload zone */
+    .hp-upload-zone {
+      border: 2px dashed #CBD5E1;
+      border-radius: 10px;
+      padding: 28px 16px;
+      text-align: center;
+      background: #F8FAFC;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .hp-upload-zone:hover {
+      border-color: #0284C7;
+      background: #F0F9FF;
+    }
+    .hp-upload-zone.dragover {
+      border-color: #0284C7;
+      background: #E0F2FE;
+      transform: scale(1.01);
+    }
+    .hp-preview-remove {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.75);
+      color: #FFFFFF;
+      font-size: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border: none;
+      transition: all 0.15s ease;
+      z-index: 5;
+    }
+    .hp-preview-remove:hover {
+      background: #EF4444;
+      transform: scale(1.15);
+    }
+    .hp-preview-gallery {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .hp-preview-card {
+      position: relative;
+      height: 74px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid #E2E8F0;
+    }
+    .hp-preview-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hp-preview-badge {
+      position: absolute;
+      bottom: 4px;
+      left: 4px;
+      background: rgba(15, 23, 42, 0.85);
+      color: white;
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+
+    /* Right Preview Sticky Card */
+    .hp-sticky-sidebar {
+      position: sticky;
+      top: 90px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .hp-live-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .hp-live-thumb {
+      height: 180px;
+      width: 100%;
+      position: relative;
+      background: #E2E8F0;
+    }
+    .hp-live-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hp-live-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* AI Insight card */
+    .hp-ai-box-wrap {
+      background: linear-gradient(135deg, #0B192C 0%, #102A43 100%);
+      color: #FFFFFF;
+      border-radius: 12px;
+      padding: 20px;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+    }
+  </style>
+</head>
+<body>
+<div class="app-container">
+
+  <!-- BEGIN: Top Navigation Bar -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a class="brand-logo" href="../index.html">
+        <svg class="brand-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span>HOUSEPREDICT</span>
+        <span class="badge-cyan">2.0</span>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../pages/properties.html">Properties</a></li>
+          <li><a class="nav-link" href="../pages/prediction.html">Price Prediction</a></li>
+          <li><a class="nav-link" href="../index.html#how-it-works">How It Works</a></li>
+          <li><a class="nav-link" href="../index.html#about">About</a></li>
+        </ul>
+      </nav>
+      <div class="nav-right">
+        <button aria-label="Notifications" class="notification-btn" type="button">
+          <svg fill="none" height="20" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="20">
+            <path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span class="notification-dot"></span>
+        </button>
+        <div class="user-profile-btn">
+          <div class="avatar-circle">M</div>
+          <div class="user-info">
+            <div class="user-name">Manan</div>
+            <div class="user-role">Seller</div>
+          </div>
+          <svg fill="none" height="16" stroke="currentColor" stroke-width="2" style="color: #94A3B8; margin-left: 2px;" viewBox="0 0 24 24" width="16">
+            <path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </header>
+  <!-- END: Top Navigation Bar -->
+
+  <!-- BEGIN: Dashboard Layout -->
+  <main class="dashboard-layout">
+
+    <!-- BEGIN: Left Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-card">
+        <div class="sidebar-heading">Seller Dashboard</div>
+        <ul class="sidebar-menu">
+          <li class="sidebar-item">
+            <a href="seller-dashboard.html">
+              <span class="sidebar-item-left">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+                Overview
+              </span>
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a href="seller-properties.html">
+              <span class="sidebar-item-left">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                My Properties
+              </span>
+              <span class="counter-badge">4</span>
+            </a>
+          </li>
+          <li class="sidebar-item active">
+            <a href="add-property.html">
+              <span class="sidebar-item-left">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                Add Property
+              </span>
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a href="seller-enquiries.html">
+              <span class="sidebar-item-left">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
+                Property Enquiries
+              </span>
+              <span class="counter-badge">7</span>
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a href="seller-price-predictions.html">
+              <span class="sidebar-item-left">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                Price Predictions
+              </span>
+              <span class="counter-badge">12</span>
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a href="seller-performance.html">
+              <span class="sidebar-item-left">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                Performance
+              </span>
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a href="seller-transactions.html">
+              <span class="sidebar-item-left">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                Transactions
+              </span>
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a href="seller-reviews.html">
+              <span class="sidebar-item-left">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path></svg>
+                Reviews
+              </span>
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a href="seller-profile.html">
+              <span class="sidebar-item-left">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                Profile &amp; Settings
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </aside>
+    <!-- END: Left Sidebar Navigation -->
+
+    <!-- BEGIN: Main Content Area -->
+    <section class="main-content">
+
+      <!-- Header Row -->
+      <div class="page-header-row">
+        <div>
+          <div class="eyebrow">PROPERTY MANAGEMENT</div>
+          <h1 class="main-title">Add Your Property</h1>
+          <p class="sub-title">Create a detailed property listing with property information, images, pricing details, and AI-assisted value insights.</p>
+        </div>
+        <div class="profile-pill">
+          <span class="profile-pill-dot"></span>
+          <span>Manan · Seller · Ahmedabad</span>
+        </div>
+      </div>
+
+      <!-- 4-Step Progress Indicator -->
+      <div class="hp-progress-nav">
+        <div class="hp-steps-track">
+          <div class="hp-step-item active">
+            <div class="hp-step-badge">01</div>
+            <div>
+              <div class="hp-step-label">Basic Details</div>
+              <div class="hp-step-sub">Type &amp; Location</div>
+            </div>
+          </div>
+          <div class="hp-step-item">
+            <div class="hp-step-badge">02</div>
+            <div>
+              <div class="hp-step-label">Specifications</div>
+              <div class="hp-step-sub">Area &amp; Amenities</div>
+            </div>
+          </div>
+          <div class="hp-step-item">
+            <div class="hp-step-badge">03</div>
+            <div>
+              <div class="hp-step-label">Photos &amp; Price</div>
+              <div class="hp-step-sub">Photos &amp; AI Insight</div>
+            </div>
+          </div>
+          <div class="hp-step-item">
+            <div class="hp-step-badge">04</div>
+            <div>
+              <div class="hp-step-label">Review Listing</div>
+              <div class="hp-step-sub">Ready to Publish</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two-Column Form & Live Preview Grid -->
+      <div class="hp-workspace-grid">
+
+        <!-- Left Form Column -->
+        <div class="hp-form-flow">
+
+          <!-- Section 1: Basic Details -->
+          <div class="card" style="padding: 24px;">
+            <div class="hp-card-header">
+              <div>
+                <div class="eyebrow">STEP 01</div>
+                <h2 style="font-size:1.2rem; font-weight:700; color:#0B192C;">Tell Us About Your Property</h2>
+                <p style="font-size:0.84rem; color:#64748B; margin-top:2px;">Provide primary listing identity and location details.</p>
+              </div>
+            </div>
+            <div class="hp-form-grid">
+              <div class="form-group hp-col-span-2">
+                <label class="form-label" for="propTitle">Property Title</label>
+                <input class="form-input" id="propTitle" placeholder="e.g. Skyline Premium Residence" type="text" value="Skyline Premium Residence"/>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="propType">Property Type</label>
+                <select class="form-input" id="propType">
+                  <option selected value="Apartment">Apartment</option>
+                  <option value="Villa">Villa</option>
+                  <option value="Independent House">Independent House</option>
+                  <option value="Premium Home">Premium Home</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="listingType">Listing Type</label>
+                <input class="form-input" id="listingType" readonly style="background:#F8FAFC;" type="text" value="For Sale"/>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="propLoc">Micro-Location / Area</label>
+                <input class="form-input" id="propLoc" type="text" value="Bodakdev, Ahmedabad"/>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="propStatus">Property Status</label>
+                <select class="form-input" id="propStatus">
+                  <option selected value="Ready to Move">Ready to Move</option>
+                  <option value="Active">Active</option>
+                  <option value="Available">Available</option>
+                  <option value="Under Construction">Under Construction</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 2: Property Specifications -->
+          <div class="card" style="padding: 24px;">
+            <div class="hp-card-header">
+              <div>
+                <div class="eyebrow">STEP 02</div>
+                <h2 style="font-size:1.2rem; font-weight:700; color:#0B192C;">Property Specifications</h2>
+                <p style="font-size:0.84rem; color:#64748B; margin-top:2px;">Accurate dimensions and unit layout attributes for AI valuation.</p>
+              </div>
+            </div>
+            <div class="hp-form-grid">
+              <div class="form-group">
+                <label class="form-label" for="builtArea">Built-up Area (sq.ft)</label>
+                <input class="form-input" id="builtArea" type="text" value="1450 sq.ft"/>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="bedrooms">Bedrooms</label>
+                <select class="form-input" id="bedrooms">
+                  <option value="1 BHK">1 BHK</option>
+                  <option value="2 BHK">2 BHK</option>
+                  <option selected value="3 BHK">3 BHK</option>
+                  <option value="4 BHK">4 BHK</option>
+                  <option value="5+ BHK">5+ BHK</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="bathrooms">Bathrooms</label>
+                <select class="form-input" id="bathrooms">
+                  <option value="1 Bathroom">1 Bathroom</option>
+                  <option selected value="2 Bathrooms">2 Bathrooms</option>
+                  <option value="3 Bathrooms">3 Bathrooms</option>
+                  <option value="4+ Bathrooms">4+ Bathrooms</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="propAge">Property Age</label>
+                <select class="form-input" id="propAge">
+                  <option value="New Construction">New Construction</option>
+                  <option selected value="1–5 Years">1–5 Years</option>
+                  <option value="5–10 Years">5–10 Years</option>
+                  <option value="10+ Years">10+ Years</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="floorNumber">Floor Position</label>
+                <input class="form-input" id="floorNumber" type="text" value="8th Floor (of 14 Floors)"/>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="parkingSlot">Dedicated Parking</label>
+                <select class="form-input" id="parkingSlot">
+                  <option selected value="Available (1 Covered + 1 Open)">Available (1 Covered + 1 Open)</option>
+                  <option value="1 Covered">1 Covered</option>
+                  <option value="None">None</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 3: Amenities -->
+          <div class="card" style="padding: 24px;">
+            <div class="hp-card-header">
+              <div>
+                <div class="eyebrow">AMENITIES</div>
+                <h2 style="font-size:1.2rem; font-weight:700; color:#0B192C;">Property Features &amp; Amenities</h2>
+                <p style="font-size:0.84rem; color:#64748B; margin-top:2px;">Click chips to toggle available residential amenities.</p>
+              </div>
+            </div>
+            <div class="hp-amenities-grid">
+              <div class="hp-chip-item selected" onclick="this.classList.toggle('selected')">Parking <span class="hp-chip-check">✓</span></div>
+              <div class="hp-chip-item selected" onclick="this.classList.toggle('selected')">Security <span class="hp-chip-check">✓</span></div>
+              <div class="hp-chip-item selected" onclick="this.classList.toggle('selected')">Lift <span class="hp-chip-check">✓</span></div>
+              <div class="hp-chip-item selected" onclick="this.classList.toggle('selected')">Power Backup <span class="hp-chip-check">✓</span></div>
+              <div class="hp-chip-item selected" onclick="this.classList.toggle('selected')">Balcony <span class="hp-chip-check">✓</span></div>
+              <div class="hp-chip-item" onclick="this.classList.toggle('selected')">Gym <span class="hp-chip-check">✓</span></div>
+              <div class="hp-chip-item" onclick="this.classList.toggle('selected')">Garden <span class="hp-chip-check">✓</span></div>
+              <div class="hp-chip-item" onclick="this.classList.toggle('selected')">Swimming Pool <span class="hp-chip-check">✓</span></div>
+              <div class="hp-chip-item" onclick="this.classList.toggle('selected')">Club House <span class="hp-chip-check">✓</span></div>
+            </div>
+          </div>
+
+          <!-- Section 4: Images & Gallery -->
+          <div class="card" style="padding: 24px;">
+            <div class="hp-card-header">
+              <div>
+                <div class="eyebrow">MEDIA &amp; GALLERY</div>
+                <h2 style="font-size:1.2rem; font-weight:700; color:#0B192C;">Property Images</h2>
+                <p style="font-size:0.84rem; color:#64748B; margin-top:2px;">Upload architectural and interior photography for your listing.</p>
+              </div>
+              <span id="imageCountBadge" class="badge-pill-cyan">5 Images Loaded</span>
+            </div>
+            
+            <!-- Hidden File Input for Real Browsing -->
+            <input type="file" id="propertyImageInput" multiple accept="image/png, image/jpeg, image/jpg, image/webp" style="display: none;"/>
+            
+            <!-- Interactive Upload Zone -->
+            <div class="hp-upload-zone" id="hpUploadZone" onclick="document.getElementById('propertyImageInput').click()">
+              <div style="font-size:1.8rem; color:#0284C7; margin-bottom:4px;">📷</div>
+              <div style="font-weight:700; font-size:0.95rem; color:#0B192C;">Upload Property Images</div>
+              <p style="font-size:0.78rem; color:#64748B; margin-top:2px;">Click to browse files or drag &amp; drop PNG, JPG, or WEBP photos</p>
+            </div>
+            
+            <!-- Dynamic Preview Gallery -->
+            <div class="hp-preview-gallery" id="imagePreviewGallery">
+              <!-- Rendered via JavaScript -->
+            </div>
+          </div>
+
+          <!-- Section 5: Pricing & AI Valuation -->
+          <div class="card" style="padding: 24px;">
+            <div class="hp-card-header">
+              <div>
+                <div class="eyebrow">FINANCIALS</div>
+                <h2 style="font-size:1.2rem; font-weight:700; color:#0B192C;">Pricing Details</h2>
+                <p style="font-size:0.84rem; color:#64748B; margin-top:2px;">Set the expected asking price for this property.</p>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="listedPrice">Listed Asking Price</label>
+              <input class="form-input" id="listedPrice" style="font-size:1.2rem; font-weight:700;" type="text" value="₹82.00 L"/>
+              <span style="font-size:0.75rem; color:#64748B; margin-top:4px;">Set the competitive price you want to list on the platform.</span>
+            </div>
+          </div>
+
+          <!-- AI Price Insight Box -->
+          <div class="hp-ai-box-wrap">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <span class="badge-pill-cyan" style="background:rgba(2,132,199,0.25); color:#38BDF8; border:1px solid rgba(56,189,248,0.3);">AI PRICE INSIGHT</span>
+              <span style="font-size:0.75rem; color:#94A3B8;">Model: ML Random Forest v2.8</span>
+            </div>
+            <h3 style="font-size:1.2rem; font-weight:700; margin-bottom:4px;">Check Your Property's Estimated Value</h3>
+            <p style="font-size:0.82rem; color:#94A3B8; margin-bottom:16px;">AI-assisted fair valuation based on micro-location parameters in Bodakdev, Ahmedabad.</p>
+            <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:12px; background:rgba(15,23,42,0.6); padding:14px; border-radius:8px; border:1px solid rgba(255,255,255,0.06);">
+              <div>
+                <div style="font-size:0.7rem; color:#94A3B8;">Listed Price</div>
+                <div style="font-size:1.15rem; font-weight:700; color:#FFFFFF;">₹82.00 L</div>
+              </div>
+              <div>
+                <div style="font-size:0.7rem; color:#94A3B8;">AI Estimate</div>
+                <div style="font-size:1.15rem; font-weight:700; color:#38BDF8;">₹78.50 L</div>
+              </div>
+              <div>
+                <div style="font-size:0.7rem; color:#94A3B8;">Market Variance</div>
+                <div style="font-size:1.15rem; font-weight:700; color:#34D399;">+₹3.50 L</div>
+              </div>
+              <div>
+                <div style="font-size:0.7rem; color:#94A3B8;">Confidence</div>
+                <div style="font-size:1.15rem; font-weight:700; color:#38BDF8;">89.4%</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons Bar -->
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px 0; border-top:1px solid #E2E8F0;">
+            <button class="btn-action-secondary" onclick="alert('Draft saved locally.');" type="button">Save as Draft</button>
+            <div style="display:flex; gap:10px;">
+              <a class="btn-action-secondary" href="seller-properties.html">Cancel</a>
+              <button id="publishBtn" class="btn-action-primary" onclick="publishProperty()" type="button">
+                Publish Property →
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Column: Sticky Live Preview & Checklist -->
+        <div class="hp-sticky-sidebar">
+          <div class="hp-live-card">
+            <div style="padding:12px 16px; border-bottom:1px solid #F1F5F9;">
+              <div class="eyebrow">BUYER VIEW PREVIEW</div>
+              <h4 style="font-size:0.9rem; font-weight:700; color:#0B192C;">How Buyers Will See Your Property</h4>
+            </div>
+            <div class="hp-live-thumb">
+              <img id="livePreviewImg" src="../assets/images/properties/architectural_photograph_of_a_luxury_modern_apartment_building_exterior_in.png" alt="Live Preview"/>
+              <span class="badge-pill-cyan" style="position:absolute; top:8px; left:8px; background:#0B192C; color:#FFFFFF;">FEATURED</span>
+            </div>
+            <div class="hp-live-body">
+              <h3 id="previewTitle" style="font-size:1rem; font-weight:700; color:#0B192C;">Skyline Premium Residence</h3>
+              <div id="previewLoc" style="font-size:0.78rem; color:#64748B;">Bodakdev, Ahmedabad • Apartment</div>
+              <div style="display:flex; gap:10px; font-size:0.78rem; color:#475569; padding:6px 0; border-top:1px solid #F1F5F9; border-bottom:1px solid #F1F5F9;">
+                <span>1,450 sq.ft</span> • <span>3 BHK</span> • <span>2 Bath</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:4px;">
+                <div>
+                  <div style="font-size:0.68rem; color:#64748B;">LISTED PRICE</div>
+                  <div id="previewPrice" style="font-size:1.2rem; font-weight:800; color:#0B192C;">₹82.00 L</div>
+                </div>
+                <div style="text-align:right;">
+                  <div style="font-size:0.68rem; color:#0284C7;">AI ESTIMATED</div>
+                  <div style="font-size:0.95rem; font-weight:700; color:#0284C7;">₹78.50 L</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="padding: 18px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <h4 style="font-size:0.88rem; font-weight:700; color:#0B192C;">Listing Readiness</h4>
+              <span class="badge-pill-cyan">85% Complete</span>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:8px; font-size:0.8rem; color:#475569;">
+              <div><span style="color:#059669; font-weight:700;">✓</span> Property details filled</div>
+              <div><span style="color:#059669; font-weight:700;">✓</span> Specifications defined</div>
+              <div><span style="color:#059669; font-weight:700;">✓</span> 5 Amenities selected</div>
+              <div><span style="color:#059669; font-weight:700;">✓</span> 5 Architectural photos</div>
+              <div><span style="color:#059669; font-weight:700;">✓</span> Pricing details set</div>
+              <div><span style="color:#D97706; font-weight:700;">○</span> Final publication review</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+    <!-- END: Main Content Area -->
+
+  </main>
+  <!-- END: Dashboard Layout -->
+
+  <!-- BEGIN: Approved HOUSEPREDICT 2.0 Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand-title">
+          <svg fill="none" height="22" stroke="currentColor" stroke-width="2" style="color: #38BDF8;" viewBox="0 0 24 24" width="22">
+            <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span>HOUSEPREDICT</span>
+        </div>
+        <div class="footer-tagline">DISCOVER. UNDERSTAND. DECIDE.</div>
+        <p class="footer-about-text">
+          AI-powered real estate insights for smarter property decisions. Delivering transparency to home buyers, sellers, and property owners.
+        </p>
+        <div class="footer-contact-item">
+          <svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="14"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          <span>Ahmedabad, Gujarat, India</span>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Platform</div>
+        <ul class="footer-links-list">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../pages/properties.html">Properties</a></li>
+          <li><a href="../pages/prediction.html">Price Prediction</a></li>
+          <li><a href="../index.html#how-it-works">How It Works</a></li>
+          <li><a href="../index.html#about">About Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">For Buyers</div>
+        <ul class="footer-links-list">
+          <li><a href="../pages/properties.html">Browse Properties</a></li>
+          <li><a href="../pages/compare.html">Compare Properties</a></li>
+          <li><a href="../pages/shortlist.html">Shortlisted Properties</a></li>
+          <li><a href="../pages/prediction.html">Price Insights</a></li>
+          <li><a href="../pages/prediction-history.html">Prediction History</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">For Sellers</div>
+        <ul class="footer-links-list">
+          <li><a href="../pages/add-property.html">List Your Property</a></li>
+          <li><a href="../pages/seller-properties.html">Manage Properties</a></li>
+          <li><a href="../pages/seller-enquiries.html">Property Enquiries</a></li>
+          <li><a href="../pages/prediction.html">Price Prediction</a></li>
+          <li><a href="../pages/seller-transactions.html">Transaction History</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Support</div>
+        <ul class="footer-links-list">
+          <li><a data-demo-link="true" href="#">Help Center</a></li>
+          <li><a data-demo-link="true" href="#">Contact Us</a></li>
+          <li><a data-demo-link="true" href="#">Privacy Policy</a></li>
+          <li><a data-demo-link="true" href="#">Terms &amp; Conditions</a></li>
+          <li><a data-demo-link="true" href="#">FAQs</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 HOUSEPREDICT. All rights reserved.</div>
+      <div>AI-powered real estate platform</div>
+    </div>
+  </footer>
+</div>
+
+<script src="../assets/js/api.js"></script>
+<script defer="True" src="../app.js"></script>
+<script>
+  // Dynamic live reflection to sticky preview
+  const titleInput = document.getElementById('propTitle');
+  const previewTitle = document.getElementById('previewTitle');
+  if (titleInput && previewTitle) {
+    titleInput.addEventListener('input', (e) => {
+      previewTitle.textContent = e.target.value.trim() || 'Untitled Property';
+    });
+  }
+
+  const priceInput = document.getElementById('listedPrice');
+  const previewPrice = document.getElementById('previewPrice');
+  if (priceInput && previewPrice) {
+    priceInput.addEventListener('input', (e) => {
+      previewPrice.textContent = e.target.value.trim() || '₹0.00 L';
+    });
+  }
+
+  const locInput = document.getElementById('propLoc');
+  const typeSelect = document.getElementById('propType');
+  const previewLoc = document.getElementById('previewLoc');
+  function updateLoc() {
+    if (previewLoc && locInput && typeSelect) {
+      previewLoc.textContent = `${locInput.value} • ${typeSelect.value}`;
+    }
+  }
+  if (locInput) locInput.addEventListener('input', updateLoc);
+  if (typeSelect) typeSelect.addEventListener('change', updateLoc);
+
+  // Real backend submission handler
+  async function publishProperty() {
+    const btn = document.getElementById('publishBtn');
+    const title = (document.getElementById('propTitle')?.value || '').trim();
+    const propType = document.getElementById('propType')?.value || 'Apartment';
+    const loc = (document.getElementById('propLoc')?.value || '').trim();
+    const areaRaw = document.getElementById('builtArea')?.value || '1450';
+    const bedRaw = document.getElementById('bedrooms')?.value || '3 BHK';
+    const bathRaw = document.getElementById('bathrooms')?.value || '2 Bathrooms';
+    const priceRaw = document.getElementById('listedPrice')?.value || '₹82.00 L';
+    const statusVal = document.getElementById('propStatus')?.value || 'Available';
+
+    if (!title) {
+      alert('Please enter a Property Title.');
+      document.getElementById('propTitle')?.focus();
+      return;
+    }
+    if (!loc) {
+      alert('Please enter the Property Location.');
+      document.getElementById('propLoc')?.focus();
+      return;
+    }
+
+    // Number conversions
+    const areaVal = parseFloat(areaRaw.replace(/[^0-9.]/g, '')) || 1200;
+    const bedMatch = bedRaw.match(/\d+/);
+    const bedroomsVal = bedMatch ? parseInt(bedMatch[0], 10) : 3;
+    const bathMatch = bathRaw.match(/\d+/);
+    const bathroomsVal = bathMatch ? parseInt(bathMatch[0], 10) : 2;
+
+    // Price parsing (e.g. ₹82.00 L or 8500000 or 1.45 Cr)
+    let priceVal = 8200000;
+    const cleanPrice = priceRaw.replace(/[₹,\s]/g, '');
+    if (/cr/i.test(cleanPrice)) {
+      const v = parseFloat(cleanPrice.replace(/cr/i, ''));
+      priceVal = isNaN(v) ? 10000000 : Math.round(v * 10000000);
+    } else if (/l(akh)?/i.test(cleanPrice)) {
+      const v = parseFloat(cleanPrice.replace(/l(akh)?/i, ''));
+      priceVal = isNaN(v) ? 8200000 : Math.round(v * 100000);
+    } else {
+      const v = parseFloat(cleanPrice);
+      priceVal = isNaN(v) ? 8200000 : v;
+    }
+
+    // Selected amenities
+    const selectedAmenities = Array.from(document.querySelectorAll('.hp-chip-item.selected'))
+      .map(el => el.textContent.replace('✓', '').trim());
+
+    const coverImg = (uploadedImages.length > 0)
+      ? uploadedImages[0].url
+      : 'assets/images/properties/architectural_photograph_of_a_luxury_modern_apartment_building_exterior_in.png';
+
+    // Map property type to category
+    let catId = 1;
+    const typeLow = propType.toLowerCase();
+    if (typeLow.includes('villa')) catId = 2;
+    else if (typeLow.includes('penthouse')) catId = 3;
+    else if (typeLow.includes('premium') || typeLow.includes('house')) catId = 4;
+    else catId = 1;
+
+    const u = (window.HP_API && window.HP_API.getUserLocal()) || null;
+    const sellerId = u ? (u.customer_id || u.Customer_ID || u.user_id || u.User_ID) : 2;
+
+    const payload = {
+      seller_id: sellerId,
+      property_name: title,
+      property_type: propType,
+      address: loc,
+      area: areaVal,
+      bedrooms: bedroomsVal,
+      bathrooms: bathroomsVal,
+      listed_price: priceVal,
+      category_id: catId,
+      description: `${bedroomsVal} BHK ${propType} in ${loc}. Features include ${selectedAmenities.join(', ') || 'standard amenities'}.`,
+      image_path: serverCoverPath || coverImg
+    };
+
+    if (btn) {
+      btn.disabled = true;
+      btn.innerHTML = `Saving to Database...`;
+    }
+
+    try {
+      let createdProp = null;
+      if (window.HP_API && typeof window.HP_API.createProperty === 'function') {
+        const res = await window.HP_API.createProperty(payload);
+        createdProp = res?.data || null;
+      }
+
+      // Also mirror to localStorage with associated seller_id for immediate UI responsiveness
+      const localProps = JSON.parse(localStorage.getItem('hp_seller_custom_properties') || '[]');
+      const assignedSellerId = (createdProp && (createdProp.seller_id || createdProp.Seller_ID)) || sellerId;
+      const newLocalProp = {
+        property_id: createdProp ? createdProp.property_id : Date.now(),
+        seller_id: assignedSellerId,
+        Seller_ID: assignedSellerId,
+        property_name: title,
+        property_type: propType,
+        address: loc,
+        area: areaVal,
+        bedrooms: bedroomsVal,
+        bathrooms: bathroomsVal,
+        listed_price: priceVal,
+        status: 'Available',
+        created_date: new Date().toISOString().split('T')[0],
+        image_path: serverCoverPath || coverImg,
+        amenities: selectedAmenities,
+        views: 1,
+        enquiries: 0
+      };
+      localProps.unshift(newLocalProp);
+      localStorage.setItem('hp_seller_custom_properties', JSON.stringify(localProps));
+
+      alert(`Success! "${title}" has been successfully added to the system and published to the marketplace.`);
+      window.location.href = 'seller-properties.html';
+    } catch (err) {
+      console.error("Backend property listing error:", err);
+      if (btn) {
+        btn.disabled = false;
+        btn.innerHTML = `Publish Property Listing`;
+      }
+      alert(`Property listing failed: ${err.message || "Please check your inputs and try again."}`);
+    }
+  }
+
+  // Real-time Image Upload & Gallery Engine
+  let serverCoverPath = '';
+  let uploadedImages = [
+    { url: "../assets/images/properties/architectural_photograph_of_a_luxury_modern_apartment_building_exterior_in.png", label: "Cover" },
+    { url: "../assets/images/properties/interior_photography_of_a_luxury_modern_apartment_living_room_in_ahmedabad.png", label: "Living" },
+    { url: "../assets/images/properties/interior_photography_of_a_modern_master_bedroom_in_a_luxury_apartment_plush.png", label: "Bedroom" },
+    { url: "../assets/images/properties/aerial_architectural_view_of_bodakdev_ahmedabad_upscale_residential.png", label: "Aerial" },
+    { url: "../assets/images/properties/architectural_photography_of_a_luxury_penthouse_rooftop_terrace_apartment_with.png", label: "Terrace" }
+  ];
+
+  function renderImageGallery() {
+    const gallery = document.getElementById('imagePreviewGallery');
+    const badge = document.getElementById('imageCountBadge');
+    const liveImg = document.getElementById('livePreviewImg');
+    if (!gallery) return;
+
+    if (badge) {
+      badge.textContent = `${uploadedImages.length} Image${uploadedImages.length === 1 ? '' : 's'} Added`;
+    }
+
+    if (uploadedImages.length > 0 && liveImg) {
+      liveImg.src = uploadedImages[0].url;
+    }
+
+    gallery.innerHTML = uploadedImages.map((img, idx) => `
+      <div class="hp-preview-card" id="previewCard_${idx}">
+        <img src="${img.url}" alt="${img.label || 'Property photo'}"/>
+        <span class="hp-preview-badge">${idx === 0 ? 'Cover' : (img.label || `Photo ${idx + 1}`)}</span>
+        <button class="hp-preview-remove" type="button" onclick="removeImage(${idx})" title="Remove photo">✕</button>
+      </div>
+    `).join('');
+  }
+
+  function removeImage(idx) {
+    if (idx >= 0 && idx < uploadedImages.length) {
+      uploadedImages.splice(idx, 1);
+      renderImageGallery();
+    }
+  }
+
+  function handleImageUpload(files) {
+    if (!files || !files.length) return;
+    const fileList = Array.from(files);
+    
+    // Replace default demo photos on user's first custom upload
+    if (uploadedImages.length > 0 && uploadedImages[0].url.includes('architectural_photograph_of_a_luxury_modern')) {
+      uploadedImages = [];
+    }
+
+    fileList.forEach(file => {
+      if (!file.type.startsWith('image/')) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        uploadedImages.push({
+          url: e.target.result,
+          label: uploadedImages.length === 0 ? "Cover" : `Photo ${uploadedImages.length + 1}`
+        });
+        renderImageGallery();
+      };
+      reader.readAsDataURL(file);
+
+      // Upload file to server
+      if (window.HP_API && typeof window.HP_API.uploadPropertyImage === 'function') {
+        window.HP_API.uploadPropertyImage(file).then(res => {
+          if (res?.data?.image_path && !serverCoverPath) {
+            serverCoverPath = res.data.image_path;
+          }
+        }).catch(err => {
+          console.warn("Server image upload note:", err);
+        });
+      }
+    });
+  }
+
+  const fileInput = document.getElementById('propertyImageInput');
+  if (fileInput) {
+    fileInput.addEventListener('change', (e) => {
+      handleImageUpload(e.target.files);
+    });
+  }
+
+  const uploadZone = document.getElementById('hpUploadZone');
+  if (uploadZone) {
+    ['dragenter', 'dragover'].forEach(eventName => {
+      uploadZone.addEventListener(eventName, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        uploadZone.classList.add('dragover');
+      });
+    });
+    ['dragleave', 'drop'].forEach(eventName => {
+      uploadZone.addEventListener(eventName, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        uploadZone.classList.remove('dragover');
+      });
+    });
+    uploadZone.addEventListener('drop', (e) => {
+      if (e.dataTransfer && e.dataTransfer.files) {
+        handleImageUpload(e.dataTransfer.files);
+      }
+    });
+  }
+
+  // Initial gallery render
+  renderImageGallery();
+</script>
+</body>
+</html>

@@ -1,0 +1,2754 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HOUSEPREDICT — Find the Right Home. Know the Right Price.</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+    /* CSS RESET & DESIGN TOKENS */
+    :root {
+      --color-primary-navy: #090e17;
+      --color-navy-dark: #0f172a;
+      --color-navy-surface: #131d31;
+      --color-navy-card: #18233c;
+      --color-navy-border: #1e2e4f;
+      --color-navy-border-light: rgba(255, 255, 255, 0.08);
+
+      --color-accent-teal: #0ea5e9;
+      --color-accent-teal-glow: rgba(14, 165, 233, 0.25);
+      --color-accent-cyan: #06b6d4;
+      --color-accent-emerald: #10b981;
+      
+      --color-text-light: #f8fafc;
+      --color-text-subtle: #94a3b8;
+      --color-text-muted: #64748b;
+
+      --color-white: #ffffff;
+      
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-heading: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+      --radius-pill: 9999px;
+
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.12);
+      --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
+      --shadow-lg: 0 25px 50px -12px rgba(2, 6, 23, 0.45);
+      --shadow-glow: 0 0 40px rgba(14, 165, 233, 0.18);
+      --shadow-card: 0 20px 40px -15px rgba(5, 10, 20, 0.6);
+
+      --container-max-width: 1280px;
+      --transition-smooth: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--color-primary-navy);
+      color: var(--color-text-light);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    .bg-grid-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        radial-gradient(circle at 15% 20%, rgba(14, 165, 233, 0.07) 0%, transparent 45%),
+        radial-gradient(circle at 85% 65%, rgba(6, 182, 212, 0.05) 0%, transparent 45%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(9, 14, 23, 0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--color-navy-border-light);
+      transition: var(--transition-smooth);
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .brand-icon-box {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, #0ea5e9, #0284c7);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
+      color: #ffffff;
+    }
+
+    .brand-icon-box svg {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .brand-title {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--color-text-light);
+    }
+
+    .brand-title span {
+      color: var(--color-accent-teal);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-link {
+      font-size: 0.938rem;
+      font-weight: 500;
+      color: var(--color-text-subtle);
+      transition: var(--transition-smooth);
+      position: relative;
+      padding: 6px 0;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--color-text-light);
+    }
+
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--color-accent-teal);
+      border-radius: 2px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 0.938rem;
+      border-radius: var(--radius-pill);
+      padding: 11px 22px;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      border: 1px solid transparent;
+      outline: none;
+      white-space: nowrap;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--color-text-subtle);
+    }
+
+    .btn-ghost:hover {
+      color: var(--color-text-light);
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, #0284c7);
+      color: #ffffff;
+      box-shadow: 0 4px 18px rgba(14, 165, 233, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+      box-shadow: 0 6px 24px rgba(14, 165, 233, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--color-text-light);
+      border-color: var(--color-navy-border);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-1px);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--color-navy-border);
+      border-radius: 8px;
+      width: 42px;
+      height: 42px;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-text-light);
+      cursor: pointer;
+    }
+
+    /* HERO */
+    .hero-section {
+      padding: 72px 0 60px 0;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.08fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      z-index: 2;
+    }
+
+    .eyebrow-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(14, 165, 233, 0.1);
+      border: 1px solid rgba(14, 165, 233, 0.24);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #38bdf8;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: #38bdf8;
+      box-shadow: 0 0 8px #38bdf8;
+    }
+
+    .hero-headline {
+      font-family: var(--font-heading);
+      font-size: 3.5rem;
+      line-height: 1.12;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      margin-bottom: 20px;
+    }
+
+    .hero-headline .highlight {
+      background: linear-gradient(135deg, #ffffff 40%, var(--color-accent-teal) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-paragraph {
+      font-size: 1.125rem;
+      line-height: 1.65;
+      color: var(--color-text-subtle);
+      margin-bottom: 36px;
+      max-width: 520px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .hero-cta-group .btn {
+      padding: 14px 28px;
+      font-size: 1rem;
+    }
+
+    .btn-icon {
+      width: 18px;
+      height: 18px;
+      transition: transform 0.2s ease;
+    }
+
+    .btn:hover .btn-icon {
+      transform: translateX(3px);
+    }
+
+    .hero-trust-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+      font-weight: 500;
+    }
+
+    .hero-trust-line svg {
+      width: 16px;
+      height: 16px;
+      color: var(--color-accent-teal);
+      flex-shrink: 0;
+    }
+
+    .hero-visual-wrapper {
+      position: relative;
+      width: 100%;
+    }
+
+    .property-frame {
+      position: relative;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border: 1px solid var(--color-navy-border-light);
+      background-color: var(--color-navy-card);
+      box-shadow: var(--shadow-card);
+      aspect-ratio: 4 / 3;
+    }
+
+    .property-main-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .property-frame:hover .property-main-img {
+      transform: scale(1.03);
+    }
+
+    .property-frame-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(9, 14, 23, 0.15) 0%, rgba(9, 14, 23, 0.5) 100%);
+      pointer-events: none;
+    }
+
+    .live-badge {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: rgba(9, 14, 23, 0.75);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      z-index: 3;
+    }
+
+    .live-badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--color-accent-emerald);
+      box-shadow: 0 0 10px var(--color-accent-emerald);
+    }
+
+    .floating-prop-card {
+      position: absolute;
+      bottom: -22px;
+      left: -24px;
+      background: rgba(19, 29, 49, 0.94);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      width: 290px;
+      box-shadow: var(--shadow-lg);
+      z-index: 5;
+      transition: var(--transition-smooth);
+    }
+
+    .floating-prop-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(14, 165, 233, 0.3);
+    }
+
+    .prop-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 6px;
+    }
+
+    .prop-name {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #ffffff;
+      line-height: 1.3;
+    }
+
+    .prop-location {
+      font-size: 0.8125rem;
+      color: var(--color-text-subtle);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+
+    .prop-specs {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.8125rem;
+      color: var(--color-text-muted);
+      font-weight: 500;
+    }
+
+    .prop-price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .prop-price-label {
+      font-size: 0.75rem;
+      color: var(--color-text-subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .prop-price-value {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .floating-ai-card {
+      position: absolute;
+      top: 28px;
+      right: -24px;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(14, 165, 233, 0.35);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      width: 250px;
+      box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.5), var(--shadow-glow);
+      z-index: 5;
+      transition: var(--transition-smooth);
+    }
+
+    .floating-ai-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .ai-badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .ai-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.2), rgba(6, 182, 212, 0.15));
+      border: 1px solid rgba(14, 165, 233, 0.35);
+      color: #38bdf8;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    .ai-accuracy-tag {
+      font-size: 0.6875rem;
+      color: var(--color-accent-emerald);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .ai-price-label {
+      font-size: 0.75rem;
+      color: var(--color-text-subtle);
+      margin-bottom: 2px;
+    }
+
+    .ai-price-value {
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+
+    .ai-valuation-note {
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* SEARCH PANEL */
+    .search-panel-wrapper {
+      margin-top: 64px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .search-panel {
+      background: rgba(19, 29, 49, 0.8);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--color-navy-border);
+      border-radius: var(--radius-xl);
+      padding: 24px 30px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .search-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .search-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-title-group svg {
+      width: 20px;
+      height: 20px;
+      color: var(--color-accent-teal);
+    }
+
+    .search-title {
+      font-family: var(--font-heading);
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .search-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--color-text-subtle);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .search-tab-btn.active {
+      background: rgba(14, 165, 233, 0.15);
+      border-color: rgba(14, 165, 233, 0.35);
+      color: #38bdf8;
+    }
+
+    .search-controls-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr 1fr 1.2fr;
+      gap: 16px;
+      align-items: end;
+    }
+
+    .control-item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .control-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-text-subtle);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .control-label svg {
+      width: 14px;
+      height: 14px;
+      color: var(--color-accent-teal);
+    }
+
+    .control-input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .control-select {
+      width: 100%;
+      height: 50px;
+      background: rgba(9, 14, 23, 0.6);
+      border: 1px solid var(--color-navy-border);
+      border-radius: var(--radius-md);
+      color: #ffffff;
+      padding: 0 16px;
+      font-size: 0.938rem;
+      font-weight: 500;
+      appearance: none;
+      transition: var(--transition-smooth);
+      padding-right: 36px;
+      cursor: pointer;
+    }
+
+    .control-select option {
+      background-color: var(--color-navy-dark);
+      color: #ffffff;
+    }
+
+    .control-select:focus {
+      outline: none;
+      border-color: var(--color-accent-teal);
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+    }
+
+    .select-chevron {
+      position: absolute;
+      right: 14px;
+      pointer-events: none;
+      width: 16px;
+      height: 16px;
+      color: var(--color-text-muted);
+    }
+
+    .btn-search {
+      width: 100%;
+      height: 50px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #0ea5e9, #0284c7);
+      color: #ffffff;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: var(--transition-smooth);
+      box-shadow: 0 4px 20px rgba(14, 165, 233, 0.35);
+    }
+
+    .btn-search:hover {
+      background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+      box-shadow: 0 6px 25px rgba(14, 165, 233, 0.5);
+      transform: translateY(-1px);
+    }
+
+    /* STATS STRIP */
+    .stats-section {
+      padding: 50px 0 64px 0;
+      position: relative;
+    }
+
+    .stats-card {
+      background: rgba(19, 29, 49, 0.5);
+      border: 1px solid var(--color-navy-border);
+      border-radius: var(--radius-xl);
+      padding: 36px 40px;
+      backdrop-filter: blur(10px);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      position: relative;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .stat-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: -16px;
+      top: 15%;
+      height: 70%;
+      width: 1px;
+      background: var(--color-navy-border-light);
+    }
+
+    .stat-value {
+      font-family: var(--font-heading);
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.1;
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .stat-value .stat-accent {
+      color: var(--color-accent-teal);
+    }
+
+    .stat-label {
+      font-size: 0.938rem;
+      color: var(--color-text-subtle);
+      font-weight: 500;
+    }
+
+    .stat-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.75rem;
+      color: var(--color-accent-emerald);
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    /* FEATURED PROPERTIES */
+    .featured-section {
+      padding: 40px 0 90px 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .featured-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 44px;
+    }
+
+    .featured-header-content {
+      max-width: 680px;
+    }
+
+    .featured-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #38bdf8;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .featured-eyebrow::before {
+      content: '';
+      width: 18px;
+      height: 2px;
+      background: #38bdf8;
+      border-radius: 2px;
+    }
+
+    .featured-title {
+      font-family: var(--font-heading);
+      font-size: 2.35rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .featured-subtitle {
+      font-size: 1rem;
+      color: var(--color-text-subtle);
+      line-height: 1.6;
+    }
+
+    .featured-view-all {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.938rem;
+      font-weight: 600;
+      color: #38bdf8;
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      background: rgba(14, 165, 233, 0.08);
+      border: 1px solid rgba(14, 165, 233, 0.25);
+      transition: var(--transition-smooth);
+      white-space: nowrap;
+    }
+
+    .featured-view-all:hover {
+      background: rgba(14, 165, 233, 0.16);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .properties-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .property-card {
+      background: var(--color-navy-card);
+      border: 1px solid var(--color-navy-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition-smooth);
+      position: relative;
+    }
+
+    .property-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.6), 0 0 30px rgba(14, 165, 233, 0.2);
+      border-color: rgba(14, 165, 233, 0.45);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--color-navy-surface);
+    }
+
+    .card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .property-card:hover .card-img {
+      transform: scale(1.06);
+    }
+
+    .card-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(9, 14, 23, 0.4) 0%, transparent 40%, rgba(9, 14, 23, 0.55) 100%);
+      pointer-events: none;
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 2;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      backdrop-filter: blur(8px);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .badge-featured {
+      background: rgba(14, 165, 233, 0.85);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
+    }
+
+    .badge-ai {
+      background: rgba(6, 182, 212, 0.88);
+      color: #042f2e;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(6, 182, 212, 0.35);
+    }
+
+    .badge-verified {
+      background: rgba(16, 185, 129, 0.88);
+      color: #022c22;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+    }
+
+    .badge-premium {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.9), rgba(14, 165, 233, 0.9));
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(168, 85, 247, 0.35);
+    }
+
+    .card-bookmark-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 2;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(9, 14, 23, 0.65);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #cbd5e1;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .card-bookmark-btn:hover {
+      background: rgba(9, 14, 23, 0.9);
+      border-color: rgba(14, 165, 233, 0.5);
+      color: #38bdf8;
+      transform: scale(1.08);
+    }
+
+    .card-bookmark-btn.bookmarked {
+      background: rgba(14, 165, 233, 0.25);
+      border-color: #38bdf8;
+      color: #38bdf8;
+    }
+
+    .card-bookmark-btn.bookmarked svg {
+      fill: #38bdf8;
+    }
+
+    .card-bookmark-btn svg {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+    }
+
+    .card-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .card-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .card-type {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--color-accent-teal);
+    }
+
+    .card-status-pill {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--color-text-subtle);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .card-title {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .card-location {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.8125rem;
+      color: var(--color-text-subtle);
+      margin-bottom: 16px;
+    }
+
+    .card-location svg {
+      width: 14px;
+      height: 14px;
+      color: var(--color-accent-teal);
+      flex-shrink: 0;
+    }
+
+    .card-price-block {
+      background: rgba(9, 14, 23, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .price-col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .price-label {
+      font-size: 0.6875rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      margin-bottom: 2px;
+    }
+
+    .price-val {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .ai-estimate-box {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.12), rgba(6, 182, 212, 0.08));
+      border: 1px solid rgba(14, 165, 233, 0.3);
+      border-radius: 8px;
+      padding: 6px 10px;
+      text-align: right;
+    }
+
+    .ai-estimate-label {
+      font-size: 0.625rem;
+      font-weight: 700;
+      color: #38bdf8;
+      text-transform: uppercase;
+      margin-bottom: 1px;
+    }
+
+    .ai-estimate-val {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+
+    .card-specs {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      margin-bottom: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 0.8125rem;
+      color: var(--color-text-subtle);
+    }
+
+    .card-spec-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .card-spec-item svg {
+      width: 14px;
+      height: 14px;
+      color: var(--color-text-muted);
+    }
+
+    .btn-card-action {
+      width: 100%;
+      height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--color-text-light);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--color-navy-border);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .btn-card-action:hover {
+      background: rgba(14, 165, 233, 0.12);
+      border-color: rgba(14, 165, 233, 0.4);
+      color: #38bdf8;
+      transform: translateY(-2px);
+    }
+
+    /* WHY HOUSEPREDICT / AI INTELLIGENCE */
+    .ai-intel-section {
+      padding: 60px 0 90px 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .intel-section-header {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 56px auto;
+    }
+
+    .intel-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #38bdf8;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .intel-eyebrow::before,
+    .intel-eyebrow::after {
+      content: '';
+      width: 18px;
+      height: 2px;
+      background: #38bdf8;
+      border-radius: 2px;
+    }
+
+    .intel-main-title {
+      font-family: var(--font-heading);
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .intel-main-subtitle {
+      font-size: 1.0625rem;
+      color: var(--color-text-subtle);
+      line-height: 1.65;
+    }
+
+    .intel-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 36px;
+      align-items: stretch;
+    }
+
+    .ai-panel-card {
+      background: linear-gradient(180deg, #131d31 0%, #0f172a 100%);
+      border: 1px solid rgba(14, 165, 233, 0.28);
+      border-radius: var(--radius-xl);
+      padding: 34px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 50px -12px rgba(5, 11, 20, 0.7), 0 0 35px rgba(14, 165, 233, 0.12);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ai-panel-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #0ea5e9, #06b6d4, #10b981);
+    }
+
+    .ai-panel-header {
+      margin-bottom: 22px;
+    }
+
+    .ai-panel-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #38bdf8;
+      margin-bottom: 8px;
+    }
+
+    .ai-panel-eyebrow svg {
+      width: 14px;
+      height: 14px;
+      color: #38bdf8;
+    }
+
+    .ai-panel-title {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .ai-panel-desc {
+      font-size: 0.938rem;
+      color: var(--color-text-subtle);
+      line-height: 1.55;
+    }
+
+    .ai-showcase-box {
+      background: rgba(9, 14, 23, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .showcase-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .showcase-name {
+      font-family: var(--font-heading);
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .showcase-location {
+      font-size: 0.8125rem;
+      color: var(--color-text-subtle);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .showcase-specs-pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(14, 165, 233, 0.12);
+      border: 1px solid rgba(14, 165, 233, 0.25);
+      color: #38bdf8;
+      white-space: nowrap;
+    }
+
+    .showcase-price-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .price-box {
+      background: rgba(24, 35, 60, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .price-box.highlight {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.15), rgba(6, 182, 212, 0.08));
+      border-color: rgba(14, 165, 233, 0.35);
+    }
+
+    .price-box-label {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-text-subtle);
+      margin-bottom: 4px;
+    }
+
+    .price-box.highlight .price-box-label {
+      color: #38bdf8;
+    }
+
+    .price-box-val {
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.15;
+    }
+
+    .price-box.highlight .price-box-val {
+      color: #38bdf8;
+    }
+
+    .comparison-delta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      background: rgba(234, 179, 8, 0.08);
+      border: 1px solid rgba(234, 179, 8, 0.22);
+      border-radius: var(--radius-sm);
+      font-size: 0.8125rem;
+    }
+
+    .delta-text {
+      color: #fde047;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .delta-tag {
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #facc15;
+    }
+
+    .confidence-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .confidence-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8125rem;
+    }
+
+    .confidence-label {
+      color: var(--color-text-subtle);
+      font-weight: 500;
+    }
+
+    .confidence-score {
+      color: var(--color-accent-emerald);
+      font-weight: 700;
+      font-family: var(--font-heading);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .confidence-bar-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .confidence-bar-fill {
+      width: 89.4%;
+      height: 100%;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #0ea5e9, #10b981);
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+    }
+
+    .market-range-block {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .range-labels-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.75rem;
+    }
+
+    .range-fair-text {
+      color: var(--color-accent-teal);
+      font-weight: 600;
+    }
+
+    .range-ask-text {
+      color: #facc15;
+      font-weight: 600;
+    }
+
+    .range-visual-track {
+      position: relative;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 9999px;
+    }
+
+    .range-zone-fair {
+      position: absolute;
+      left: 15%;
+      width: 55%;
+      height: 100%;
+      background: rgba(14, 165, 233, 0.35);
+      border: 1px solid rgba(14, 165, 233, 0.7);
+      border-radius: 9999px;
+    }
+
+    .range-marker-ask {
+      position: absolute;
+      left: 82%;
+      top: -3px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #eab308;
+      border: 2px solid #0f172a;
+      box-shadow: 0 0 8px rgba(234, 179, 8, 0.7);
+      transform: translateX(-50%);
+    }
+
+    .range-legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.6875rem;
+      color: var(--color-text-muted);
+    }
+
+    .market-insight-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.8125rem;
+      color: var(--color-text-subtle);
+      line-height: 1.45;
+      padding-top: 4px;
+    }
+
+    .market-insight-note svg {
+      width: 16px;
+      height: 16px;
+      color: var(--color-accent-teal);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .intel-features-column {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .intel-feature-card {
+      background: var(--color-navy-card);
+      border: 1px solid var(--color-navy-border);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      display: flex;
+      align-items: flex-start;
+      gap: 22px;
+      transition: var(--transition-smooth);
+    }
+
+    .intel-feature-card:hover {
+      transform: translateX(4px);
+      border-color: rgba(14, 165, 233, 0.4);
+      box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.5), 0 0 25px rgba(14, 165, 233, 0.12);
+      background: #192642;
+    }
+
+    .feature-icon-box {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: var(--transition-smooth);
+    }
+
+    .feature-icon-box.icon-blue {
+      background: rgba(14, 165, 233, 0.12);
+      border: 1px solid rgba(14, 165, 233, 0.3);
+      color: #38bdf8;
+    }
+
+    .feature-icon-box.icon-cyan {
+      background: rgba(6, 182, 212, 0.12);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+      color: #22d3ee;
+    }
+
+    .feature-icon-box.icon-emerald {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #34d399;
+    }
+
+    .feature-content {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .feature-title {
+      font-family: var(--font-heading);
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .feature-desc {
+      font-size: 0.938rem;
+      color: var(--color-text-subtle);
+      line-height: 1.6;
+    }
+
+    /* HOW IT WORKS SECTION */
+    .how-it-works-section {
+      padding: 60px 0 100px 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hiw-header {
+      text-align: center;
+      max-width: 740px;
+      margin: 0 auto 60px auto;
+    }
+
+    .hiw-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #38bdf8;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .hiw-eyebrow::before,
+    .hiw-eyebrow::after {
+      content: '';
+      width: 18px;
+      height: 2px;
+      background: #38bdf8;
+      border-radius: 2px;
+    }
+
+    .hiw-title {
+      font-family: var(--font-heading);
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .hiw-subtitle {
+      font-size: 1.0625rem;
+      color: var(--color-text-subtle);
+      line-height: 1.65;
+    }
+
+    .hiw-track-wrapper {
+      position: relative;
+      width: 100%;
+    }
+
+    .hiw-connector-line {
+      position: absolute;
+      top: 50px;
+      left: 12.5%;
+      right: 12.5%;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(14, 165, 233, 0.3) 0%, rgba(6, 182, 212, 0.5) 50%, rgba(16, 185, 129, 0.3) 100%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hiw-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hiw-step-card {
+      background: var(--color-navy-card);
+      border: 1px solid var(--color-navy-border);
+      border-radius: var(--radius-xl);
+      padding: 30px 24px 28px 24px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .hiw-step-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(14, 165, 233, 0.4);
+      box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.55), 0 0 25px rgba(14, 165, 233, 0.12);
+    }
+
+    .hiw-step-card.hiw-ai-highlight {
+      border-color: rgba(14, 165, 233, 0.4);
+      background: linear-gradient(180deg, #192742 0%, #141f36 100%);
+      box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.5), 0 0 24px rgba(14, 165, 233, 0.14);
+    }
+
+    .hiw-step-card.hiw-ai-highlight:hover {
+      border-color: #38bdf8;
+      box-shadow: 0 22px 45px -12px rgba(0, 0, 0, 0.6), 0 0 35px rgba(14, 165, 233, 0.28);
+    }
+
+    .hiw-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .hiw-step-num {
+      font-family: var(--font-heading);
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: rgba(148, 163, 184, 0.45);
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .hiw-ai-highlight .hiw-step-num {
+      color: rgba(56, 189, 248, 0.75);
+    }
+
+    .hiw-step-badge {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-text-subtle);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .hiw-ai-highlight .hiw-step-badge {
+      color: #38bdf8;
+      background: rgba(14, 165, 233, 0.15);
+      border-color: rgba(14, 165, 233, 0.35);
+      box-shadow: 0 0 12px rgba(14, 165, 233, 0.2);
+    }
+
+    .hiw-icon-node {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+      background: rgba(14, 165, 233, 0.1);
+      border: 1px solid rgba(14, 165, 233, 0.25);
+      color: #38bdf8;
+      transition: var(--transition-smooth);
+    }
+
+    .hiw-step-card:hover .hiw-icon-node {
+      transform: scale(1.06);
+      background: rgba(14, 165, 233, 0.18);
+      border-color: rgba(14, 165, 233, 0.45);
+      box-shadow: 0 0 18px rgba(14, 165, 233, 0.3);
+    }
+
+    .hiw-icon-node svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .hiw-ai-highlight .hiw-icon-node {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.22), rgba(6, 182, 212, 0.18));
+      border-color: rgba(14, 165, 233, 0.45);
+      box-shadow: 0 0 16px rgba(14, 165, 233, 0.25);
+    }
+
+    .hiw-step-title {
+      font-family: var(--font-heading);
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .hiw-step-desc {
+      font-size: 0.938rem;
+      color: var(--color-text-subtle);
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    .hiw-mini-ai-box {
+      margin-top: auto;
+      padding: 8px 12px;
+      background: rgba(14, 165, 233, 0.1);
+      border: 1px dashed rgba(14, 165, 233, 0.38);
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #38bdf8;
+      letter-spacing: 0.03em;
+    }
+
+    /* RESPONSIVE STYLES */
+    @media (max-width: 1200px) {
+      .properties-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .intel-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .hiw-steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hiw-connector-line {
+        display: none;
+      }
+    }
+
+    @media (max-width: 992px) {
+      .featured-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .intel-grid {
+        grid-template-columns: 1fr;
+      }
+      .search-controls-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .btn-search {
+        grid-column: span 2;
+      }
+      .hero-headline {
+        font-size: 3rem;
+      }
+    }
+
+    @media (max-width: 840px) {
+      .nav-links, .nav-actions {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .stat-item:nth-child(2)::after {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 18px;
+      }
+      .hero-headline {
+        font-size: 2.2rem;
+      }
+      .properties-grid {
+        grid-template-columns: 1fr;
+      }
+      .hiw-steps-grid {
+        grid-template-columns: 1fr;
+      }
+      .search-controls-grid {
+        grid-template-columns: 1fr;
+      }
+      .btn-search {
+        grid-column: span 1;
+      }
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      .floating-prop-card,
+      .floating-ai-card {
+        position: relative;
+        left: 0;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        width: 100%;
+        margin-top: 14px;
+      }
+    }
+  </style>
+<style class="">
+.hiw-track-wrapper {
+  position: relative;
+  width: 100%;
+}
+.hiw-connector-line {
+  position: absolute;
+  top: 98px;
+  left: calc(12.5% + 26px);
+  right: calc(12.5% + 26px);
+  height: 2px;
+  background: linear-gradient(90deg, rgba(14, 165, 233, 0.15) 0%, rgba(14, 165, 233, 0.45) 30%, rgba(6, 182, 212, 0.6) 65%, rgba(16, 185, 129, 0.4) 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+.hiw-node {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 8px #38bdf8, 0 0 14px rgba(14, 165, 233, 0.7);
+}
+.hiw-node-1 { left: 33.333%; }
+.hiw-node-2 { left: 66.666%; }
+.hiw-node-3 { left: 100%; }
+.hiw-step-card {
+  position: relative;
+  z-index: 3;
+}
+@media (max-width: 1200px) {
+  .hiw-connector-line {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .hiw-steps-grid {
+    position: relative;
+  }
+  .hiw-step-card:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 49px;
+    bottom: -24px;
+    width: 2px;
+    height: 24px;
+    background: linear-gradient(180deg, rgba(14, 165, 233, 0.5) 0%, rgba(6, 182, 212, 0.3) 100%);
+    z-index: 1;
+  }
+}
+</style></head>
+<body>
+<div aria-hidden="true" class="bg-grid-overlay"></div>
+<!-- NAVBAR -->
+<header class="navbar" role="banner">
+<div class="container nav-container">
+<a aria-label="HOUSEPREDICT Home" class="brand-logo" data-demo-link="true" href="#">
+<div class="brand-icon-box">
+<svg viewbox="0 0 24 24">
+<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+<polyline points="9 22 9 12 15 12 15 22"></polyline>
+</svg>
+</div>
+<span class="brand-title">HOUSE<span class="">PREDICT</span></span>
+</a>
+<nav aria-label="Main Navigation" role="navigation">
+<ul class="nav-links">
+<li class=""><a class="nav-link active" href="../index.html">Home</a></li>
+<li class=""><a class="nav-link" href="../pages/properties.html">Properties</a></li>
+<li class=""><a class="nav-link" href="../pages/prediction.html">Price Prediction</a></li>
+<li class=""><a class="nav-link" href="../index.html#how-it-works">How It Works</a></li>
+<li class=""><a class="nav-link" href="../index.html#about">About</a></li>
+</ul>
+</nav>
+<div class="nav-actions">
+<button class="btn btn-ghost" data-route="login.html" id="signInBtn" type="button">Sign In</button>
+<button class="btn btn-primary" data-route="login.html#register" id="getStartedBtn" type="button">Get Started</button>
+</div>
+<button aria-label="Toggle navigation menu" class="mobile-menu-btn" type="button">
+<svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24" width="22">
+<line x1="3" x2="21" y1="12" y2="12"></line>
+<line x1="3" x2="21" y1="6" y2="6"></line>
+<line x1="3" x2="21" y1="18" y2="18"></line>
+</svg>
+</button>
+</div>
+</header>
+<main>
+<!-- HERO SECTION -->
+<section class="hero-section" id="home">
+<div class="container">
+<div class="hero-grid">
+<div class="hero-content">
+<div class="eyebrow-badge">
+<span class="eyebrow-dot"></span>
+              AI-POWERED REAL ESTATE PLATFORM
+            </div>
+<h1 class="hero-headline">
+              Find the Right Home.<br/>
+<span class="highlight">Know the Right Price.</span>
+</h1>
+<p class="hero-paragraph">
+              Discover properties, compare market values, and explore data-driven price insights — all in one place.
+            </p>
+<div class="hero-cta-group">
+<button class="btn btn-primary" data-route="properties.html" id="exploreBtn" type="button">
+<span class="">Explore Properties</span>
+<svg class="btn-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24">
+<line x1="5" x2="19" y1="12" y2="12"></line>
+<polyline points="12 5 19 12 12 19"></polyline>
+</svg>
+</button>
+<button class="btn btn-secondary" id="predictBtn" type="button">
+<svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+</svg>
+<span class="">Predict Property Price</span>
+</button>
+</div>
+<div class="hero-trust-line">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+<path d="m9 12 2 2 4-4"></path>
+</svg>
+<span class="">Data-driven property insights • Smarter decisions • Built for buyers and sellers</span>
+</div>
+</div>
+<div class="hero-visual-wrapper">
+<div class="property-frame">
+<img alt="Skyline Premium Residence luxury modern estate exterior in Bodakdev Ahmedabad" class="property-main-img" src="../assets/images/properties/architectural_photograph_of_a_luxury_modern_apartment_building_exterior_in.png"/>
+<div class="property-frame-overlay"></div>
+<div class="live-badge">
+<span class="live-badge-dot"></span>
+<span class="">Verified Listing</span>
+</div>
+</div>
+<!-- Floating Prop Card -->
+<aside aria-label="Featured Property Card" class="floating-prop-card">
+<div class="prop-card-header">
+<div>
+<h3 class="prop-name">Skyline Premium Residence</h3>
+<p class="prop-location">
+<svg fill="none" height="13" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="13">
+<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+<circle cx="12" cy="10" r="3"></circle>
+</svg>
+                    Bodakdev, Ahmedabad
+                  </p>
+</div>
+</div>
+<div class="prop-specs">
+<span class="">3 BHK</span>
+<span class="">•</span>
+<span class="">1,450 sq.ft</span>
+<span class="">•</span>
+<span class="">Ready to Move</span>
+</div>
+<div class="prop-price-row">
+<div>
+<div class="prop-price-label">Asking Price</div>
+<div class="prop-price-value">₹82.00 L</div>
+</div>
+<span class="" style="font-size: 0.75rem; color: var(--color-accent-teal); font-weight: 600; padding: 4px 8px; background: rgba(14,165,233,0.1); border-radius: 4px;">Prime Locality</span>
+</div>
+</aside>
+<!-- Floating AI Card -->
+<aside aria-label="AI Price Insight" class="floating-ai-card">
+<div class="ai-badge-row">
+<span class="ai-status-badge">
+<svg fill="currentColor" height="12" viewbox="0 0 24 24" width="12">
+<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+</svg>
+                  AI INSIGHT
+                </span>
+<span class="ai-accuracy-tag">
+<svg fill="none" height="12" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24" width="12">
+<polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+                  High Confidence
+                </span>
+</div>
+<div class="ai-price-label">AI Estimated Value</div>
+<div class="ai-price-value">₹78.50 L</div>
+<div class="ai-valuation-note">
+<svg fill="none" height="13" stroke="currentColor" stroke-width="2" style="color: var(--color-accent-teal);" viewbox="0 0 24 24" width="13">
+<line x1="12" x2="12" y1="1" y2="23"></line>
+<path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+</svg>
+<span class="">Fair Market Range: ₹77.8L – ₹80.2L</span>
+</div>
+</aside>
+</div>
+</div>
+<!-- SEARCH PANEL -->
+<div class="search-panel-wrapper">
+<section aria-labelledby="searchHeading" class="search-panel">
+<div class="search-header">
+<div class="search-title-group">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="11" cy="11" r="8"></circle>
+<line x1="21" x2="16.65" y1="21" y2="16.65"></line>
+</svg>
+<h2 class="search-title" id="searchHeading">Find your next property</h2>
+</div>
+<div class="search-tabs">
+<button class="search-tab-btn active" type="button">Buy</button>
+<button class="search-tab-btn" type="button">Estimate Price</button>
+</div>
+</div>
+<form class="search-controls-grid" onsubmit="event.preventDefault();">
+<div class="control-item">
+<label class="control-label" for="searchLocation">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+<circle cx="12" cy="10" r="3"></circle>
+</svg>
+                  Location
+                </label>
+<div class="control-input-wrapper">
+<select class="control-select" id="searchLocation">
+<option value="bodakdev">Bodakdev, Ahmedabad</option>
+<option value="satellite">Satellite, Ahmedabad</option>
+<option value="sg-highway">SG Highway, Ahmedabad</option>
+<option value="vastrapur">Vastrapur, Ahmedabad</option>
+<option value="bopal">South Bopal, Ahmedabad</option>
+<option value="prahlad-nagar">Prahlad Nagar, Ahmedabad</option>
+</select>
+<svg class="select-chevron" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<polyline points="6 9 12 15 18 9"></polyline>
+</svg>
+</div>
+</div>
+<div class="control-item">
+<label class="control-label" for="searchPropType">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<rect height="18" rx="2" ry="2" width="18" x="3" y="3"></rect>
+<line x1="9" x2="9" y1="3" y2="21"></line>
+</svg>
+                  Property Type
+                </label>
+<div class="control-input-wrapper">
+<select class="control-select" id="searchPropType">
+<option value="apartment">Apartment / Flat</option>
+<option value="villa">Luxury Villa / Bungalow</option>
+<option value="penthouse">Penthouse</option>
+<option value="plot">Residential Plot</option>
+</select>
+<svg class="select-chevron" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<polyline points="6 9 12 15 18 9"></polyline>
+</svg>
+</div>
+</div>
+<div class="control-item">
+<label class="control-label" for="searchBudget">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<line x1="12" x2="12" y1="1" y2="23"></line>
+<path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+</svg>
+                  Budget
+                </label>
+<div class="control-input-wrapper">
+<select class="control-select" id="searchBudget">
+<option value="50-80">₹50 L – ₹80 L</option>
+<option selected="" value="80-120">₹80 L – ₹1.2 Cr</option>
+<option value="120-200">₹1.2 Cr – ₹2.0 Cr</option>
+<option value="200plus">₹2.0 Cr+</option>
+</select>
+<svg class="select-chevron" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<polyline points="6 9 12 15 18 9"></polyline>
+</svg>
+</div>
+</div>
+<div class="control-item">
+<label class="control-label" for="searchBedrooms">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"></path>
+</svg>
+                  Bedrooms
+                </label>
+<div class="control-input-wrapper">
+<select class="control-select" id="searchBedrooms">
+<option value="2bhk">2 BHK</option>
+<option selected="" value="3bhk">3 BHK</option>
+<option value="4bhk">4 BHK</option>
+<option value="5bhk">5+ BHK</option>
+</select>
+<svg class="select-chevron" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<polyline points="6 9 12 15 18 9"></polyline>
+</svg>
+</div>
+</div>
+<div class="control-item">
+<button class="btn-search" data-route="properties.html" id="mainSearchBtn" type="button">
+<svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24" width="18">
+<circle cx="11" cy="11" r="8"></circle>
+<line x1="21" x2="16.65" y1="21" y2="16.65"></line>
+</svg>
+<span class="">Search Properties</span>
+</button>
+</div>
+</form>
+</section>
+</div>
+</div>
+</section>
+<!-- STATS STRIP -->
+<section aria-label="Platform Statistics" class="stats-section">
+<div class="container">
+<div class="stats-card">
+<div class="stats-grid">
+<div class="stat-item">
+<div class="stat-value">2,500<span class="stat-accent">+</span></div>
+<div class="stat-label">Properties Listed</div>
+<div class="stat-indicator">
+<svg fill="none" height="12" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24" width="12">
+<polyline points="18 15 12 9 6 15"></polyline>
+</svg>
+<span class="">Active &amp; verified inventory</span>
+</div>
+</div>
+<div class="stat-item">
+<div class="stat-value">1,800<span class="stat-accent">+</span></div>
+<div class="stat-label">Happy Buyers</div>
+<div class="stat-indicator">
+<svg fill="none" height="12" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24" width="12">
+<polyline points="18 15 12 9 6 15"></polyline>
+</svg>
+<span class="">Satisfied transactions</span>
+</div>
+</div>
+<div class="stat-item">
+<div class="stat-value">89.4<span class="stat-accent">%</span></div>
+<div class="stat-label">Model Accuracy</div>
+<div class="stat-indicator">
+<svg fill="none" height="12" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24" width="12">
+<polyline points="18 15 12 9 6 15"></polyline>
+</svg>
+<span class="">Benchmarked against registry</span>
+</div>
+</div>
+<div class="stat-item">
+<div class="stat-value">50<span class="stat-accent">+</span></div>
+<div class="stat-label">Locations</div>
+<div class="stat-indicator">
+<svg fill="none" height="12" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24" width="12">
+<polyline points="18 15 12 9 6 15"></polyline>
+</svg>
+<span class="">Urban micromarkets tracked</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FEATURED PROPERTIES SECTION -->
+<section aria-label="Featured Properties" class="featured-section" id="properties">
+<div class="container">
+<div class="featured-header">
+<div class="featured-header-content">
+<div class="featured-eyebrow">Featured Properties</div>
+<h2 class="featured-title">Explore Properties That Stand Out</h2>
+<p class="featured-subtitle">
+              Discover handpicked properties with market insights and AI-estimated values to help you make smarter real estate decisions.
+            </p>
+</div>
+<a class="featured-view-all" href="../pages/properties.html">
+<span class="">View All Properties</span>
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" style="width: 16px; height: 16px;" viewbox="0 0 24 24">
+<line x1="5" x2="19" y1="12" y2="12"></line>
+<polyline points="12 5 19 12 12 19"></polyline>
+</svg>
+</a>
+</div>
+<div class="properties-grid">
+<!-- Card 1 -->
+<article aria-label="Skyline Premium Residence" class="property-card">
+<div class="card-img-wrap">
+<img alt="Skyline Premium Residence luxury modern apartment building in Bodakdev Ahmedabad" class="card-img" src="../assets/images/properties/architectural_photograph_of_a_luxury_modern_apartment_building_exterior_in.png"/>
+<div class="card-img-overlay"></div>
+<span class="card-badge badge-featured">Featured</span>
+<button aria-label="Save Skyline Premium Residence property" class="card-bookmark-btn" onclick="this.classList.toggle('bookmarked')" type="button">
+<svg viewbox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+</button>
+</div>
+<div class="card-body">
+<div class="card-meta-row">
+<span class="card-type">Apartment</span>
+<span class="card-status-pill">Ready to Move</span>
+</div>
+<h3 class="card-title">Skyline Premium Residence</h3>
+<p class="card-location">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+<circle cx="12" cy="10" r="3"></circle>
+</svg>
+                Bodakdev, Ahmedabad
+              </p>
+<div class="card-price-block">
+<div class="price-col">
+<span class="price-label">Listed Price</span>
+<span class="price-val">₹82.00 L</span>
+</div>
+<div class="ai-estimate-box">
+<div class="ai-estimate-label">✦ AI Estimate</div>
+<div class="ai-estimate-val">₹78.50 L</div>
+</div>
+</div>
+<div class="card-specs">
+<div class="card-spec-item">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"></path></svg>
+<span class="">1,450 sq.ft</span>
+</div>
+<div class="card-spec-item">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"></path></svg>
+<span class="">3 BHK</span>
+</div>
+<div class="card-spec-item">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M9 6h6M9 10h6m-9 4h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2z"></path></svg>
+<span class="">2 Bath</span>
+</div>
+</div>
+<a class="btn-card-action" href="../pages/property-details.html">
+<span class="">View Details</span>
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" style="width: 15px; height: 15px;" viewbox="0 0 24 24">
+<line x1="5" x2="19" y1="12" y2="12"></line>
+<polyline points="12 5 19 12 12 19"></polyline>
+</svg>
+</a>
+</div>
+</article>
+<!-- Card 2 -->
+<article aria-label="Tranquil Garden Villa" class="property-card">
+<div class="card-img-wrap">
+<img alt="Tranquil luxury modern garden villa in Prahlad Nagar Ahmedabad" class="card-img" src="../assets/images/properties/architectural_photograph_of_a_tranquil_luxury_modern_garden_villa_in_prahlad.png"/>
+<div class="card-img-overlay"></div>
+<span class="card-badge badge-ai">✦ AI INSIGHT</span>
+<button aria-label="Save Tranquil Garden Villa property" class="card-bookmark-btn" onclick="this.classList.toggle('bookmarked')" type="button">
+<svg viewbox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+</button>
+</div>
+<div class="card-body">
+<div class="card-meta-row">
+<span class="card-type">Villa</span>
+<span class="card-status-pill">Ready to Move</span>
+</div>
+<h3 class="card-title">Tranquil Garden Villa</h3>
+<p class="card-location">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+<circle cx="12" cy="10" r="3"></circle>
+</svg>
+                Prahlad Nagar, Ahmedabad
+              </p>
+<div class="card-price-block">
+<div class="price-col">
+<span class="price-label">Listed Price</span>
+<span class="price-val">₹1.45 Cr</span>
+</div>
+<div class="ai-estimate-box">
+<div class="ai-estimate-label">✦ AI Estimate</div>
+<div class="ai-estimate-val">₹1.39 Cr</div>
+</div>
+</div>
+<div class="card-specs">
+<div class="card-spec-item">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"></path></svg>
+<span class="">2,450 sq.ft</span>
+</div>
+<div class="card-spec-item">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"></path></svg>
+<span class="">4 BHK</span>
+</div>
+<div class="card-spec-item">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M9 6h6M9 10h6m-9 4h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2z"></path></svg>
+<span class="">3 Bath</span>
+</div>
+</div>
+<a class="btn-card-action" href="../pages/property-details.html">
+<span class="">View Details</span>
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" style="width: 15px; height: 15px;" viewbox="0 0 24 24">
+<line x1="5" x2="19" y1="12" y2="12"></line>
+<polyline points="12 5 19 12 12 19"></polyline>
+</svg>
+</a>
+</div>
+</article>
+<!-- Card 3 -->
+<article aria-label="Riverside Modern Apartment" class="property-card">
+<div class="card-img-wrap">
+<img alt="Riverside modern apartment complex in Vastrapur Ahmedabad" class="card-img" src="../assets/images/properties/architectural_photograph_of_a_contemporary_riverside_modern_apartment_building.png"/>
+<div class="card-img-overlay"></div>
+<span class="card-badge badge-verified">✓ Verified</span>
+<button aria-label="Save Riverside Modern Apartment property" class="card-bookmark-btn" onclick="this.classList.toggle('bookmarked')" type="button">
+<svg viewbox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+</button>
+</div>
+<div class="card-body">
+<div class="card-meta-row">
+<span class="card-type">Apartment</span>
+<span class="card-status-pill">Available</span>
+</div>
+<h3 class="card-title">Riverside Modern Apartment</h3>
+<p class="card-location">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+<circle cx="12" cy="10" r="3"></circle>
+</svg>
+                Vastrapur, Ahmedabad
+              </p>
+<div class="card-price-block">
+<div class="price-col">
+<span class="price-label">Listed Price</span>
+<span class="price-val">₹68.50 L</span>
+</div>
+<div class="ai-estimate-box">
+<div class="ai-estimate-label">✦ AI Estimate</div>
+<div class="ai-estimate-val">₹70.20 L</div>
+</div>
+</div>
+<div class="card-specs">
+<div class="card-spec-item">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"></path></svg>
+<span class="">1,280 sq.ft</span>
+</div>
+<div class="card-spec-item">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"></path></svg>
+<span class="">3 BHK</span>
+</div>
+<div class="card-spec-item">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M9 6h6M9 10h6m-9 4h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2z"></path></svg>
+<span class="">2 Bath</span>
+</div>
+</div>
+<a class="btn-card-action" href="../pages/property-details.html">
+<span class="">View Details</span>
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" style="width: 15px; height: 15px;" viewbox="0 0 24 24">
+<line x1="5" x2="19" y1="12" y2="12"></line>
+<polyline points="12 5 19 12 12 19"></polyline>
+</svg>
+</a>
+</div>
+</article>
+<!-- Card 4 -->
+<article aria-label="Urban Heights Residence" class="property-card">
+<div class="card-img-wrap">
+<img alt="High-rise residential apartment tower in Satellite Ahmedabad" class="card-img" src="../assets/images/properties/architectural_photograph_of_an_upscale_modern_high_rise_residential_apartment.png"/>
+<div class="card-img-overlay"></div>
+<span class="card-badge badge-premium">★ Premium</span>
+<button aria-label="Save Urban Heights Residence property" class="card-bookmark-btn" onclick="this.classList.toggle('bookmarked')" type="button">
+<svg viewbox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+</button>
+</div>
+<div class="card-body">
+<div class="card-meta-row">
+<span class="card-type">Apartment</span>
+<span class="card-status-pill">Ready to Move</span>
+</div>
+<h3 class="card-title">Urban Heights Residence</h3>
+<p class="card-location">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+<circle cx="12" cy="10" r="3"></circle>
+</svg>
+                Satellite, Ahmedabad
+              </p>
+<div class="card-price-block">
+<div class="price-col">
+<span class="price-label">Listed Price</span>
+<span class="price-val">₹95.00 L</span>
+</div>
+<div class="ai-estimate-box">
+<div class="ai-estimate-label">✦ AI Estimate</div>
+<div class="ai-estimate-val">₹91.80 L</div>
+</div>
+</div>
+<div class="card-specs">
+<div class="card-spec-item">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"></path></svg>
+<span class="">1,680 sq.ft</span>
+</div>
+<div class="card-spec-item">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"></path></svg>
+<span class="">3 BHK</span>
+</div>
+<div class="card-spec-item">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M9 6h6M9 10h6m-9 4h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2z"></path></svg>
+<span class="">2 Bath</span>
+</div>
+</div>
+<a class="btn-card-action" href="../pages/property-details.html">
+<span class="">View Details</span>
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" style="width: 15px; height: 15px;" viewbox="0 0 24 24">
+<line x1="5" x2="19" y1="12" y2="12"></line>
+<polyline points="12 5 19 12 12 19"></polyline>
+</svg>
+</a>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- WHY HOUSEPREDICT / AI INTELLIGENCE SECTION -->
+<section aria-label="Why HOUSEPREDICT and AI Intelligence" class="ai-intel-section" id="why-housepredict">
+<div class="container">
+<div class="intel-section-header">
+<div class="intel-eyebrow">WHY HOUSEPREDICT</div>
+<h2 class="intel-main-title">Real Estate Decisions, Powered by Intelligence.</h2>
+<p class="intel-main-subtitle">
+            Go beyond property listings with data-driven insights, AI-estimated values, and a clearer view of the market.
+          </p>
+</div>
+<div class="intel-grid">
+<!-- Left AI Intelligence Panel -->
+<div class="ai-panel-card">
+<div class="ai-panel-header">
+<div class="ai-panel-eyebrow">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24">
+<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+</svg>
+<span class="">AI PRICE INTELLIGENCE</span>
+</div>
+<h3 class="ai-panel-title">Understand What Your Property Is Really Worth</h3>
+<p class="ai-panel-desc">
+                Compare listed prices with AI-estimated market values and explore property insights before making a decision.
+              </p>
+</div>
+<div class="ai-showcase-box">
+<div class="showcase-top">
+<div>
+<h4 class="showcase-name">Skyline Premium Residence</h4>
+<p class="showcase-location">
+<svg fill="none" height="13" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="13">
+<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+<circle cx="12" cy="10" r="3"></circle>
+</svg>
+<span class="">Bodakdev, Ahmedabad</span>
+</p>
+</div>
+<div class="showcase-specs-pill">
+                  1450 sq.ft · 3 BHK · 2 Bath
+                </div>
+</div>
+<div class="showcase-price-grid">
+<div class="price-box">
+<div class="price-box-label">Listed Price</div>
+<div class="price-box-val">₹82.00 L</div>
+</div>
+<div class="price-box highlight">
+<div class="price-box-label">✦ AI Estimated Value</div>
+<div class="price-box-val">₹78.50 L</div>
+</div>
+</div>
+<div class="comparison-delta-row">
+<div class="delta-text">
+<svg fill="none" height="15" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24" width="15">
+<circle cx="12" cy="12" r="10"></circle>
+<line x1="12" x2="12" y1="8" y2="12"></line>
+<line x1="12" x2="12.01" y1="16" y2="16"></line>
+</svg>
+<span class="">₹3.50 L above estimated value</span>
+</div>
+<span class="delta-tag">Ask Premium</span>
+</div>
+<div class="confidence-block">
+<div class="confidence-header">
+<span class="confidence-label">AI Confidence Score</span>
+<span class="confidence-score">
+<svg fill="none" height="13" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24" width="13">
+<polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+                    89.4%
+                  </span>
+</div>
+<div aria-label="AI Confidence 89.4%" aria-valuemax="100" aria-valuemin="0" aria-valuenow="89.4" class="confidence-bar-track" role="progressbar">
+<div class="confidence-bar-fill"></div>
+</div>
+</div>
+<div class="market-range-block">
+<div class="range-labels-row">
+<span class="range-fair-text">Fair Range: ₹77.8L – ₹80.2L</span>
+<span class="range-ask-text">Ask: ₹82.00L</span>
+</div>
+<div class="range-visual-track">
+<div class="range-zone-fair" title="Fair Market Range"></div>
+<div class="range-marker-ask" title="Asking Price (₹82.00 L)"></div>
+</div>
+<div class="range-legend">
+<span class="">₹75L</span>
+<span class="">Market Fair Zone</span>
+<span class="">₹85L</span>
+</div>
+</div>
+<div class="market-insight-note">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<line x1="12" x2="12" y1="16" y2="12"></line>
+<line x1="12" x2="12.01" y1="8" y2="8"></line>
+</svg>
+<span class=""><strong>Market Insight:</strong> Listed price is above the displayed AI estimated value.</span>
+</div>
+</div>
+</div>
+<!-- Right Feature Cards -->
+<div class="intel-features-column">
+<div class="intel-feature-card">
+<div class="feature-icon-box icon-blue">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<line x1="18" x2="18" y1="20" y2="10"></line>
+<line x1="12" x2="12" y1="20" y2="4"></line>
+<line x1="6" x2="6" y1="20" y2="14"></line>
+</svg>
+</div>
+<div class="feature-content">
+<h3 class="feature-title">Data-Driven Property Insights</h3>
+<p class="feature-desc">
+                  Explore property details, market information, and key specifications in one clear experience.
+                </p>
+</div>
+</div>
+<div class="intel-feature-card">
+<div class="feature-icon-box icon-cyan">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+<circle cx="12" cy="12" r="3"></circle>
+</svg>
+</div>
+<div class="feature-content">
+<h3 class="feature-title">AI-Assisted Price Intelligence</h3>
+<p class="feature-desc">
+                  Compare listed prices with AI-estimated values to better understand potential market positioning.
+                </p>
+</div>
+</div>
+<div class="intel-feature-card">
+<div class="feature-icon-box icon-emerald">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+<polyline points="9 12 11 14 15 10"></polyline>
+</svg>
+</div>
+<div class="feature-content">
+<h3 class="feature-title">Smarter Property Decisions</h3>
+<p class="feature-desc">
+                  Compare, shortlist, and review property information before moving toward your next real-estate decision.
+                </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- HOW IT WORKS SECTION -->
+<section aria-label="How HOUSEPREDICT Works" class="how-it-works-section" id="how-it-works">
+<div class="container">
+<!-- Section Header -->
+<div class="hiw-header">
+<div class="hiw-eyebrow">HOW IT WORKS</div>
+<h2 class="hiw-title">From Property Search to Smarter Decisions</h2>
+<p class="hiw-subtitle">
+            Follow a simple journey from discovering the right property to understanding its value and making a confident decision.
+          </p>
+</div>
+<!-- 4-Step Process Track -->
+<div class="hiw-track-wrapper">
+<div class="hiw-steps-grid">
+<!-- Step 01 -->
+<article class="hiw-step-card">
+<div class="hiw-card-header">
+<span class="hiw-step-num">01</span>
+<span class="hiw-step-badge">DISCOVER</span>
+</div>
+<div class="hiw-icon-node">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="11" cy="11" r="8"></circle>
+<line x1="21" x2="16.65" y1="21" y2="16.65"></line>
+<circle cx="11" cy="11" r="3"></circle>
+</svg>
+</div>
+<h3 class="hiw-step-title">Search Properties</h3>
+<p class="hiw-step-desc">
+                Browse available properties and narrow your choices using location, property type, budget, and other key preferences.
+              </p>
+</article>
+<!-- Step 02 -->
+<article class="hiw-step-card">
+<div class="hiw-card-header">
+<span class="hiw-step-num">02</span>
+<span class="hiw-step-badge">EXPLORE</span>
+</div>
+<div class="hiw-icon-node">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+<polyline points="9 22 9 12 15 12 15 22"></polyline>
+</svg>
+</div>
+<h3 class="hiw-step-title">Explore Property Details</h3>
+<p class="hiw-step-desc">
+                Review property images, specifications, location, listed price, availability, and other important details.
+              </p>
+</article>
+<!-- Step 03 (AI Highlight) -->
+<article class="hiw-step-card hiw-ai-highlight">
+<div class="hiw-card-header">
+<span class="hiw-step-num">03</span>
+<span class="hiw-step-badge">ANALYZE</span>
+</div>
+<div class="hiw-icon-node">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+</svg>
+</div>
+<h3 class="hiw-step-title">Get AI Price Insight</h3>
+<p class="hiw-step-desc">
+                Enter property information and view an AI-assisted estimated value to better understand the property's market position.
+              </p>
+<div class="hiw-mini-ai-box">
+<svg fill="currentColor" height="12" viewbox="0 0 24 24" width="12"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+<span class="">✦ AI ESTIMATE · ₹78.50 L</span>
+</div>
+</article>
+<!-- Step 04 -->
+<article class="hiw-step-card">
+<div class="hiw-card-header">
+<span class="hiw-step-num">04</span>
+<span class="hiw-step-badge">DECIDE</span>
+</div>
+<div class="hiw-icon-node">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+<polyline points="9 12 11 14 15 10"></polyline>
+</svg>
+</div>
+<h3 class="hiw-step-title">Make Your Decision</h3>
+<p class="hiw-step-desc">
+                Compare properties, shortlist the right options, and move forward with greater clarity.
+              </p>
+</article>
+</div>
+</div>
+</div>
+</section>
+</main>
+<div aria-hidden="true" data-snapdom-sandbox="true" id="snapdom-sandbox" style="position: absolute; left: -9999px; top: -9999px; width: 0px; height: 0px; overflow: hidden;"></div><script src="../assets/js/api.js"></script>
+  <script defer="True" src="../app.js"></script></body></html>

@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="en"><head><title>Platform Reports &amp; Analytics</title><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }
+    :root {
+      --bg-main: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --text-light: #94A3B8;
+      --navy-dark: #0B192C;
+      --cyan-primary: #0284C7;
+      --cyan-tint: #E0F2FE;
+      --border-color: #E2E8F0;
+      --border-subtle: #F1F5F9;
+      --status-green: #10B981;
+      --status-green-bg: #ECFDF5;
+      --status-amber: #F59E0B;
+      --status-amber-bg: #FFFBEB;
+      --status-purple: #8B5CF6;
+      --status-purple-bg: #F5F3FF;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-pill: 9999px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .app-container { display: flex; flex-direction: column; min-height: 100vh; background-color: var(--bg-main); }
+    .dashboard-layout { display: flex; width: 100%; max-width: 1400px; margin: 0 auto; padding: 24px 20px; gap: 28px; }
+    .admin-sidebar { width: 240px; flex-shrink: 0; }
+    .admin-main { flex: 1; min-width: 0; }
+    @media (max-width: 1024px) {
+      .dashboard-layout { flex-direction: column; padding: 16px; }
+      .admin-sidebar { width: 100%; }
+    }
+    .card { background: #FFFFFF; border: 1px solid var(--border-color); border-radius: var(--radius-md); box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    .badge { display: inline-flex; align-items: center; padding: 3px 8px; font-size: 0.72rem; font-weight: 600; border-radius: 9999px; line-height: 1; }
+    .badge-cyan { background: #E0F2FE; color: #0284C7; }
+    .badge-amber { background: #FFFBEB; color: #B45309; }
+    .header-nav { background: #FFFFFF; border-bottom: 1px solid var(--border-color); padding: 0 24px; height: 64px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 50; }
+    .brand-logo { display: flex; align-items: center; gap: 8px; font-size: 1.15rem; font-weight: 800; color: var(--navy-dark); letter-spacing: -0.02em; }
+    .brand-pill { background: #E0F2FE; color: #0284C7; font-size: 0.72rem; font-weight: 700; padding: 2px 6px; border-radius: var(--radius-sm); }
+    .nav-links { display: flex; gap: 28px; font-size: 0.9rem; font-weight: 500; color: var(--text-muted); }
+    .nav-links a:hover { color: var(--cyan-primary); }
+    .nav-user-actions { display: flex; align-items: center; gap: 16px; }
+    .profile-pill { display: flex; align-items: center; gap: 10px; padding: 4px 10px 4px 4px; border-radius: 9999px; border: 1px solid var(--border-color); cursor: pointer; }
+    .profile-avatar { width: 32px; height: 32px; background: var(--cyan-primary); color: #FFFFFF; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; }
+    .sidebar-menu { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+    .sidebar-item a { display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; border-radius: var(--radius-sm); color: var(--text-muted); font-size: 0.88rem; font-weight: 500; transition: all 0.15s ease; text-decoration: none; }
+    .sidebar-item a:hover { background: #F1F5F9; color: var(--navy-dark); }
+    .sidebar-item.active a { background: #E0F2FE; color: #0284C7; font-weight: 600; }
+    .sidebar-item-content { display: flex; align-items: center; gap: 10px; }
+    .icon { width: 18px; height: 18px; flex-shrink: 0; }
+</style><link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link rel="stylesheet" href="../assets/css/admin.css"/>
+</head>
+<body>
+<div class="app-container">
+<!-- BEGIN: MainHeader -->
+<header class="header-nav" data-purpose="top-navigation">
+  <div style="display: flex; align-items: center; gap: 32px;">
+    <a class="brand-logo" href="../index.html">
+      <svg fill="currentColor" style="width: 24px; height: 24px; color: #0284C7;" viewBox="0 0 24 24">
+        <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"></path>
+      </svg>
+      <span>HOUSEPREDICT</span>
+      <span class="brand-pill">2.0</span>
+    </a>
+    <nav class="nav-links" data-purpose="nav-menu">
+      <a href="../index.html">Home</a>
+      <a href="../pages/properties.html">Properties</a>
+      <a href="../pages/prediction.html">Price Prediction</a>
+      <a href="../index.html#how-it-works">How It Works</a>
+      <a href="../index.html#about">About</a>
+    </nav>
+  </div>
+  <div class="nav-user-actions">
+    <button aria-label="Notifications" style="position: relative; padding: 6px; color: #475569;">
+      <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+      </svg>
+      <span style="position: absolute; top: 4px; right: 5px; width: 8px; height: 8px; background: #0284C7; border-radius: 50%; border: 2px solid #FFF;"></span>
+    </button>
+    <div class="profile-pill" data-purpose="admin-profile-pill">
+      <div class="profile-avatar">M</div>
+      <div style="text-align: left;">
+        <div style="font-size: 0.85rem; font-weight: 700; line-height: 1.1; color: var(--navy-dark);">Manan</div>
+        <div style="font-size: 0.70rem; color: #0284C7; font-weight: 600;">Administrator</div>
+      </div>
+      <svg fill="none" stroke="currentColor" style="width: 14px; height: 14px; color: #94A3B8; margin-left: 2px;" viewBox="0 0 24 24">
+        <path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+      </svg>
+    </div>
+  </div>
+</header>
+<!-- END: MainHeader -->
+
+<!-- BEGIN: DashboardLayout -->
+<div class="dashboard-layout">
+  <!-- BEGIN: AdminSidebar -->
+  <aside class="admin-sidebar" data-purpose="admin-sidebar-nav">
+  <div class="card" style="padding: 16px;">
+    <div style="font-size: 0.7rem; font-weight: 700; color: #94A3B8; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px; padding-left: 8px;">ADMIN DASHBOARD</div>
+    <ul class="sidebar-menu">
+      <li class="sidebar-item">
+        <a href="../pages/admin-dashboard.html">
+          <span class="sidebar-item-content">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            Overview
+          </span>
+        </a>
+      </li>
+      <li class="sidebar-item">
+        <a href="../pages/admin-customers.html">
+          <span class="sidebar-item-content">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            Customers
+          </span>
+        <span class="badge badge-cyan">1,248</span>
+        </a>
+      </li>
+      <li class="sidebar-item">
+        <a href="../pages/admin-property-management.html">
+          <span class="sidebar-item-content">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            Properties
+          </span>
+        <span class="badge badge-cyan">326</span>
+        </a>
+      </li>
+      <li class="sidebar-item">
+        <a href="../pages/admin-categories.html">
+          <span class="sidebar-item-content">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            Categories
+          </span>
+        </a>
+      </li>
+      <li class="sidebar-item">
+        <a href="../pages/admin-locations.html">
+          <span class="sidebar-item-content">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            Locations
+          </span>
+        </a>
+      </li>
+      <li class="sidebar-item">
+        <a href="../pages/admin-predictions.html">
+          <span class="sidebar-item-content">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            Predictions
+          </span>
+        <span class="badge badge-cyan">2,841</span>
+        </a>
+      </li>
+      <li class="sidebar-item">
+        <a href="../pages/admin-payments.html">
+          <span class="sidebar-item-content">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            Payments
+          </span>
+        <span class="badge badge-cyan">86</span>
+        </a>
+      </li>
+      <li class="sidebar-item">
+        <a href="../pages/admin-ml-model.html">
+          <span class="sidebar-item-content">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            ML Model
+          </span>
+        <span class="badge badge-amber">Demo</span>
+        </a>
+      </li>
+      <li class="sidebar-item active">
+        <a href="../pages/admin-reports.html">
+          <span class="sidebar-item-content">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            Reports
+          </span>
+        </a>
+      </li>
+      <li class="sidebar-item">
+        <a href="../pages/admin-settings.html">
+          <span class="sidebar-item-content">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            System Settings
+          </span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</aside>
+  <!-- END: AdminSidebar -->
+
+  <!-- BEGIN: MainContent -->
+  <main class="admin-main">
+    <div class="flex flex-col w-full">
+<!-- Breadcrumb & Environment Status Bar -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm mb-space-md">
+<div class="flex items-center gap-space-xs text-on-surface-variant">
+<a class="font-label-md text-label-md hover:text-primary transition-colors" href="../index.html">Home</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<a class="font-label-md text-label-md hover:text-primary transition-colors" href="../pages/admin-dashboard.html">Admin Dashboard</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Reports</span>
+</div>
+<div class="flex items-center gap-space-xs px-space-sm py-1 bg-surface-container-low rounded self-start sm:self-auto shadow-sm">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-on-surface font-medium">Prototype Reporting Active</span>
+<span class="text-outline-variant font-label-sm text-label-sm">•</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-mono">Cluster: ap-south-1a</span>
+</div>
+</div>
+<!-- Institutional Sandbox Demo Banner -->
+<div class="mb-space-lg bg-surface-container-low rounded-lg p-space-md shadow-sm relative overflow-hidden">
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-space-md">
+<div class="flex items-start gap-space-md">
+<div class="w-10 h-10 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">verified_user</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex flex-wrap items-center gap-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold">Dynamic Report Management • Section 3.4 Report Design</span>
+<span class="px-space-xs py-0.5 bg-surface-container-high rounded text-on-surface-variant font-label-sm text-label-sm font-semibold">PRODUCTION DATABASE LIVE</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-5xl leading-relaxed">
+All six reports (Price Prediction, Property, User, Payment/Transaction, Prediction History, and Admin Summary) are dynamically queried from actual MySQL database tables. Filter records, preview data live, and generate professional PDF reports powered by Python ReportLab.
+</p>
+</div>
+</div>
+<div class="shrink-0 self-start">
+<span class="font-label-sm text-label-sm px-space-sm py-1 bg-surface-container rounded text-secondary font-mono">REPORTLAB-PDF</span>
+</div>
+</div>
+</div>
+<!-- Page Header & Action Controls -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-lg pb-space-lg mb-space-lg bg-surface-container-lowest p-space-lg rounded-xl shadow-sm">
+<div class="flex flex-col gap-space-xs max-w-3xl">
+<div class="flex items-center gap-space-xs text-primary">
+<span class="material-symbols-outlined text-[18px]">query_stats</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-bold">Reporting &amp; Analytics • Platform Insights</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface font-bold tracking-tight">Platform Reports &amp; Analytics</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+Generate and download official PDF reports across properties, price predictions, customers, transactions, and system performance with verified MySQL data persistence.
+</p>
+</div>
+<!-- Interactive Action Buttons -->
+<div class="flex flex-wrap items-center gap-space-sm shrink-0" id="header-action-group">
+<button class="flex items-center gap-space-xs px-space-md py-2 rounded bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-all font-label-lg text-label-lg shadow-sm" onclick="document.getElementById('report-filters-form').scrollIntoView({behavior: 'smooth'})" type="button">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+<span>Report Filters</span>
+</button>
+<button id="btnHeaderGenerate" class="flex items-center gap-space-xs px-space-md py-2 rounded bg-inverse-surface text-inverse-on-surface hover:opacity-95 transition-all font-label-lg text-label-lg shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">refresh</span>
+<span>Generate Report</span>
+</button>
+<button id="btnHeaderDownloadPdf" class="flex items-center gap-space-xs px-space-md py-2 rounded bg-primary text-on-primary hover:bg-primary-container transition-all font-label-lg text-label-lg shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+<span>Download PDF</span>
+</button>
+</div>
+</div>
+<!-- SECTION 1: Report Overview (4 Primary KPI Cards) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-md mb-space-lg">
+<!-- KPI 1 -->
+<div class="bg-surface-container-lowest p-space-md rounded-lg shadow-sm flex flex-col justify-between gap-space-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md uppercase tracking-wider text-secondary font-semibold">Total Customers</span>
+<div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">people_alt</span>
+</div>
+</div>
+<div>
+<div id="kpi-total-customers" class="font-metric-display text-metric-display text-on-surface font-bold tracking-tight">1,248</div>
+<div class="flex items-center gap-1 mt-1 text-tertiary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>
+<span>Active accounts in database</span>
+</div>
+</div>
+<div class="pt-space-xs bg-surface-container-low px-space-xs py-1 rounded text-on-surface-variant font-label-sm text-label-sm flex items-center justify-between">
+<span>Registered customer accounts</span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-surface-container-lowest p-space-md rounded-lg shadow-sm flex flex-col justify-between gap-space-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md uppercase tracking-wider text-secondary font-semibold">Total Properties</span>
+<div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">apartment</span>
+</div>
+</div>
+<div>
+<div id="kpi-total-properties" class="font-metric-display text-metric-display text-on-surface font-bold tracking-tight">326</div>
+<div class="flex items-center gap-1 mt-1 text-tertiary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">domain_verification</span>
+<span>Catalog inventory listings</span>
+</div>
+</div>
+<div class="pt-space-xs bg-surface-container-low px-space-xs py-1 rounded text-on-surface-variant font-label-sm text-label-sm flex items-center justify-between">
+<span>Active &amp; available listings</span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="bg-surface-container-lowest p-space-md rounded-lg shadow-sm flex flex-col justify-between gap-space-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md uppercase tracking-wider text-secondary font-semibold">Total Predictions</span>
+<div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">psychology</span>
+</div>
+</div>
+<div>
+<div id="kpi-total-predictions" class="font-metric-display text-metric-display text-on-surface font-bold tracking-tight">2,841</div>
+<div class="flex items-center gap-1 mt-1 text-tertiary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">insights</span>
+<span>Random Forest ML engine</span>
+</div>
+</div>
+<div class="pt-space-xs bg-surface-container-low px-space-xs py-1 rounded text-on-surface-variant font-label-sm text-label-sm flex items-center justify-between">
+<span>Stored ML valuation records</span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="bg-surface-container-lowest p-space-md rounded-lg shadow-sm flex flex-col justify-between gap-space-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md uppercase tracking-wider text-secondary font-semibold">Transaction Value</span>
+<div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">currency_rupee</span>
+</div>
+</div>
+<div>
+<div id="kpi-transaction-value" class="font-metric-display text-metric-display text-on-surface font-bold tracking-tight">₹24.55 L</div>
+<div class="flex items-center gap-1 mt-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">receipt_long</span>
+<span>Settled token transactions</span>
+</div>
+</div>
+<div class="pt-space-xs bg-surface-container-low px-space-xs py-1 rounded text-on-surface-variant font-label-sm text-label-sm flex items-center justify-between">
+<span>Completed booking tokens</span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+</div>
+</div>
+</div>
+<div class="text-right -mt-space-md mb-space-lg">
+<span class="font-label-sm text-label-sm text-primary font-medium">● Dynamic metrics calculated directly from MySQL database</span>
+</div>
+<!-- SECTION 2: Report Filters Card -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm mb-space-lg border border-border">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pb-space-md mb-space-md bg-surface-container-low p-space-md rounded-lg">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[22px]">filter_alt</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Report Filters &amp; Parameters</h2>
+</div>
+<span class="px-space-sm py-1 bg-surface-container-high text-primary font-label-sm text-label-sm rounded font-medium self-start sm:self-auto">
+        Live MySQL Database Queries • PDF Export
+      </span>
+</div>
+<form class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-space-md" id="report-filters-form">
+<!-- Filter: Report Type -->
+<div class="flex flex-col gap-1.5 sm:col-span-2">
+<label class="font-label-sm text-label-sm text-secondary font-semibold uppercase tracking-wider" for="filter-report-type">Report Type (Section 3.4)</label>
+<div class="relative">
+<select class="w-full h-10 px-3 bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded shadow-sm outline-none border border-border cursor-pointer" id="filter-report-type">
+<option value="properties" selected>2. Property Report (Table 3.13)</option>
+<option value="predictions">1. Price Prediction Report (Table 3.12)</option>
+<option value="users">3. User Report (Table 3.14)</option>
+<option value="payments">4. Payment / Transaction Report (Table 3.15)</option>
+<option value="history">5. Prediction History Report (Table 3.16)</option>
+<option value="summary">6. Admin Summary Report (Table 3.17)</option>
+</select>
+</div>
+</div>
+<!-- Filter: Start Date -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm text-secondary font-semibold uppercase tracking-wider" for="filter-start-date">Start Date</label>
+<input type="date" class="w-full h-10 px-3 bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded shadow-sm outline-none border border-border" id="filter-start-date" />
+</div>
+<!-- Filter: End Date -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm text-secondary font-semibold uppercase tracking-wider" for="filter-end-date">End Date</label>
+<input type="date" class="w-full h-10 px-3 bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded shadow-sm outline-none border border-border" id="filter-end-date" />
+</div>
+<!-- Filter: Status -->
+<div class="flex flex-col gap-1.5" id="group-filter-status">
+<label class="font-label-sm text-label-sm text-secondary font-semibold uppercase tracking-wider" for="filter-status">Property Status</label>
+<select class="w-full h-10 px-3 bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded shadow-sm outline-none border border-border cursor-pointer" id="filter-status">
+<option value="all" selected>All Statuses</option>
+<option value="Available">Available</option>
+<option value="Token Paid">Token Paid</option>
+<option value="Sold">Sold</option>
+</select>
+</div>
+<!-- Filter: Contextual Specific (Payment Status / Role / Property Type) -->
+<div class="flex flex-col gap-1.5" id="group-filter-context">
+<label class="font-label-sm text-label-sm text-secondary font-semibold uppercase tracking-wider" id="label-context-filter" for="filter-context-val">Property Type</label>
+<select class="w-full h-10 px-3 bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded shadow-sm outline-none border border-border cursor-pointer" id="filter-context-val">
+<option value="all" selected>All Types</option>
+<option value="Apartment">Apartment</option>
+<option value="Villa">Villa</option>
+<option value="Independent House">Independent House</option>
+<option value="Penthouse">Penthouse</option>
+</select>
+</div>
+<!-- Form Actions -->
+<div class="sm:col-span-2 lg:col-span-6 flex items-center justify-end gap-space-sm pt-space-xs">
+<button class="px-space-md py-2 bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors font-label-lg text-label-lg rounded" id="btnClearFilters" type="button">
+Clear Filters
+</button>
+<button class="px-space-lg py-2 bg-inverse-surface text-inverse-on-surface hover:opacity-95 transition-all font-label-lg text-label-lg rounded shadow-sm flex items-center gap-space-xs" id="btnGenerateReport" type="button">
+<span class="material-symbols-outlined text-[18px]">play_circle</span>
+<span>Generate Report</span>
+</button>
+<button class="px-space-lg py-2 bg-primary text-on-primary hover:bg-primary-container transition-all font-label-lg text-label-lg rounded shadow-sm flex items-center gap-space-xs" id="btnDownloadPdfMain" type="button">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+<span>Download PDF</span>
+</button>
+</div>
+</form>
+</div>
+
+<!-- SECTION 2.5: Interactive Report Preview & Data Table -->
+<div id="report-preview-section" class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm mb-space-lg border border-border">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pb-space-md mb-space-md border-b border-border">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded bg-cyan-tint text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">description</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h2 id="previewReportTitle" class="font-headline-sm text-headline-sm text-on-surface font-bold">Property Report</h2>
+<span id="previewReportBadge" class="badge badge-cyan font-mono">Table 3.13</span>
+</div>
+<p id="previewReportSubtitle" class="font-body-sm text-body-sm text-on-surface-variant">Live MySQL report records matching active filters.</p>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-2">
+<span id="previewReportId" class="font-mono text-xs text-on-surface-variant bg-surface-container-low px-2 py-1 rounded">RPT-PROP-2026</span>
+<span id="previewRecordCount" class="badge badge-cyan font-mono">Loading records...</span>
+<button id="btnDownloadPreviewPdf" class="flex items-center gap-1.5 px-3 py-1.5 rounded bg-primary text-on-primary hover:bg-primary-container transition-all font-label-md text-xs font-semibold shadow-sm" type="button">
+<span class="material-symbols-outlined text-[16px]">picture_as_pdf</span>
+<span>Download PDF</span>
+</button>
+</div>
+</div>
+
+<!-- Dynamic Summary Stat Cards -->
+<div id="previewSummaryContainer" class="grid grid-cols-1 sm:grid-cols-3 gap-space-md mb-space-md">
+<!-- Injected dynamically via JS -->
+</div>
+
+<!-- Loading State -->
+<div id="previewLoadingState" class="hidden py-12 text-center text-on-surface-variant">
+<div class="inline-block w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin mb-3"></div>
+<p class="font-medium text-sm">Querying MySQL database and preparing report...</p>
+</div>
+
+<!-- Empty State -->
+<div id="previewEmptyState" class="hidden py-12 text-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[44px] text-outline mb-2">find_in_page</span>
+<p class="font-semibold text-base text-on-surface">No records found matching the selected report criteria.</p>
+<p class="text-xs text-outline mt-1">Try broadening your date window or selecting 'All' for status and filters.</p>
+</div>
+
+<!-- Report Data Table -->
+<div id="previewTableWrapper" class="overflow-x-auto rounded-lg border border-border">
+<table class="w-full text-left font-body-sm text-body-sm border-collapse" id="previewDataTable">
+<thead id="previewTableHead" class="bg-surface-container-high text-on-surface-variant font-label-sm uppercase tracking-wider">
+<!-- Injected dynamically via JS -->
+</thead>
+<tbody id="previewTableBody" class="divide-y divide-border-subtle bg-surface-container-lowest">
+<!-- Injected dynamically via JS -->
+</tbody>
+</table>
+</div>
+</div>
+<!-- SECTION 3: Platform Activity Summary (Pure CSS Progress Bars) -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm mb-space-lg">
+<div class="flex flex-col gap-1 mb-space-lg">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Platform Activity Summary</h2>
+<span class="font-label-sm text-label-sm text-primary font-mono bg-surface-container-low px-2 py-0.5 rounded">Real-time database sync</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Live activity distribution across core HOUSEPREDICT database tables.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-space-xl gap-y-space-md">
+<!-- Item 1: Property Listings -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="font-semibold text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">real_estate_agent</span>
+            Property Listings
+          </span>
+<span class="font-mono text-on-surface font-bold"><span id="activity-properties-count">326</span> <span class="text-on-surface-variant font-normal text-label-sm">(PROPERTY table)</span></span>
+</div>
+<div class="w-full h-3 bg-surface-container rounded overflow-hidden">
+<div id="bar-properties" class="h-full bg-primary rounded transition-all duration-700" style="width: 75%;"></div>
+</div>
+</div>
+<!-- Item 2: Customer Accounts -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="font-semibold text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">groups</span>
+            Customer Accounts
+          </span>
+<span class="font-mono text-on-surface font-bold"><span id="activity-customers-count">1,248</span> <span class="text-on-surface-variant font-normal text-label-sm">(CUSTOMER table)</span></span>
+</div>
+<div class="w-full h-3 bg-surface-container rounded overflow-hidden">
+<div id="bar-customers" class="h-full bg-primary-container rounded transition-all duration-700" style="width: 85%;"></div>
+</div>
+</div>
+<!-- Item 3: Price Predictions -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="font-semibold text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">analytics</span>
+            Price Predictions
+          </span>
+<span class="font-mono text-on-surface font-bold"><span id="activity-predictions-count">2,841</span> <span class="text-on-surface-variant font-normal text-label-sm">(PREDICTION table)</span></span>
+</div>
+<div class="w-full h-3 bg-surface-container rounded overflow-hidden">
+<div id="bar-predictions" class="h-full bg-primary rounded transition-all duration-700" style="width: 90%;"></div>
+</div>
+</div>
+<!-- Item 4: Property Enquiries -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="font-semibold text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">contact_support</span>
+            Property Enquiries
+          </span>
+<span class="font-mono text-on-surface font-bold"><span id="activity-enquiries-count">8</span> <span class="text-on-surface-variant font-normal text-label-sm">(Active enquiries)</span></span>
+</div>
+<div class="w-full h-3 bg-surface-container rounded overflow-hidden">
+<div id="bar-enquiries" class="h-full bg-secondary rounded transition-all duration-700" style="width: 25%;"></div>
+</div>
+</div>
+<!-- Item 5: Completed Transactions -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="font-semibold text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-tertiary">check_circle</span>
+            Completed Transactions
+          </span>
+<span class="font-mono text-on-surface font-bold"><span id="activity-transactions-count">4</span> <span class="text-on-surface-variant font-normal text-label-sm">(PAYMENT table)</span></span>
+</div>
+<div class="w-full h-3 bg-surface-container rounded overflow-hidden">
+<div id="bar-transactions" class="h-full bg-tertiary rounded transition-all duration-700" style="width: 40%;"></div>
+</div>
+</div>
+<!-- Item 6: Published Reviews -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="font-semibold text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">rate_review</span>
+            Published Reviews
+          </span>
+<span class="font-mono text-on-surface font-bold"><span id="activity-reviews-count">4</span> <span class="text-on-surface-variant font-normal text-label-sm">(REVIEW table)</span></span>
+</div>
+<div class="w-full h-3 bg-surface-container rounded overflow-hidden">
+<div id="bar-reviews" class="h-full bg-secondary-fixed-dim rounded transition-all duration-700" style="width: 30%;"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- SECTION 4: Property Inventory Report -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm mb-space-lg">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm mb-space-md">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Property Inventory Report</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Illustrative property portfolio distribution across property categories and states.</p>
+</div>
+<div class="flex items-center gap-space-xs font-mono font-label-sm text-label-sm bg-surface-container-low px-3 py-1.5 rounded">
+<span>Portfolio Base:</span>
+<span class="font-bold text-primary">326 Units</span>
+</div>
+</div>
+<!-- Inventory Distribution Stacked Bar -->
+<div class="bg-surface-container-low p-space-md rounded-lg mb-space-md">
+<div class="flex flex-wrap items-center justify-between gap-space-sm mb-space-xs font-label-sm text-label-sm">
+<span class="flex items-center gap-1 font-semibold text-on-surface"><span class="w-2.5 h-2.5 rounded-full bg-primary"></span> Active: 196</span>
+<span class="flex items-center gap-1 font-semibold text-on-surface"><span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span> Available: 54</span>
+<span class="flex items-center gap-1 font-semibold text-on-surface"><span class="w-2.5 h-2.5 rounded-full bg-secondary"></span> Under Review: 10</span>
+<span class="flex items-center gap-1 font-semibold text-on-surface"><span class="w-2.5 h-2.5 rounded-full bg-inverse-surface"></span> Sold: 66</span>
+<span class="text-on-surface font-bold">Total: 326</span>
+</div>
+<div class="w-full h-4 rounded overflow-hidden flex bg-surface-container">
+<div class="bg-primary h-full" style="width: 60.1%;" title="Active: 196"></div>
+<div class="bg-tertiary h-full" style="width: 16.5%;" title="Available: 54"></div>
+<div class="bg-secondary h-full" style="width: 3.1%;" title="Under Review: 10"></div>
+<div class="bg-inverse-surface h-full" style="width: 20.3%;" title="Sold: 66"></div>
+</div>
+</div>
+<!-- Inventory Breakdown Table -->
+<div class="overflow-x-auto rounded-lg">
+<table class="w-full text-left font-body-md text-body-md border-collapse">
+<thead>
+<tr class="bg-surface-container-high text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">
+<th class="py-3 px-space-md font-semibold">Property Type</th>
+<th class="py-3 px-space-md font-semibold text-right">Total Listings</th>
+<th class="py-3 px-space-md font-semibold text-right">Active</th>
+<th class="py-3 px-space-md font-semibold text-right">Available</th>
+<th class="py-3 px-space-md font-semibold text-right">Sold</th>
+</tr>
+</thead>
+<tbody class="divide-y-0">
+<tr class="hover:bg-surface-container-low transition-colors bg-surface-container-lowest">
+<td class="py-3 px-space-md font-semibold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">apartment</span>
+              Apartment
+            </td>
+<td class="py-3 px-space-md text-right font-mono font-bold text-on-surface">142</td>
+<td class="py-3 px-space-md text-right font-mono text-primary">118</td>
+<td class="py-3 px-space-md text-right font-mono text-tertiary">18</td>
+<td class="py-3 px-space-md text-right font-mono text-secondary">6</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors bg-surface-container-lowest">
+<td class="py-3 px-space-md font-semibold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">villa</span>
+              Villa
+            </td>
+<td class="py-3 px-space-md text-right font-mono font-bold text-on-surface">68</td>
+<td class="py-3 px-space-md text-right font-mono text-primary">51</td>
+<td class="py-3 px-space-md text-right font-mono text-tertiary">9</td>
+<td class="py-3 px-space-md text-right font-mono text-secondary">8</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors bg-surface-container-lowest">
+<td class="py-3 px-space-md font-semibold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">home</span>
+              Independent House
+            </td>
+<td class="py-3 px-space-md text-right font-mono font-bold text-on-surface">42</td>
+<td class="py-3 px-space-md text-right font-mono text-primary">31</td>
+<td class="py-3 px-space-md text-right font-mono text-tertiary">7</td>
+<td class="py-3 px-space-md text-right font-mono text-secondary">4</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors bg-surface-container-lowest">
+<td class="py-3 px-space-md font-semibold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">star</span>
+              Premium Home
+            </td>
+<td class="py-3 px-space-md text-right font-mono font-bold text-on-surface">28</td>
+<td class="py-3 px-space-md text-right font-mono text-primary">21</td>
+<td class="py-3 px-space-md text-right font-mono text-tertiary">4</td>
+<td class="py-3 px-space-md text-right font-mono text-secondary">3</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors bg-surface-container-lowest">
+<td class="py-3 px-space-md font-semibold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">landscape</span>
+              Plot
+            </td>
+<td class="py-3 px-space-md text-right font-mono font-bold text-on-surface">18</td>
+<td class="py-3 px-space-md text-right font-mono text-primary">12</td>
+<td class="py-3 px-space-md text-right font-mono text-tertiary">4</td>
+<td class="py-3 px-space-md text-right font-mono text-secondary">2</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors bg-surface-container-lowest">
+<td class="py-3 px-space-md font-semibold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">storefront</span>
+              Commercial
+            </td>
+<td class="py-3 px-space-md text-right font-mono font-bold text-on-surface">12</td>
+<td class="py-3 px-space-md text-right font-mono text-primary">8</td>
+<td class="py-3 px-space-md text-right font-mono text-tertiary">2</td>
+<td class="py-3 px-space-md text-right font-mono text-secondary">2</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mt-space-sm pt-space-xs text-right">
+<span class="font-label-sm text-label-sm text-outline italic">Illustrative inventory records only.</span>
+</div>
+</div>
+<!-- SECTION 5: Customer Activity Report (2-column section) -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg mb-space-lg">
+<!-- Left Card: Customer Activity -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex flex-col gap-1 mb-space-md">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Customer Activity</h2>
+<span class="w-8 h-8 rounded bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">badge</span>
+</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Account creation velocity, access status, and registry events.</p>
+</div>
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between p-space-sm bg-surface-container-low rounded">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">person</span>
+<span class="font-body-md text-body-md text-on-surface">Registered Customers</span>
+</div>
+<span class="font-mono font-bold text-headline-sm text-on-surface">1,248</span>
+</div>
+<div class="flex items-center justify-between p-space-sm bg-surface-container-low rounded">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-tertiary text-[20px]">how_to_reg</span>
+<span class="font-body-md text-body-md text-on-surface">Active Accounts</span>
+</div>
+<span class="font-mono font-bold text-headline-sm text-tertiary">1,186</span>
+</div>
+<div class="flex items-center justify-between p-space-sm bg-surface-container-low rounded">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">person_add</span>
+<span class="font-body-md text-body-md text-on-surface">New Accounts This Month</span>
+</div>
+<span class="font-mono font-bold text-headline-sm text-primary">84</span>
+</div>
+<div class="flex items-center justify-between p-space-sm bg-surface-container-low rounded">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[20px]">manage_accounts</span>
+<span class="font-body-md text-body-md text-on-surface">Profile Updates</span>
+</div>
+<span class="font-mono font-bold text-headline-sm text-on-surface">162</span>
+</div>
+<div class="flex items-center justify-between p-space-sm bg-surface-container-low rounded">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary-container text-[20px]">contact_phone</span>
+<span class="font-body-md text-body-md text-on-surface">Property Enquiries</span>
+</div>
+<span class="font-mono font-bold text-headline-sm text-on-surface">8</span>
+</div>
+</div>
+</div>
+<!-- Right Card: Customer Engagement -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex flex-col gap-1 mb-space-md">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Customer Engagement</h2>
+<span class="w-8 h-8 rounded bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">touch_app</span>
+</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">User interactions, comparisons, and algorithmic prediction sessions.</p>
+</div>
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between p-space-sm bg-surface-container-low rounded">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">favorite</span>
+<span class="font-body-md text-body-md text-on-surface">Shortlist Actions</span>
+</div>
+<span class="font-mono font-bold text-headline-sm text-on-surface">86</span>
+</div>
+<div class="flex items-center justify-between p-space-sm bg-surface-container-low rounded">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">compare</span>
+<span class="font-body-md text-body-md text-on-surface">Property Comparisons</span>
+</div>
+<span class="font-mono font-bold text-headline-sm text-on-surface">5</span>
+</div>
+<div class="flex items-center justify-between p-space-sm bg-surface-container-low rounded">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">batch_prediction</span>
+<span class="font-body-md text-body-md text-on-surface">Prediction Requests</span>
+</div>
+<span class="font-mono font-bold text-headline-sm text-primary font-bold">12</span>
+</div>
+<div class="flex items-center justify-between p-space-sm bg-surface-container-low rounded">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-tertiary text-[20px]">reviews</span>
+<span class="font-body-md text-body-md text-on-surface">Published Reviews</span>
+</div>
+<span class="font-mono font-bold text-headline-sm text-on-surface">4</span>
+</div>
+<div class="flex items-center justify-between p-space-sm bg-surface-container-low rounded">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[20px]">visibility</span>
+<span class="font-body-md text-body-md text-on-surface">Viewed Properties</span>
+</div>
+<span class="font-mono font-bold text-headline-sm text-on-surface">24</span>
+</div>
+</div>
+</div>
+</div>
+<!-- SECTION 6: AI-Assisted Prediction Report -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm mb-space-lg">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm mb-space-md">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">AI-Assisted Prediction Activity</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Machine learning valuation pipeline throughput and statistical confidence summary.</p>
+</div>
+<span class="px-space-sm py-1 bg-surface-container-low rounded text-primary font-mono font-label-sm text-label-sm self-start sm:self-auto font-semibold">
+        Kernel: LightGBM-v4.2.1-Sim
+      </span>
+</div>
+<!-- 4 High-Density Metrics -->
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-space-md mb-space-lg">
+<div class="p-space-md bg-surface-container-low rounded-lg">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Total Prediction Records</span>
+<div class="font-metric-display text-metric-display font-bold text-on-surface mt-1">2,841</div>
+<span class="font-label-sm text-label-sm text-tertiary">All-time simulated runs</span>
+</div>
+<div class="p-space-md bg-surface-container-low rounded-lg">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Latest Illustrative Estimate</span>
+<div class="font-metric-display text-metric-display font-bold text-primary mt-1">₹78.50 L</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Bodakdev 3BHK Penthouse</span>
+</div>
+<div class="p-space-md bg-surface-container-low rounded-lg">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Average Illustrative Confidence</span>
+<div class="font-metric-display text-metric-display font-bold text-tertiary mt-1">89.6%</div>
+<span class="font-label-sm text-label-sm text-tertiary">Optimal variance threshold</span>
+</div>
+<div class="p-space-md bg-surface-container-low rounded-lg">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Latest Demo Prediction</span>
+<div class="font-headline-sm text-headline-sm font-bold text-on-surface mt-2 font-mono">18 Sep 2026</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Timestamp: 14:32:09 IST</span>
+</div>
+</div>
+<!-- Monthly Activity Static Bar Chart -->
+<div class="bg-surface-container-low p-space-md rounded-lg">
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-label-md text-label-md text-on-surface font-semibold uppercase tracking-wider">Monthly Prediction Volume (5-Month Window)</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-mono">Total Volume: 2,841 runs</span>
+</div>
+<div class="h-48 flex items-end justify-between gap-space-md pt-space-lg px-space-md">
+<!-- May -->
+<div class="flex-1 flex flex-col items-center gap-2 h-full justify-end group">
+<span class="font-label-sm text-label-sm font-mono text-on-surface font-semibold">420</span>
+<div class="w-full bg-primary/30 rounded-t group-hover:bg-primary transition-all duration-300" style="height: 52%;"></div>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">May</span>
+</div>
+<!-- Jun -->
+<div class="flex-1 flex flex-col items-center gap-2 h-full justify-end group">
+<span class="font-label-sm text-label-sm font-mono text-on-surface font-semibold">518</span>
+<div class="w-full bg-primary/45 rounded-t group-hover:bg-primary transition-all duration-300" style="height: 64%;"></div>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">Jun</span>
+</div>
+<!-- Jul -->
+<div class="flex-1 flex flex-col items-center gap-2 h-full justify-end group">
+<span class="font-label-sm text-label-sm font-mono text-on-surface font-semibold">604</span>
+<div class="w-full bg-primary/65 rounded-t group-hover:bg-primary transition-all duration-300" style="height: 75%;"></div>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">Jul</span>
+</div>
+<!-- Aug -->
+<div class="flex-1 flex flex-col items-center gap-2 h-full justify-end group">
+<span class="font-label-sm text-label-sm font-mono text-on-surface font-semibold">675</span>
+<div class="w-full bg-primary/85 rounded-t group-hover:bg-primary transition-all duration-300" style="height: 84%;"></div>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">Aug</span>
+</div>
+<!-- Sep -->
+<div class="flex-1 flex flex-col items-center gap-2 h-full justify-end group">
+<span class="font-label-sm text-label-sm font-mono text-primary font-bold">624</span>
+<div class="w-full bg-primary rounded-t group-hover:bg-primary-container transition-all duration-300" style="height: 78%;"></div>
+<span class="font-label-sm text-label-sm text-on-surface font-bold">Sep</span>
+</div>
+</div>
+</div>
+<div class="mt-space-sm pt-space-xs text-right">
+<span class="font-label-sm text-label-sm text-outline italic">Illustrative prediction activity — UI demonstration only. No real ML calculations performed.</span>
+</div>
+</div>
+<!-- SECTION 7: Transaction Report -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm mb-space-lg">
+<div class="flex flex-col gap-1 mb-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Transaction Summary</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-mono bg-surface-container-low px-2 py-1 rounded">Fiscal Token Period: Q3-2026</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Simulated escrow disbursements and institutional acquisition bookings.</p>
+</div>
+<!-- 3 Mini Summary Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md mb-space-md">
+<div class="p-space-md bg-surface-container-low rounded-lg flex items-center justify-between">
+<div>
+<div class="font-label-sm text-label-sm uppercase tracking-wider text-tertiary font-bold">Completed</div>
+<div class="font-headline-md text-headline-md font-bold text-on-surface mt-0.5">4</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant font-mono">₹24.55 L settled</div>
+</div>
+<div class="w-10 h-10 rounded bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">check</span>
+</div>
+</div>
+<div class="p-space-md bg-surface-container-low rounded-lg flex items-center justify-between">
+<div>
+<div class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold">Pending</div>
+<div class="font-headline-md text-headline-md font-bold text-on-surface mt-0.5">2</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant font-mono">₹14.50 L in escrow</div>
+</div>
+<div class="w-10 h-10 rounded bg-secondary-container text-on-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">hourglass_top</span>
+</div>
+</div>
+<div class="p-space-md bg-surface-container-low rounded-lg flex items-center justify-between">
+<div>
+<div class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-bold">Failed / Voided</div>
+<div class="font-headline-md text-headline-md font-bold text-on-surface mt-0.5">0</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant font-mono">₹0.00 void</div>
+</div>
+<div class="w-10 h-10 rounded bg-surface-container-high text-outline flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">block</span>
+</div>
+</div>
+</div>
+<!-- Transaction Table -->
+<div class="overflow-x-auto rounded-lg">
+<table class="w-full text-left font-body-md text-body-md border-collapse">
+<thead>
+<tr class="bg-surface-container-high text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">
+<th class="py-3 px-space-md font-semibold">Transaction ID</th>
+<th class="py-3 px-space-md font-semibold">Property</th>
+<th class="py-3 px-space-md font-semibold">Customer</th>
+<th class="py-3 px-space-md font-semibold text-right">Amount</th>
+<th class="py-3 px-space-md font-semibold">Method</th>
+<th class="py-3 px-space-md font-semibold text-center">Status</th>
+<th class="py-3 px-space-md font-semibold text-right">Date</th>
+</tr>
+</thead>
+<tbody>
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors bg-surface-container-lowest">
+<td class="py-3.5 px-space-md font-mono text-primary font-semibold">TXN-HP-10241</td>
+<td class="py-3.5 px-space-md font-medium text-on-surface">Skyline Premium Residence</td>
+<td class="py-3.5 px-space-md text-on-surface">Rahul Mehta</td>
+<td class="py-3.5 px-space-md text-right font-mono font-bold text-on-surface">₹8.20 L</td>
+<td class="py-3.5 px-space-md text-on-surface-variant">UPI</td>
+<td class="py-3.5 px-space-md text-center">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                Completed
+              </span>
+</td>
+<td class="py-3.5 px-space-md text-right font-mono text-on-surface-variant">18 Sep 2026</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors bg-surface-container-lowest">
+<td class="py-3.5 px-space-md font-mono text-primary font-semibold">TXN-HP-10238</td>
+<td class="py-3.5 px-space-md font-medium text-on-surface">Urban Heights Residence</td>
+<td class="py-3.5 px-space-md text-on-surface">Priya Shah</td>
+<td class="py-3.5 px-space-md text-right font-mono font-bold text-on-surface">₹9.50 L</td>
+<td class="py-3.5 px-space-md text-on-surface-variant">Corporate Card</td>
+<td class="py-3.5 px-space-md text-center">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                Completed
+              </span>
+</td>
+<td class="py-3.5 px-space-md text-right font-mono text-on-surface-variant">16 Sep 2026</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors bg-surface-container-lowest">
+<td class="py-3.5 px-space-md font-mono text-primary font-semibold">TXN-HP-10232</td>
+<td class="py-3.5 px-space-md font-medium text-on-surface">Tranquil Garden Villa</td>
+<td class="py-3.5 px-space-md text-on-surface">Aarav Patel</td>
+<td class="py-3.5 px-space-md text-right font-mono font-bold text-on-surface">₹14.50 L</td>
+<td class="py-3.5 px-space-md text-on-surface-variant">Net Banking</td>
+<td class="py-3.5 px-space-md text-center">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-secondary-container text-on-secondary-fixed font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+                Pending
+              </span>
+</td>
+<td class="py-3.5 px-space-md text-right font-mono text-on-surface-variant">14 Sep 2026</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low transition-colors bg-surface-container-lowest">
+<td class="py-3.5 px-space-md font-mono text-primary font-semibold">TXN-HP-10227</td>
+<td class="py-3.5 px-space-md font-medium text-on-surface">Riverside Modern Apartment</td>
+<td class="py-3.5 px-space-md text-on-surface">Neha Desai</td>
+<td class="py-3.5 px-space-md text-right font-mono font-bold text-on-surface">₹6.85 L</td>
+<td class="py-3.5 px-space-md text-on-surface-variant">UPI</td>
+<td class="py-3.5 px-space-md text-center">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                Completed
+              </span>
+</td>
+<td class="py-3.5 px-space-md text-right font-mono text-on-surface-variant">12 Sep 2026</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mt-space-sm pt-space-xs text-right">
+<span class="font-label-sm text-label-sm text-outline italic">Illustrative frontend transaction records only.</span>
+</div>
+</div>
+<!-- SECTION 8: Recent Report Activity Timeline -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm mb-space-lg">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm mb-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[22px]">history</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Recent Report Activity</h2>
+</div>
+<span class="px-space-sm py-1 bg-surface-container-low text-on-surface font-label-sm text-label-sm rounded font-medium self-start sm:self-auto">
+        Illustrative Prototype Activity
+      </span>
+</div>
+<div class="relative pl-6 space-y-4">
+<!-- Background Vertical Thread line -->
+<div class="absolute left-2.5 top-2 bottom-2 w-0.5 bg-surface-container-high -z-0"></div>
+<!-- Event 1 -->
+<div class="relative flex items-start gap-space-md z-10">
+<div class="w-5 h-5 rounded-full bg-primary flex items-center justify-center ring-4 ring-surface-container-lowest shrink-0 mt-0.5">
+<div class="w-2 h-2 rounded-full bg-white"></div>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between w-full p-space-sm bg-surface-container-low rounded">
+<span class="font-body-md text-body-md text-on-surface font-medium">Platform overview report reviewed by administrator.</span>
+<span class="font-mono text-label-sm text-label-sm text-primary font-semibold shrink-0 mt-1 sm:mt-0">18 Sep 2026</span>
+</div>
+</div>
+<!-- Event 2 -->
+<div class="relative flex items-start gap-space-md z-10">
+<div class="w-5 h-5 rounded-full bg-primary flex items-center justify-center ring-4 ring-surface-container-lowest shrink-0 mt-0.5">
+<div class="w-2 h-2 rounded-full bg-white"></div>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between w-full p-space-sm bg-surface-container-low rounded">
+<span class="font-body-md text-body-md text-on-surface font-medium">Illustrative property inventory report generated.</span>
+<span class="font-mono text-label-sm text-label-sm text-on-surface-variant shrink-0 mt-1 sm:mt-0">17 Sep 2026</span>
+</div>
+</div>
+<!-- Event 3 -->
+<div class="relative flex items-start gap-space-md z-10">
+<div class="w-5 h-5 rounded-full bg-primary flex items-center justify-center ring-4 ring-surface-container-lowest shrink-0 mt-0.5">
+<div class="w-2 h-2 rounded-full bg-white"></div>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between w-full p-space-sm bg-surface-container-low rounded">
+<span class="font-body-md text-body-md text-on-surface font-medium">Customer activity summary reviewed.</span>
+<span class="font-mono text-label-sm text-label-sm text-on-surface-variant shrink-0 mt-1 sm:mt-0">16 Sep 2026</span>
+</div>
+</div>
+<!-- Event 4 -->
+<div class="relative flex items-start gap-space-md z-10">
+<div class="w-5 h-5 rounded-full bg-primary flex items-center justify-center ring-4 ring-surface-container-lowest shrink-0 mt-0.5">
+<div class="w-2 h-2 rounded-full bg-white"></div>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between w-full p-space-sm bg-surface-container-low rounded">
+<span class="font-body-md text-body-md text-on-surface font-medium">Prediction activity report updated.</span>
+<span class="font-mono text-label-sm text-label-sm text-on-surface-variant shrink-0 mt-1 sm:mt-0">15 Sep 2026</span>
+</div>
+</div>
+<!-- Event 5 -->
+<div class="relative flex items-start gap-space-md z-10">
+<div class="w-5 h-5 rounded-full bg-primary flex items-center justify-center ring-4 ring-surface-container-lowest shrink-0 mt-0.5">
+<div class="w-2 h-2 rounded-full bg-white"></div>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between w-full p-space-sm bg-surface-container-low rounded">
+<span class="font-body-md text-body-md text-on-surface font-medium">Illustrative transaction summary reviewed.</span>
+<span class="font-mono text-label-sm text-label-sm text-on-surface-variant shrink-0 mt-1 sm:mt-0">14 Sep 2026</span>
+</div>
+</div>
+<!-- Event 6 -->
+<div class="relative flex items-start gap-space-md z-10">
+<div class="w-5 h-5 rounded-full bg-secondary flex items-center justify-center ring-4 ring-surface-container-lowest shrink-0 mt-0.5">
+<div class="w-2 h-2 rounded-full bg-white"></div>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between w-full p-space-sm bg-surface-container-low rounded">
+<span class="font-body-md text-body-md text-on-surface font-medium">Previous report snapshot archived.</span>
+<span class="font-mono text-label-sm text-label-sm text-outline shrink-0 mt-1 sm:mt-0">12 Sep 2026</span>
+</div>
+</div>
+</div>
+</div>
+<!-- SECTION 9: Report Shortcuts (4 Actionable Cards) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md mb-space-lg">
+<!-- Card 1 -->
+<a class="group p-space-md bg-surface-container-lowest hover:bg-surface-container-low rounded-xl shadow-sm hover:shadow-md transition-all flex flex-col justify-between" href="../pages/admin-customers.html" onclick="triggerPrototypeToast('Routing to Customer Activity detailed breakdown...')">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold">CUSTOMERS</span>
+<div class="w-7 h-7 rounded bg-surface-container group-hover:bg-primary group-hover:text-on-primary text-primary transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">group</span>
+</div>
+</div>
+<div class="flex items-center justify-between font-label-lg text-label-lg text-on-surface group-hover:text-primary font-semibold">
+<span>Customer Activity Report</span>
+<span class="material-symbols-outlined text-[18px] transform group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</a>
+<!-- Card 2 -->
+<a class="group p-space-md bg-surface-container-lowest hover:bg-surface-container-low rounded-xl shadow-sm hover:shadow-md transition-all flex flex-col justify-between" href="../pages/properties.html" onclick="triggerPrototypeToast('Routing to Property Inventory full registry...')">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold">PROPERTIES</span>
+<div class="w-7 h-7 rounded bg-surface-container group-hover:bg-primary group-hover:text-on-primary text-primary transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">real_estate_agent</span>
+</div>
+</div>
+<div class="flex items-center justify-between font-label-lg text-label-lg text-on-surface group-hover:text-primary font-semibold">
+<span>Property Inventory Report</span>
+<span class="material-symbols-outlined text-[18px] transform group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</a>
+<!-- Card 3 -->
+<a class="group p-space-md bg-surface-container-lowest hover:bg-surface-container-low rounded-xl shadow-sm hover:shadow-md transition-all flex flex-col justify-between" href="../pages/admin-predictions.html" onclick="triggerPrototypeToast('Routing to AI Prediction model diagnostics...')">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold">PREDICTIONS</span>
+<div class="w-7 h-7 rounded bg-surface-container group-hover:bg-primary group-hover:text-on-primary text-primary transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">psychology</span>
+</div>
+</div>
+<div class="flex items-center justify-between font-label-lg text-label-lg text-on-surface group-hover:text-primary font-semibold">
+<span>AI-Assisted Prediction Report</span>
+<span class="material-symbols-outlined text-[18px] transform group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</a>
+<!-- Card 4 -->
+<a class="group p-space-md bg-surface-container-lowest hover:bg-surface-container-low rounded-xl shadow-sm hover:shadow-md transition-all flex flex-col justify-between" href="../pages/admin-payments.html" onclick="triggerPrototypeToast('Routing to Transaction and settlement registry...')">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold">PAYMENTS</span>
+<div class="w-7 h-7 rounded bg-surface-container group-hover:bg-primary group-hover:text-on-primary text-primary transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">account_balance_wallet</span>
+</div>
+</div>
+<div class="flex items-center justify-between font-label-lg text-label-lg text-on-surface group-hover:text-primary font-semibold">
+<span>Transaction Summary Report</span>
+<span class="material-symbols-outlined text-[18px] transform group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</a>
+</div>
+<!-- SECTION 10: Final Institutional Prototype Notice -->
+<div class="bg-surface-container-low rounded-xl p-space-xl text-center shadow-sm relative overflow-hidden">
+<div class="max-w-2xl mx-auto flex flex-col items-center gap-space-sm">
+<div class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center mb-space-xs">
+<span class="material-symbols-outlined text-[28px]">architecture</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">
+        HOUSEPREDICT 2.0 • Academic &amp; Administrative Demonstration Suite
+      </h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+        This reporting module presents simulated administrative analytics for frontend demonstration and academic project evaluation. Real database aggregation, report generation, export processing, analytics pipelines, and backend integrations will be implemented during the backend development phase.
+      </p>
+<div class="flex items-center gap-space-sm pt-space-xs text-secondary font-label-sm text-label-sm">
+<span>Version 2.4.9</span>
+<span>•</span>
+<span>Build ID: HP2-STAT-2026</span>
+<span>•</span>
+<span>All systems functional (Demonstration Mode)</span>
+</div>
+</div>
+</div>
+<!-- Micro-Interaction Toast Feedback Notification (Vanilla JS) -->
+<div class="fixed bottom-6 right-6 bg-inverse-surface text-inverse-on-surface px-space-md py-3 rounded shadow-xl flex items-center gap-space-sm transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none z-50" id="prototype-toast">
+<span class="material-symbols-outlined text-tertiary-fixed text-[20px]" id="prototype-toast-icon">info</span>
+<span class="font-body-sm text-body-sm font-medium" id="prototype-toast-message">Notification triggered</span>
+</div>
+<script src="../assets/js/api.js"></script>
+<script>
+  let currentReportData = null;
+
+  function triggerPrototypeToast(message, icon = 'info') {
+    const toast = document.getElementById('prototype-toast');
+    const text = document.getElementById('prototype-toast-message');
+    const iconEl = document.getElementById('prototype-toast-icon');
+    if (toast && text) {
+      text.innerText = message;
+      if (iconEl) iconEl.innerText = icon;
+      toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+      }, 3500);
+    }
+  }
+
+  function formatInrJs(val) {
+    if (val === null || val === undefined || isNaN(val)) return '₹0.00';
+    const num = Number(val);
+    const sign = num < 0 ? '-' : '';
+    const absNum = Math.abs(num);
+    const parts = absNum.toFixed(2).split('.');
+    let s = parts[0];
+    const cents = parts[1] !== '00' ? '.' + parts[1] : '';
+    if (s.length > 3) {
+      const last3 = s.slice(-3);
+      const rest = s.slice(0, -3);
+      s = rest.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + last3;
+    }
+    return `₹${sign}${s}${cents}`;
+  }
+
+  async function loadSummaryKpis() {
+    try {
+      const res = await HP_API.getReportSummary();
+      if (res && res.data) {
+        const d = res.data;
+        const itemMap = {};
+        (d.items || []).forEach(i => { itemMap[i.metric] = i.value; });
+
+        const totalCust = itemMap['Total User'] || itemMap['Total Customers'] || 0;
+        const totalProp = itemMap['Total Properties'] || 0;
+        const totalPred = itemMap['Total Predictions'] || 0;
+        const totalPay = itemMap['Total Payments'] || 0;
+        const succPay = itemMap['Successful Payments'] || 0;
+        const totalRev = itemMap['Total Reviews'] || 0;
+        const totalVal = d.total_settled_amount || 0;
+
+        const elCust = document.getElementById('kpi-total-customers');
+        if (elCust) elCust.textContent = Number(totalCust).toLocaleString();
+
+        const elProp = document.getElementById('kpi-total-properties');
+        if (elProp) elProp.textContent = Number(totalProp).toLocaleString();
+
+        const elPred = document.getElementById('kpi-total-predictions');
+        if (elPred) elPred.textContent = Number(totalPred).toLocaleString();
+
+        const elTxn = document.getElementById('kpi-transaction-value');
+        if (elTxn) elTxn.textContent = formatInrJs(totalVal);
+
+        // Update Activity counts
+        const actProp = document.getElementById('activity-properties-count');
+        if (actProp) actProp.textContent = Number(totalProp).toLocaleString();
+
+        const actCust = document.getElementById('activity-customers-count');
+        if (actCust) actCust.textContent = Number(totalCust).toLocaleString();
+
+        const actPred = document.getElementById('activity-predictions-count');
+        if (actPred) actPred.textContent = Number(totalPred).toLocaleString();
+
+        const actTxn = document.getElementById('activity-transactions-count');
+        if (actTxn) actTxn.textContent = Number(succPay).toLocaleString();
+
+        const actRev = document.getElementById('activity-reviews-count');
+        if (actRev) actRev.textContent = Number(totalRev).toLocaleString();
+      }
+    } catch (err) {
+      console.warn('Could not load MySQL summary metrics:', err);
+    }
+  }
+
+  function updateContextualFilters(type) {
+    const groupStatus = document.getElementById('group-filter-status');
+    const groupContext = document.getElementById('group-filter-context');
+    const labelContext = document.getElementById('label-context-filter');
+    const selectContext = document.getElementById('filter-context-val');
+
+    if (!selectContext || !labelContext) return;
+
+    if (type === 'users') {
+      if (groupStatus) groupStatus.style.display = 'none';
+      if (groupContext) groupContext.style.display = 'flex';
+      labelContext.textContent = 'User Role';
+      selectContext.innerHTML = `
+        <option value="all" selected>All Roles</option>
+        <option value="Buyer">Buyer</option>
+        <option value="Seller">Seller</option>
+        <option value="Admin">Admin</option>
+      `;
+    } else if (type === 'payments') {
+      if (groupStatus) groupStatus.style.display = 'none';
+      if (groupContext) groupContext.style.display = 'flex';
+      labelContext.textContent = 'Payment Status';
+      selectContext.innerHTML = `
+        <option value="all" selected>All Payment Statuses</option>
+        <option value="Successful">Successful</option>
+        <option value="Pending">Pending</option>
+        <option value="Failed">Failed</option>
+      `;
+    } else if (type === 'properties') {
+      if (groupStatus) groupStatus.style.display = 'flex';
+      if (groupContext) groupContext.style.display = 'flex';
+      labelContext.textContent = 'Property Type';
+      selectContext.innerHTML = `
+        <option value="all" selected>All Types</option>
+        <option value="Apartment">Apartment</option>
+        <option value="Villa">Villa</option>
+        <option value="Independent House">Independent House</option>
+        <option value="Penthouse">Penthouse</option>
+      `;
+    } else if (type === 'predictions' || type === 'history') {
+      if (groupStatus) groupStatus.style.display = 'none';
+      if (groupContext) groupContext.style.display = 'flex';
+      labelContext.textContent = 'Property Type';
+      selectContext.innerHTML = `
+        <option value="all" selected>All Types</option>
+        <option value="Apartment">Apartment</option>
+        <option value="Villa">Villa</option>
+        <option value="Independent House">Independent House</option>
+        <option value="Penthouse">Penthouse</option>
+      `;
+    } else { // summary
+      if (groupStatus) groupStatus.style.display = 'none';
+      if (groupContext) groupContext.style.display = 'none';
+    }
+  }
+
+  function collectFilters() {
+    const type = document.getElementById('filter-report-type').value || 'properties';
+    const startDate = document.getElementById('filter-start-date').value || '';
+    const endDate = document.getElementById('filter-end-date').value || '';
+    const statusVal = document.getElementById('filter-status').value || 'all';
+    const contextVal = document.getElementById('filter-context-val').value || 'all';
+
+    const filters = {};
+    if (startDate) filters.start_date = startDate;
+    if (endDate) filters.end_date = endDate;
+
+    if (type === 'properties') {
+      if (statusVal && statusVal !== 'all') filters.property_status = statusVal;
+      if (contextVal && contextVal !== 'all') filters.property_type = contextVal;
+    } else if (type === 'users') {
+      if (contextVal && contextVal !== 'all') filters.role = contextVal;
+    } else if (type === 'payments') {
+      if (contextVal && contextVal !== 'all') filters.payment_status = contextVal;
+    } else if (type === 'predictions' || type === 'history') {
+      if (contextVal && contextVal !== 'all') filters.property_type = contextVal;
+    }
+
+    return { type, filters };
+  }
+
+  async function generateReport(scroll = false) {
+    const { type, filters } = collectFilters();
+    const loadingEl = document.getElementById('previewLoadingState');
+    const emptyEl = document.getElementById('previewEmptyState');
+    const tableWrapper = document.getElementById('previewTableWrapper');
+    const thead = document.getElementById('previewTableHead');
+    const tbody = document.getElementById('previewTableBody');
+    const summaryContainer = document.getElementById('previewSummaryContainer');
+    const countBadge = document.getElementById('previewRecordCount');
+    const reportIdEl = document.getElementById('previewReportId');
+    const titleEl = document.getElementById('previewReportTitle');
+    const badgeEl = document.getElementById('previewReportBadge');
+
+    if (loadingEl) loadingEl.classList.remove('hidden');
+    if (emptyEl) emptyEl.classList.add('hidden');
+    if (tableWrapper) tableWrapper.classList.add('hidden');
+    if (countBadge) countBadge.textContent = 'Querying database...';
+
+    try {
+      const res = await HP_API.getReports(type, filters);
+      if (loadingEl) loadingEl.classList.add('hidden');
+
+      if (!res || !res.data) {
+        throw new Error(res?.message || 'Failed to retrieve report data from server.');
+      }
+
+      const data = res.data;
+      currentReportData = data;
+
+      if (titleEl) titleEl.textContent = data.report_title;
+      if (badgeEl) badgeEl.textContent = data.table_id || 'Section 3.4';
+      if (reportIdEl) reportIdEl.textContent = data.report_id || 'RPT-2026';
+      if (countBadge) countBadge.textContent = `${data.count} Records`;
+
+      // Render summary cards
+      if (summaryContainer) {
+        summaryContainer.innerHTML = '';
+        if (Array.isArray(data.summary) && data.summary.length > 0) {
+          data.summary.forEach(([label, val]) => {
+            const card = document.createElement('div');
+            card.className = 'p-space-sm bg-surface-container-low rounded-lg border border-border flex flex-col';
+            card.innerHTML = `
+              <span class="font-label-sm text-label-sm text-secondary uppercase font-semibold">${label}</span>
+              <span class="font-headline-sm text-headline-sm font-bold text-on-surface mt-0.5">${val}</span>
+            `;
+            summaryContainer.appendChild(card);
+          });
+        }
+      }
+
+      const headers = data.headers || [];
+      const records = data.records || [];
+
+      if (records.length === 0) {
+        if (emptyEl) emptyEl.classList.remove('hidden');
+        if (tableWrapper) tableWrapper.classList.add('hidden');
+      } else {
+        if (emptyEl) emptyEl.classList.add('hidden');
+        if (tableWrapper) tableWrapper.classList.remove('hidden');
+
+        // Render Head
+        if (thead) {
+          thead.innerHTML = `<tr>${headers.map(h => `<th class="py-3 px-space-md font-semibold whitespace-nowrap">${h}</th>`).join('')}</tr>`;
+        }
+
+        // Render Body
+        if (tbody) {
+          tbody.innerHTML = records.map(row => {
+            const cells = row.map((cell, idx) => {
+              const str = (cell !== null && cell !== undefined) ? String(cell) : 'N/A';
+              let badgeHtml = str;
+              if (str === 'Available' || str === 'Active' || str === 'Successful') {
+                badgeHtml = `<span class="badge" style="background:#ECFDF5; color:#059669; font-weight:700;">${str}</span>`;
+              } else if (str === 'Pending' || str === 'Token Paid') {
+                badgeHtml = `<span class="badge" style="background:#FFFBEB; color:#D97706; font-weight:700;">${str}</span>`;
+              } else if (str === 'Sold' || str === 'Failed') {
+                badgeHtml = `<span class="badge" style="background:#FEF2F2; color:#DC2626; font-weight:700;">${str}</span>`;
+              } else if (str.startsWith('₹') || (idx > 0 && str.endsWith('sq.ft'))) {
+                badgeHtml = `<span class="font-mono font-semibold">${str}</span>`;
+              }
+              return `<td class="py-3 px-space-md text-on-surface whitespace-nowrap">${badgeHtml}</td>`;
+            }).join('');
+            return `<tr class="hover:bg-surface-container-low transition-colors">${cells}</tr>`;
+          }).join('');
+        }
+      }
+
+      triggerPrototypeToast(`Generated ${data.report_title} (${data.count} records)`, 'check_circle');
+
+      if (scroll) {
+        const previewEl = document.getElementById('report-preview-section');
+        if (previewEl) previewEl.scrollIntoView({ behavior: 'smooth' });
+      }
+
+    } catch (err) {
+      if (loadingEl) loadingEl.classList.add('hidden');
+      if (countBadge) countBadge.textContent = 'Error';
+      triggerPrototypeToast(err.message || 'Report generation failed.', 'error');
+    }
+  }
+
+  function downloadPdfReport() {
+    const { type, filters } = collectFilters();
+    triggerPrototypeToast('Generating ReportLab PDF report...', 'download');
+    const pdfUrl = HP_API.getReportPdfUrl(type, filters);
+    window.location.href = pdfUrl;
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    loadSummaryKpis();
+
+    const typeSelect = document.getElementById('filter-report-type');
+    if (typeSelect) {
+      updateContextualFilters(typeSelect.value);
+      typeSelect.addEventListener('change', function () {
+        updateContextualFilters(this.value);
+        generateReport(false);
+      });
+    }
+
+    // Action buttons
+    const btnGen = document.getElementById('btnGenerateReport');
+    if (btnGen) btnGen.addEventListener('click', () => generateReport(true));
+
+    const btnHdrGen = document.getElementById('btnHeaderGenerate');
+    if (btnHdrGen) btnHdrGen.addEventListener('click', () => generateReport(true));
+
+    const btnPdfMain = document.getElementById('btnDownloadPdfMain');
+    if (btnPdfMain) btnPdfMain.addEventListener('click', downloadPdfReport);
+
+    const btnHdrPdf = document.getElementById('btnHeaderDownloadPdf');
+    if (btnHdrPdf) btnHdrPdf.addEventListener('click', downloadPdfReport);
+
+    const btnPrevPdf = document.getElementById('btnDownloadPreviewPdf');
+    if (btnPrevPdf) btnPrevPdf.addEventListener('click', downloadPdfReport);
+
+    const btnClear = document.getElementById('btnClearFilters');
+    if (btnClear) {
+      btnClear.addEventListener('click', function () {
+        document.getElementById('filter-start-date').value = '';
+        document.getElementById('filter-end-date').value = '';
+        document.getElementById('filter-status').value = 'all';
+        document.getElementById('filter-context-val').value = 'all';
+        triggerPrototypeToast('Filters cleared. Refreshing report...', 'tune');
+        generateReport(false);
+      });
+    }
+
+    // Initial load: generate default Property Report
+    generateReport(false);
+  });
+</script>
+</div></main></div>
+<!-- END: DashboardLayout -->
+
+<!-- BEGIN: MainFooter -->
+<footer class="app-footer" data-purpose="platform-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="brand-logo" style="color: #FFFFFF; margin-bottom: 12px;">
+        <svg fill="currentColor" style="width: 22px; height: 22px; color: #0284C7;" viewBox="0 0 24 24">
+          <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"></path>
+        </svg>
+        <span>HOUSEPREDICT</span>
+      </div>
+      <div style="font-size: 0.72rem; font-weight: 800; color: #0284C7; letter-spacing: 0.06em; margin-bottom: 10px;">
+        DISCOVER. UNDERSTAND. DECIDE.
+      </div>
+      <p style="font-size: 0.8rem; line-height: 1.5; color: #94A3B8; margin-bottom: 16px;">
+        AI-powered real estate insights for smarter property decisions. Delivering transparency to home buyers, sellers, and property owners.
+      </p>
+      <div style="font-size: 0.8rem; display: flex; flex-direction: column; gap: 6px; color: #94A3B8;">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <svg class="icon" fill="none" stroke="currentColor" style="width: 14px; height: 14px;" viewBox="0 0 24 24">
+            <path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+          </svg>
+          Ahmedabad, Gujarat, India
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <svg class="icon" fill="none" stroke="currentColor" style="width: 14px; height: 14px;" viewBox="0 0 24 24">
+            <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+          </svg>
+          hello@housepredict.co
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <svg class="icon" fill="none" stroke="currentColor" style="width: 14px; height: 14px;" viewBox="0 0 24 24">
+            <path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+          </svg>
+          +91 79 4000 0000
+        </div>
+      </div>
+    </div>
+    <div>
+      <div style="color: #FFFFFF; font-weight: 700; font-size: 0.88rem; margin-bottom: 14px;">PLATFORM</div>
+      <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px;">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../pages/properties.html">Properties</a></li>
+        <li><a href="../pages/prediction.html">Price Prediction</a></li>
+        <li><a href="../index.html#how-it-works">How It Works</a></li>
+        <li><a href="../index.html#about">About Us</a></li>
+      </ul>
+    </div>
+    <div>
+      <div style="color: #FFFFFF; font-weight: 700; font-size: 0.88rem; margin-bottom: 14px;">FOR BUYERS</div>
+      <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px;">
+        <li><a href="../pages/properties.html">Browse Properties</a></li>
+        <li><a href="../pages/compare.html">Compare Properties</a></li>
+        <li><a href="../pages/shortlist.html">Shortlisted Properties</a></li>
+        <li><a href="../pages/prediction-history.html">Prediction History</a></li>
+      </ul>
+    </div>
+    <div>
+      <div style="color: #FFFFFF; font-weight: 700; font-size: 0.88rem; margin-bottom: 14px;">FOR SELLERS</div>
+      <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px;">
+        <li><a href="../pages/add-property.html">List Your Property</a></li>
+        <li><a href="../pages/seller-properties.html">Manage Properties</a></li>
+        <li><a href="../pages/seller-enquiries.html">Property Enquiries</a></li>
+        <li><a href="../pages/prediction.html">Price Prediction</a></li>
+      </ul>
+    </div>
+    <div>
+      <div style="color: #FFFFFF; font-weight: 700; font-size: 0.88rem; margin-bottom: 14px;">ADMIN PORTAL</div>
+      <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px;">
+        <li><a href="../pages/admin-dashboard.html">Overview</a></li>
+        <li><a href="../pages/admin-customers.html">Customers</a></li>
+        <li><a href="../pages/admin-property-management.html">Properties</a></li>
+        <li><a href="../pages/admin-settings.html">System Settings</a></li>
+      </ul>
+    </div>
+  </div>
+  <div style="border-top: 1px solid #1E293B; padding: 18px 24px; font-size: 0.76rem; color: #64748B;">
+    <div style="max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+      <div>© 2026 HOUSEPREDICT. All rights reserved.</div>
+      <div>AI-powered real estate platform</div>
+    </div>
+  </div>
+</footer>
+<!-- END: MainFooter -->
+</div>
+<script defer="True" src="../app.js"></script></body></html>

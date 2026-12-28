@@ -1,0 +1,18 @@
+{
+  "name": "housepredict-2-production-dynamic",
+  "version": "2.0.0",
+  "description": "HOUSEPREDICT 2.0 - AI-Based House Price Prediction and Property Buying/Selling System",
+  "private": true,
+  "main": "backend/run.py",
+  "scripts": {
+    "start": "node run.js start",
+    "dev": "node run.js start",
+    "test": "node run.js test",
+    "start:backend": "G:\\Anaconda3\\python.exe backend/run.py",
+    "serve": "npx serve .",
+    "preview": "node run.js preview"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HOUSEPREDICT — Find the Right Home. Know the Right Price.</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+    /* ==========================================================================
+       CSS RESET & DESIGN TOKENS
+       ========================================================================== */
+    :root {
+      /* Brand Color Palette */
+      --color-primary-navy: #090e17;
+      --color-navy-dark: #0f172a;
+      --color-navy-surface: #131d31;
+      --color-navy-card: #18233c;
+      --color-navy-border: #1e2e4f;
+      --color-navy-border-light: rgba(255, 255, 255, 0.08);
+
+      --color-accent-teal: #0ea5e9;
+      --color-accent-teal-glow: rgba(14, 165, 233, 0.25);
+      --color-accent-cyan: #06b6d4;
+      --color-accent-emerald: #10b981;
+      
+      --color-text-light: #f8fafc;
+      --color-text-subtle: #94a3b8;
+      --color-text-muted: #64748b;
+
+      --color-white: #ffffff;
+      --color-surface-white: #f8fafc;
+      --color-border-gray: #e2e8f0;
+      
+      /* Typography */
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-heading: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      /* Radii & Shadows */
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+      --radius-pill: 9999px;
+
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.12);
+      --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.2), 0 8px 10px -6px rgba(0, 0, 0, 0.2);
+      --shadow-lg: 0 25px 50px -12px rgba(2, 6, 23, 0.45);
+      --shadow-glow: 0 0 40px rgba(14, 165, 233, 0.18);
+      --shadow-card: 0 20px 40px -15px rgba(5, 10, 20, 0.6);
+
+      /* Layout */
+      --container-max-width: 1280px;
+      --transition-smooth: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--color-primary-navy);
+      color: var(--color-text-light);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* Ambient Subtle Background Grid Pattern */
+    .bg-grid-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        radial-gradient(circle at 15% 20%, rgba(14, 165, 233, 0.07) 0%, transparent 45%),
+        radial-gradient(circle at 85% 65%, rgba(6, 182, 212, 0.05) 0%, transparent 45%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ==========================================================================
+       NAVIGATION BAR
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(9, 14, 23, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--color-navy-border-light);
+      transition: var(--transition-smooth);
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+    }
+
+    /* Brand Logo */
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .brand-icon-box {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, #0ea5e9, #0284c7);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
+      color: #ffffff;
+    }
+
+    .brand-icon-box svg {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .brand-title {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--color-text-light);
+    }
+
+    .brand-title span {
+      color: var(--color-accent-teal);
+    }
+
+    /* Desktop Links */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-link {
+      font-size: 0.938rem;
+      font-weight: 500;
+      color: var(--color-text-subtle);
+      transition: var(--transition-smooth);
+      position: relative;
+      padding: 6px 0;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--color-text-light);
+    }
+
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--color-accent-teal);
+      border-radius: 2px;
+    }
+
+    /* Right Action Buttons */
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 0.938rem;
+      border-radius: var(--radius-pill);
+      padding: 11px 22px;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      border: 1px solid transparent;
+      outline: none;
+      white-space: nowrap;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--color-text-subtle);
+      border-color: transparent;
+    }
+
+    .btn-ghost:hover {
+      color: var(--color-text-light);
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, #0284c7);
+      color: #ffffff;
+      box-shadow: 0 4px 18px rgba(14, 165, 233, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+      box-shadow: 0 6px 24px rgba(14, 165, 233, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--color-text-light);
+      border-color: var(--color-navy-border);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-1px);
+    }
+
+    /* Mobile Hamburger Menu Button */
+    .mobile-menu-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--color-navy-border);
+      border-radius: 8px;
+      width: 42px;
+      height: 42px;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-text-light);
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .mobile-menu-btn:hover {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    /* Mobile Drawer */
+    .mobile-nav-drawer {
+      display: none;
+      position: absolute;
+      top: 76px;
+      left: 0;
+      width: 100%;
+      background: var(--color-navy-dark);
+      border-bottom: 1px solid var(--color-navy-border);
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .mobile-nav-drawer.active {
+      display: block;
+    }
+
+    .mobile-nav-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .mobile-nav-links a {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--color-text-light);
+      display: block;
+    }
+
+    .mobile-nav-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* ==========================================================================
+       HERO SECTION
+       ========================================================================== */
+    .hero-section {
+      padding: 56px 0 40px 0;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.08fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    /* Left Hero Column */
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      z-index: 2;
+    }
+
+    .eyebrow-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(14, 165, 233, 0.1);
+      border: 1px solid rgba(14, 165, 233, 0.24);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #38bdf8;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: #38bdf8;
+      box-shadow: 0 0 8px #38bdf8;
+    }
+
+    .hero-headline {
+      font-family: var(--font-heading);
+      font-size: 3.5rem;
+      line-height: 1.12;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      margin-bottom: 20px;
+    }
+
+    .hero-headline .highlight {
+      background: linear-gradient(135deg, #ffffff 40%, var(--color-accent-teal) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-paragraph {
+      font-size: 1.125rem;
+      line-height: 1.65;
+      color: var(--color-text-subtle);
+      margin-bottom: 36px;
+      max-width: 520px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .hero-cta-group .btn {
+      padding: 14px 28px;
+      font-size: 1rem;
+    }
+
+    .btn-icon {
+      width: 18px;
+      height: 18px;
+      transition: transform 0.2s ease;
+    }
+
+    .btn:hover .btn-icon {
+      transform: translateX(3px);
+    }
+
+    .hero-trust-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+      font-weight: 500;
+    }
+
+    .hero-trust-line svg {
+      width: 16px;
+      height: 16px;
+      color: var(--color-accent-teal);
+      flex-shrink: 0;
+    }
+
+    /* Right Hero Visual Composition */
+    .hero-visual-wrapper {
+      position: relative;
+      width: 100%;
+    }
+
+    .property-frame {
+      position: relative;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border: 1px solid var(--color-navy-border-light);
+      background-color: var(--color-navy-card);
+      box-shadow: var(--shadow-card);
+      aspect-ratio: 4 / 3;
+    }
+
+    .property-main-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .property-frame:hover .property-main-img {
+      transform: scale(1.03);
+    }
+
+    /* Subtle image gradient overlay */
+    .property-frame-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(9, 14, 23, 0.15) 0%, rgba(9, 14, 23, 0.5) 100%);
+      pointer-events: none;
+    }
+
+    .live-badge {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: rgba(9, 14, 23, 0.75);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      z-index: 3;
+    }
+
+    .live-badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--color-accent-emerald);
+      box-shadow: 0 0 10px var(--color-accent-emerald);
+    }
+
+    /* FLOATING CARD 1: Property Information Card */
+    .floating-prop-card {
+      position: absolute;
+      bottom: -22px;
+      left: -24px;
+      background: rgba(19, 29, 49, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      width: 290px;
+      box-shadow: var(--shadow-lg);
+      z-index: 5;
+      transition: var(--transition-smooth);
+    }
+
+    .floating-prop-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(14, 165, 233, 0.3);
+    }
+
+    .prop-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 6px;
+    }
+
+    .prop-name {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #ffffff;
+      line-height: 1.3;
+    }
+
+    .prop-location {
+      font-size: 0.8125rem;
+      color: var(--color-text-subtle);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+
+    .prop-specs {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.8125rem;
+      color: var(--color-text-muted);
+      font-weight: 500;
+    }
+
+    .prop-price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .prop-price-label {
+      font-size: 0.75rem;
+      color: var(--color-text-subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .prop-price-value {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    /* FLOATING CARD 2: AI Price Insight Card */
+    .floating-ai-card {
+      position: absolute;
+      top: 28px;
+      right: -24px;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(14, 165, 233, 0.35);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      width: 250px;
+      box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.5), var(--shadow-glow);
+      z-index: 5;
+      transition: var(--transition-smooth);
+    }
+
+    .floating-ai-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .ai-badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .ai-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.2), rgba(6, 182, 212, 0.15));
+      border: 1px solid rgba(14, 165, 233, 0.35);
+      color: #38bdf8;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    .ai-accuracy-tag {
+      font-size: 0.6875rem;
+      color: var(--color-accent-emerald);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .ai-price-label {
+      font-size: 0.75rem;
+      color: var(--color-text-subtle);
+      margin-bottom: 2px;
+    }
+
+    .ai-price-value {
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #38bdf8;
+      letter-spacing: -0.01em;
+    }
+
+    .ai-valuation-note {
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ==========================================================================
+       HERO SEARCH / PROPERTY DISCOVERY PANEL
+       ========================================================================== */
+    .search-panel-wrapper {
+      margin-top: 52px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .search-panel {
+      background: rgba(19, 29, 49, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--color-navy-border);
+      border-radius: var(--radius-xl);
+      padding: 24px 30px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .search-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .search-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-title-group svg {
+      width: 20px;
+      height: 20px;
+      color: var(--color-accent-teal);
+    }
+
+    .search-title {
+      font-family: var(--font-heading);
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .search-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--color-text-subtle);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .search-tab-btn.active {
+      background: rgba(14, 165, 233, 0.15);
+      border-color: rgba(14, 165, 233, 0.35);
+      color: #38bdf8;
+    }
+
+    .search-tab-btn:hover:not(.active) {
+      color: var(--color-text-light);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .search-controls-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr 1fr 1.2fr;
+      gap: 16px;
+      align-items: end;
+    }
+
+    .control-item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .control-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-text-subtle);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .control-label svg {
+      width: 14px;
+      height: 14px;
+      color: var(--color-accent-teal);
+    }
+
+    .control-input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .control-select,
+    .control-input {
+      width: 100%;
+      height: 50px;
+      background: rgba(9, 14, 23, 0.6);
+      border: 1px solid var(--color-navy-border);
+      border-radius: var(--radius-md);
+      color: #ffffff;
+      padding: 0 16px;
+      font-size: 0.938rem;
+      font-weight: 500;
+      appearance: none;
+      -webkit-appearance: none;
+      transition: var(--transition-smooth);
+    }
+
+    .control-select {
+      padding-right: 36px;
+      cursor: pointer;
+    }
+
+    .control-select option {
+      background-color: var(--color-navy-dark);
+      color: #ffffff;
+      padding: 10px;
+    }
+
+    .control-input:focus,
+    .control-select:focus {
+      outline: none;
+      border-color: var(--color-accent-teal);
+      background: rgba(9, 14, 23, 0.9);
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+    }
+
+    .select-chevron {
+      position: absolute;
+      right: 14px;
+      pointer-events: none;
+      width: 16px;
+      height: 16px;
+      color: var(--color-text-muted);
+    }
+
+    .btn-search {
+      width: 100%;
+      height: 50px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #0ea5e9, #0284c7);
+      color: #ffffff;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: var(--transition-smooth);
+      box-shadow: 0 4px 20px rgba(14, 165, 233, 0.35);
+    }
+
+    .btn-search:hover {
+      background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+      box-shadow: 0 6px 25px rgba(14, 165, 233, 0.5);
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       TRUST / PLATFORM STATISTICS STRIP
+       ========================================================================== */
+    .stats-section {
+      padding: 50px 0 64px 0;
+      position: relative;
+    }
+
+    .stats-card {
+      background: rgba(19, 29, 49, 0.5);
+      border: 1px solid var(--color-navy-border);
+      border-radius: var(--radius-xl);
+      padding: 36px 40px;
+      backdrop-filter: blur(10px);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      position: relative;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .stat-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: -16px;
+      top: 15%;
+      height: 70%;
+      width: 1px;
+      background: var(--color-navy-border-light);
+    }
+
+    .stat-value {
+      font-family: var(--font-heading);
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.1;
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .stat-value .stat-accent {
+      color: var(--color-accent-teal);
+    }
+
+    .stat-label {
+      font-size: 0.938rem;
+      color: var(--color-text-subtle);
+      font-weight: 500;
+    }
+
+    .stat-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.75rem;
+      color: var(--color-accent-emerald);
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE ADAPTATIONS
+       ========================================================================== */
+    @media (max-width: 1120px) {
+      .hero-headline {
+        font-size: 3rem;
+      }
+      .search-controls-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .btn-search {
+        grid-column: span 2;
+      }
+      .floating-prop-card {
+        left: 0;
+        bottom: -15px;
+      }
+      .floating-ai-card {
+        right: 0;
+        top: 15px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .nav-links,
+      .nav-actions {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+      .hero-headline {
+        font-size: 2.6rem;
+      }
+      .property-frame {
+        aspect-ratio: 16 / 10;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 36px 24px;
+      }
+      .stat-item:nth-child(2)::after {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 18px;
+      }
+      .hero-section {
+        padding: 36px 0 20px 0;
+      }
+      .hero-headline {
+        font-size: 2.2rem;
+      }
+      .hero-paragraph {
+        font-size: 1rem;
+      }
+      .hero-cta-group {
+        flex-direction: column;
+        width: 100%;
+      }
+      .hero-cta-group .btn {
+        width: 100%;
+      }
+      .property-frame {
+        aspect-ratio: 4 / 3;
+      }
+      .floating-prop-card {
+        position: relative;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        margin-top: 14px;
+      }
+      .floating-ai-card {
+        position: relative;
+        right: 0;
+        top: 0;
+        width: 100%;
+        margin-top: 12px;
+      }
+      .search-controls-grid {
+        grid-template-columns: 1fr;
+      }
+      .btn-search {
+        grid-column: span 1;
+      }
+      .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .stat-item:not(:last-child)::after {
+        display: none;
+      }
+      .stats-card {
+        padding: 28px 24px;
+      }
+      .search-panel {
+        padding: 20px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- Ambient visual elements -->
+<div aria-hidden="true" class="bg-grid-overlay"></div>
+<!-- ==========================================================================
+       NAVIGATION
+       ========================================================================== -->
+<header class="navbar" role="banner">
+<div class="container nav-container">
+<!-- Brand Logo -->
+<a aria-label="HOUSEPREDICT Home" class="brand-logo" data-demo-link="true" href="#">
+<div class="brand-icon-box">
+<svg viewbox="0 0 24 24">
+<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+<polyline points="9 22 9 12 15 12 15 22"></polyline>
+</svg>
+</div>
+<span class="brand-title">HOUSE<span>PREDICT</span></span>
+</a>
+<!-- Desktop Navigation Links -->
+<nav aria-label="Main Navigation" role="navigation">
+<ul class="nav-links">
+<li><a class="nav-link active" href="../index.html">Home</a></li>
+<li><a class="nav-link" href="../pages/properties.html">Properties</a></li>
+<li><a class="nav-link" href="../pages/prediction.html">Price Prediction</a></li>
+<li><a class="nav-link" href="../index.html#how-it-works">How It Works</a></li>
+<li><a class="nav-link" href="../index.html#about">About</a></li>
+</ul>
+</nav>
+<!-- Desktop Auth CTA Actions -->
+<div class="nav-actions">
+<button class="btn btn-ghost" data-route="login.html" id="signInBtn" type="button">Sign In</button>
+<button class="btn btn-primary" data-route="login.html#register" id="getStartedBtn" type="button">Get Started</button>
+</div>
+<!-- Mobile Hamburger Button -->
+<button aria-expanded="false" aria-label="Toggle navigation menu" class="mobile-menu-btn" id="mobileToggle" type="button">
+<svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24" width="22">
+<line x1="3" x2="21" y1="12" y2="12"></line>
+<line x1="3" x2="21" y1="6" y2="6"></line>
+<line x1="3" x2="21" y1="18" y2="18"></line>
+</svg>
+</button>
+</div>
+<!-- Mobile Drawer -->
+<div class="mobile-nav-drawer" id="mobileDrawer">
+<ul class="mobile-nav-links">
+<li><a class="mobile-nav-link" href="../index.html">Home</a></li>
+<li><a class="mobile-nav-link" href="../pages/properties.html">Properties</a></li>
+<li><a class="mobile-nav-link" href="../pages/prediction.html">Price Prediction</a></li>
+<li><a class="mobile-nav-link" href="../index.html#how-it-works">How It Works</a></li>
+<li><a class="mobile-nav-link" href="../index.html#about">About</a></li>
+</ul>
+<div class="mobile-nav-actions">
+<button class="btn btn-secondary" data-route="login.html" style="width: 100%;" type="button">Sign In</button>
+<button class="btn btn-primary" style="width: 100%;" type="button">Get Started</button>
+</div>
+</div>
+</header>
+<!-- ==========================================================================
+       HERO SECTION
+       ========================================================================== -->
+<main>
+<section class="hero-section" id="home">
+<div class="container">
+<div class="hero-grid">
+<!-- Left Content Column -->
+<div class="hero-content">
+<!-- Eyebrow Badge -->
+<div class="eyebrow-badge">
+<span class="eyebrow-dot"></span>
+              AI-POWERED REAL ESTATE PLATFORM
+            </div>
+<!-- Main Headline -->
+<h1 class="hero-headline">
+              Find the Right Home.<br/>
+<span class="highlight">Know the Right Price.</span>
+</h1>
+<!-- Supporting Paragraph -->
+<p class="hero-paragraph">
+              Discover properties, compare market values, and explore data-driven price insights — all in one place.
+            </p>
+<!-- CTA Buttons -->
+<div class="hero-cta-group">
+<button class="btn btn-primary" data-route="properties.html" id="exploreBtn" type="button">
+<span>Explore Properties</span>
+<svg class="btn-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24">
+<line x1="5" x2="19" y1="12" y2="12"></line>
+<polyline points="12 5 19 12 12 19"></polyline>
+</svg>
+</button>
+<button class="btn btn-secondary" id="predictBtn" type="button">
+<svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+</svg>
+<span>Predict Property Price</span>
+</button>
+</div>
+<!-- Trust / Supporting Line -->
+<div class="hero-trust-line">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+<path d="m9 12 2 2 4-4"></path>
+</svg>
+<span>Data-driven property insights • Smarter decisions • Built for buyers and sellers</span>
+</div>
+</div>
+<!-- Right Visual Composition Column -->
+<div class="hero-visual-wrapper">
+<!-- Property Hero Image Container -->
+<div class="property-frame">
+<img alt="Skyline Premium Residence luxury modern estate exterior in Bodakdev Ahmedabad" class="property-main-img" src="../assets/images/properties/architectural_photograph_of_a_luxury_modern_apartment_building_exterior_in.png"/>
+<div class="property-frame-overlay"></div>
+<!-- Top Live Status Badge -->
+<div class="live-badge">
+<span class="live-badge-dot"></span>
+<span>Verified Listing</span>
+</div>
+</div>
+<!-- Floating Property Information Card -->
+<aside aria-label="Featured Property Card" class="floating-prop-card">
+<div class="prop-card-header">
+<div>
+<h3 class="prop-name">Skyline Premium Residence</h3>
+<p class="prop-location">
+<svg fill="none" height="13" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="13">
+<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+<circle cx="12" cy="10" r="3"></circle>
+</svg>
+                    Bodakdev, Ahmedabad
+                  </p>
+</div>
+</div>
+<div class="prop-specs">
+<span>3 BHK</span>
+<span>•</span>
+<span>1,450 sq.ft</span>
+<span>•</span>
+<span>Ready to Move</span>
+</div>
+<div class="prop-price-row">
+<div>
+<div class="prop-price-label">Asking Price</div>
+<div class="prop-price-value">₹82.00 L</div>
+</div>
+<span style="font-size: 0.75rem; color: var(--color-accent-teal); font-weight: 600; padding: 4px 8px; background: rgba(14,165,233,0.1); border-radius: 4px;">Prime Locality</span>
+</div>
+</aside>
+<!-- Floating AI Price Insight Card -->
+<aside aria-label="AI Price Insight" class="floating-ai-card">
+<div class="ai-badge-row">
+<span class="ai-status-badge">
+<svg fill="currentColor" height="12" viewbox="0 0 24 24" width="12">
+<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+</svg>
+                  AI INSIGHT
+                </span>
+<span class="ai-accuracy-tag">
+<svg fill="none" height="12" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24" width="12">
+<polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+                  High Confidence
+                </span>
+</div>
+<div class="ai-price-label">AI Estimated Value</div>
+<div class="ai-price-value">₹78.50 L</div>
+<div class="ai-valuation-note">
+<svg fill="none" height="13" stroke="currentColor" stroke-width="2" style="color: var(--color-accent-teal);" viewbox="0 0 24 24" width="13">
+<line x1="12" x2="12" y1="1" y2="23"></line>
+<path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+</svg>
+<span>Fair Market Range: ₹77.8L – ₹80.2L</span>
+</div>
+</aside>
+</div>
+</div>
+<!-- ==========================================================================
+             HERO SEARCH / PROPERTY DISCOVERY PANEL
+             ========================================================================== -->
+<div class="search-panel-wrapper">
+<section aria-labelledby="searchHeading" class="search-panel">
+<div class="search-header">
+<div class="search-title-group">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="11" cy="11" r="8"></circle>
+<line x1="21" x2="16.65" y1="21" y2="16.65"></line>
+</svg>
+<h2 class="search-title" id="searchHeading">Find your next property</h2>
+</div>
+<div class="search-tabs">
+<button class="search-tab-btn active" data-type="buy" type="button">Buy</button>
+<button class="search-tab-btn" data-type="rent" type="button">Rent</button>
+<button class="search-tab-btn" data-type="predict" type="button">Estimate Price</button>
+</div>
+</div>
+<form class="search-controls-grid" onsubmit="event.preventDefault();">
+<!-- Location Control -->
+<div class="control-item">
+<label class="control-label" for="searchLocation">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+<circle cx="12" cy="10" r="3"></circle>
+</svg>
+                  Location
+                </label>
+<div class="control-input-wrapper">
+<select class="control-select" id="searchLocation">
+<option value="bodakdev">Bodakdev, Ahmedabad</option>
+<option value="satellite">Satellite, Ahmedabad</option>
+<option value="sg-highway">SG Highway, Ahmedabad</option>
+<option value="vastrapur">Vastrapur, Ahmedabad</option>
+<option value="bopal">South Bopal, Ahmedabad</option>
+<option value="prahlad-nagar">Prahlad Nagar, Ahmedabad</option>
+</select>
+<svg class="select-chevron" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<polyline points="6 9 12 15 18 9"></polyline>
+</svg>
+</div>
+</div>
+<!-- Property Type Control -->
+<div class="control-item">
+<label class="control-label" for="searchPropType">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<rect height="18" rx="2" ry="2" width="18" x="3" y="3"></rect>
+<line x1="9" x2="9" y1="3" y2="21"></line>
+</svg>
+                  Property Type
+                </label>
+<div class="control-input-wrapper">
+<select class="control-select" id="searchPropType">
+<option value="apartment">Apartment / Flat</option>
+<option value="villa">Luxury Villa / Bungalow</option>
+<option value="penthouse">Penthouse</option>
+<option value="plot">Residential Plot</option>
+</select>
+<svg class="select-chevron" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<polyline points="6 9 12 15 18 9"></polyline>
+</svg>
+</div>
+</div>
+<!-- Budget Control -->
+<div class="control-item">
+<label class="control-label" for="searchBudget">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<line x1="12" x2="12" y1="1" y2="23"></line>
+<path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+</svg>
+                  Budget
+                </label>
+<div class="control-input-wrapper">
+<select class="control-select" id="searchBudget">
+<option value="50-80">₹50 L – ₹80 L</option>
+<option selected="" value="80-120">₹80 L – ₹1.2 Cr</option>
+<option value="120-200">₹1.2 Cr – ₹2.0 Cr</option>
+<option value="200plus">₹2.0 Cr+</option>
+</select>
+<svg class="select-chevron" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<polyline points="6 9 12 15 18 9"></polyline>
+</svg>
+</div>
+</div>
+<!-- Bedrooms Control -->
+<div class="control-item">
+<label class="control-label" for="searchBedrooms">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M2 4v16"></path>
+<path d="M2 8h18a2 2 0 0 1 2 2v10"></path>
+<path d="M2 17h20"></path>
+<path d="M6 8v9"></path>
+</svg>
+                  Bedrooms
+                </label>
+<div class="control-input-wrapper">
+<select class="control-select" id="searchBedrooms">
+<option value="2bhk">2 BHK</option>
+<option selected="" value="3bhk">3 BHK</option>
+<option value="4bhk">4 BHK</option>
+<option value="5bhk">5+ BHK</option>
+</select>
+<svg class="select-chevron" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<polyline points="6 9 12 15 18 9"></polyline>
+</svg>
+</div>
+</div>
+<!-- Submit Button -->
+<div class="control-item">
+<button class="btn-search" data-route="properties.html" id="mainSearchBtn" type="button">
+<svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24" width="18">
+<circle cx="11" cy="11" r="8"></circle>
+<line x1="21" x2="16.65" y1="21" y2="16.65"></line>
+</svg>
+<span>Search Properties</span>
+</button>
+</div>
+</form>
+</section>
+</div>
+</div>
+</section>
+<!-- ==========================================================================
+         TRUST / PLATFORM STATS STRIP
+         ========================================================================== -->
+<section aria-label="Platform Statistics" class="stats-section">
+<div class="container">
+<div class="stats-card">
+<div class="stats-grid">
+<div class="stat-item">
+<div class="stat-value">2,500<span class="stat-accent">+</span></div>
+<div class="stat-label">Properties Listed</div>
+<div class="stat-indicator">
+<svg fill="none" height="12" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24" width="12">
+<polyline points="18 15 12 9 6 15"></polyline>
+</svg>
+<span>Active &amp; verified inventory</span>
+</div>
+</div>
+<div class="stat-item">
+<div class="stat-value">1,800<span class="stat-accent">+</span></div>
+<div class="stat-label">Happy Buyers</div>
+<div class="stat-indicator">
+<svg fill="none" height="12" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24" width="12">
+<polyline points="18 15 12 9 6 15"></polyline>
+</svg>
+<span>Satisfied transactions</span>
+</div>
+</div>
+<div class="stat-item">
+<div class="stat-value">89.4<span class="stat-accent">%</span></div>
+<div class="stat-label">Model Accuracy</div>
+<div class="stat-indicator">
+<svg fill="none" height="12" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24" width="12">
+<polyline points="18 15 12 9 6 15"></polyline>
+</svg>
+<span>Benchmarked against registry</span>
+</div>
+</div>
+<div class="stat-item">
+<div class="stat-value">50<span class="stat-accent">+</span></div>
+<div class="stat-label">Locations</div>
+<div class="stat-indicator">
+<svg fill="none" height="12" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24" width="12">
+<polyline points="18 15 12 9 6 15"></polyline>
+</svg>
+<span>Urban micromarkets tracked</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- ==========================================================================
+       VANILLA JAVASCRIPT
+       Strict presentation and visual UI interactions only.
+       No frameworks, no backend, no calculation algorithms.
+       ========================================================================== -->
+<script>
+    (function () {
+      'use strict';
+
+      // 1. Responsive Mobile Hamburger Menu Toggle
+      const mobileToggle = document.getElementById('mobileToggle');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+
+      if (mobileToggle && mobileDrawer) {
+        mobileToggle.addEventListener('click', function () {
+          const isExpanded = mobileToggle.getAttribute('aria-expanded') === 'true';
+          mobileToggle.setAttribute('aria-expanded', !isExpanded);
+          mobileDrawer.classList.toggle('active');
+        });
+
+        // Close drawer when clicking mobile links
+        const mobileLinks = mobileDrawer.querySelectorAll('.mobile-nav-link');
+        mobileLinks.forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileDrawer.classList.remove('active');
+            mobileToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // 2. Search Tabs Interactive State (Buy / Rent / Estimate Price)
+      const searchTabButtons = document.querySelectorAll('.search-tab-btn');
+      searchTabButtons.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          searchTabButtons.forEach(function (btn) {
+            btn.classList.remove('active');
+          });
+          tab.classList.add('active');
+        });
+      });
+
+      // 3. Navigation Links Active State Toggle on Click
+      const navLinks = document.querySelectorAll('.nav-link');
+      navLinks.forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          navLinks.forEach(function (l) { l.classList.remove('active'); });
+          this.classList.add('active');
+        });
+      });
+
+      // 4. Subtle Parallax effect on mousemove for floating cards (Desktop only)
+      const visualWrapper = document.querySelector('.hero-visual-wrapper');
+      const propCard = document.querySelector('.floating-prop-card');
+      const aiCard = document.querySelector('.floating-ai-card');
+
+      if (visualWrapper && propCard && aiCard && window.innerWidth > 900) {
+        visualWrapper.addEventListener('mousemove', function (e) {
+          const rect = visualWrapper.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+
+          propCard.style.transform = `translate(${x * -12}px, ${y * -12}px)`;
+          aiCard.style.transform = `translate(${x * 14}px, ${y * 14}px)`;
+        });
+
+        visualWrapper.addEventListener('mouseleave', function () {
+          propCard.style.transform = '';
+          aiCard.style.transform = '';
+        });
+      }
+
+      // 5. Visual button feedback
+      const mainSearchBtn = document.getElementById('mainSearchBtn');
+      if (mainSearchBtn) {
+        mainSearchBtn.addEventListener('click', function () {
+          const originalText = this.innerHTML;
+          this.style.transform = 'scale(0.98)';
+          setTimeout(() => {
+            this.style.transform = '';
+          }, 150);
+        });
+      }
+    })();
+  </script>
+<script src="../assets/js/api.js"></script>
+  <script defer="True" src="../app.js"></script></body>
+</html>

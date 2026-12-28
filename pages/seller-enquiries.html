@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>HOUSEPREDICT 2.0 - Property Enquiries</title>
+  <link rel="stylesheet" href="../assets/css/seller-workspace.css"/>
+</head>
+<body>
+<div class="app-container">
+
+  <!-- BEGIN: Top Navigation Bar -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a class="brand-logo" href="../index.html">
+        <svg class="brand-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span>HOUSEPREDICT</span>
+        <span class="badge-cyan">2.0</span>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../pages/properties.html">Properties</a></li>
+          <li><a class="nav-link" href="../pages/prediction.html">Price Prediction</a></li>
+          <li><a class="nav-link" href="../index.html#how-it-works">How It Works</a></li>
+          <li><a class="nav-link" href="../index.html#about">About</a></li>
+        </ul>
+      </nav>
+      <div class="nav-right">
+        <button aria-label="Notifications" class="notification-btn" type="button" onclick="triggerToast('Notifications', '3 buyer inquiries require immediate follow up.')">
+          <svg fill="none" height="20" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="20">
+            <path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span class="notification-dot"></span>
+        </button>
+        <div class="user-profile-btn">
+          <div class="avatar-circle">M</div>
+          <div class="user-info">
+            <div class="user-name">Manan</div>
+            <div class="user-role">Seller</div>
+          </div>
+          <svg fill="none" height="16" stroke="currentColor" stroke-width="2" style="color: #94A3B8; margin-left: 2px;" viewBox="0 0 24 24" width="16">
+            <path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </header>
+  <!-- END: Top Navigation Bar -->
+
+  <!-- BEGIN: Dashboard Layout -->
+  <main class="dashboard-layout">
+
+    <!-- BEGIN: Left Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-card">
+        <div class="sidebar-heading">Seller Dashboard</div>
+        <ul class="sidebar-menu">
+          <li class="sidebar-item">
+            <a href="seller-dashboard.html">
+              <span class="sidebar-item-left">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+                Overview
+              </span>
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a href="seller-properties.html">
+              <span class="sidebar-item-left">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                My Properties
+              </span>
+              <span class="counter-badge">4</span>
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a href="add-property.html">
+              <span class="sidebar-item-left">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                Add Property
+              </span>
+            </a>
+          </li>
+          <li class="sidebar-item active">
+            <a href="seller-enquiries.html">
+              <span class="sidebar-item-left">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
+                Property Enquiries
+              </span>
+              <span class="counter-badge">7</span>
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a href="seller-price-predictions.html">
+              <span class="sidebar-item-left">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                Price Predictions
+              </span>
+              <span class="counter-badge">12</span>
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a href="seller-performance.html">
+              <span class="sidebar-item-left">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                Performance
+              </span>
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a href="seller-transactions.html">
+              <span class="sidebar-item-left">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                Transactions
+              </span>
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a href="seller-reviews.html">
+              <span class="sidebar-item-left">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path></svg>
+                Reviews
+              </span>
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a href="seller-profile.html">
+              <span class="sidebar-item-left">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                Profile &amp; Settings
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </aside>
+    <!-- END: Left Sidebar Navigation -->
+
+    <!-- BEGIN: Main Content Area -->
+    <section class="main-content">
+
+      <!-- Page Header -->
+      <div class="page-header-row">
+        <div>
+          <div class="eyebrow">BUYER INQUIRY MANAGEMENT</div>
+          <h1 class="main-title">Property Enquiries</h1>
+          <p class="sub-title">Review buyer inquiries, respond to interested customers, and track portfolio interest.</p>
+        </div>
+        <div class="profile-pill">
+          <span class="profile-pill-dot"></span>
+          <span>Aarav Patel · Seller · Ahmedabad</span>
+        </div>
+      </div>
+
+      <!-- KPI 4-Stat Grid -->
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div>
+            <div class="stat-num">8</div>
+            <div class="stat-title">Total Enquiries</div>
+            <div class="stat-desc">Across all 4 active listings</div>
+          </div>
+          <div class="stat-icon-wrapper">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 13V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7m16 0v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-5m16 0h-4l-2 3h-4l-2-3H4"></path></svg>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div>
+            <div class="stat-num" style="color:#DC2626;">3</div>
+            <div class="stat-title">Awaiting Response</div>
+            <div class="stat-desc">Pending seller reply</div>
+          </div>
+          <div class="stat-icon-wrapper" style="background:#FEF2F2; color:#DC2626;">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div>
+            <div class="stat-num" style="color:#059669;">4</div>
+            <div class="stat-title">Responded</div>
+            <div class="stat-desc">50% handled efficiently</div>
+          </div>
+          <div class="stat-icon-wrapper" style="background:#ECFDF5; color:#059669;">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div>
+            <div class="stat-num" style="color:#64748B;">1</div>
+            <div class="stat-title">Closed / Deal Final</div>
+            <div class="stat-desc">Completed inquiry cycle</div>
+          </div>
+          <div class="stat-icon-wrapper" style="background:#F1F5F9; color:#64748B;">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search & Filters -->
+      <div class="search-filter-card">
+        <div class="filter-grid">
+          <div class="filter-input-wrap">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+            <input class="filter-input" id="searchEnquiry" oninput="filterEnquiries()" placeholder="Search buyer name, property..." type="text"/>
+          </div>
+          <div>
+            <select class="filter-select" id="statusFilter" onchange="filterEnquiries()">
+              <option value="ALL">All Status</option>
+              <option value="Awaiting Response">Awaiting Response</option>
+              <option value="Responded">Responded</option>
+              <option value="Closed">Closed</option>
+            </select>
+          </div>
+          <div>
+            <select class="filter-select" id="propFilter" onchange="filterEnquiries()">
+              <option value="ALL">All Properties</option>
+              <option value="Skyline Premium Residence">Skyline Premium Residence</option>
+              <option value="Tranquil Garden Villa">Tranquil Garden Villa</option>
+              <option value="Riverside Modern Apartment">Riverside Modern Apartment</option>
+              <option value="Urban Heights Residence">Urban Heights Residence</option>
+            </select>
+          </div>
+          <div>
+            <select class="filter-select" id="typeFilter" onchange="filterEnquiries()">
+              <option value="ALL">All Types</option>
+              <option value="Property Visit">Property Visit</option>
+              <option value="Price Discussion">Price Discussion</option>
+              <option value="Contact Seller">Contact Seller</option>
+              <option value="Property Details">Property Details</option>
+            </select>
+          </div>
+          <div>
+            <select class="filter-select" id="sortFilter" onchange="sortEnquiries()">
+              <option value="newest">Newest First</option>
+              <option value="oldest">Oldest First</option>
+            </select>
+          </div>
+        </div>
+        <div class="filter-bottom-row">
+          <span id="counterBadge" style="font-weight:600; color:#0B192C;">Showing 8 of 8 buyer enquiries</span>
+          <button class="btn-action-secondary" style="padding:6px 12px; font-size:0.78rem;" onclick="clearEnquiryFilters()" type="button">Reset Filters</button>
+        </div>
+      </div>
+
+      <!-- Enquiries Table Card -->
+      <div class="card" style="padding: 16px 20px;">
+        <div class="table-container">
+          <table class="custom-table" id="enquiriesTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Buyer</th>
+                <th>Property</th>
+                <th>Type</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th style="text-align: right;">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="enquiry-row-item" data-buyer="Rahul Mehta" data-prop="Skyline Premium Residence" data-status="Awaiting Response" data-type="Property Visit" data-date="2026-09-18">
+                <td style="font-weight:700; color:#0284C7;">ENQ-HP-1028</td>
+                <td style="font-weight:600; color:#0B192C;">Rahul Mehta</td>
+                <td>Skyline Premium Residence</td>
+                <td><span class="badge-pill-cyan">Property Visit</span></td>
+                <td>18 Sep 2026</td>
+                <td><span class="badge-pill-amber">● Awaiting Response</span></td>
+                <td style="text-align: right;">
+                  <button class="btn-prop-action primary" style="padding:5px 12px; font-size:0.75rem;" onclick="openReplyModal('Rahul Mehta', 'Skyline Premium Residence', 'ENQ-HP-1028')">Reply</button>
+                </td>
+              </tr>
+              <tr class="enquiry-row-item" data-buyer="Amit Verma" data-prop="Tranquil Garden Villa" data-status="Awaiting Response" data-type="Price Discussion" data-date="2026-09-17">
+                <td style="font-weight:700; color:#0284C7;">ENQ-HP-1026</td>
+                <td style="font-weight:600; color:#0B192C;">Amit Verma</td>
+                <td>Tranquil Garden Villa</td>
+                <td><span class="badge-pill-cyan">Price Discussion</span></td>
+                <td>17 Sep 2026</td>
+                <td><span class="badge-pill-amber">● Awaiting Response</span></td>
+                <td style="text-align: right;">
+                  <button class="btn-prop-action primary" style="padding:5px 12px; font-size:0.75rem;" onclick="openReplyModal('Amit Verma', 'Tranquil Garden Villa', 'ENQ-HP-1026')">Reply</button>
+                </td>
+              </tr>
+              <tr class="enquiry-row-item" data-buyer="Suresh Shah" data-prop="Riverside Modern Apartment" data-status="Responded" data-type="Contact Seller" data-date="2026-09-16">
+                <td style="font-weight:700; color:#0284C7;">ENQ-HP-1024</td>
+                <td style="font-weight:600; color:#0B192C;">Suresh Shah</td>
+                <td>Riverside Modern Apartment</td>
+                <td><span class="badge-pill-cyan">Contact Seller</span></td>
+                <td>16 Sep 2026</td>
+                <td><span class="badge-pill-green">✓ Responded</span></td>
+                <td style="text-align: right;">
+                  <button class="btn-prop-action" style="padding:5px 12px; font-size:0.75rem;" onclick="openReplyModal('Suresh Shah', 'Riverside Modern Apartment', 'ENQ-HP-1024')">View</button>
+                </td>
+              </tr>
+              <tr class="enquiry-row-item" data-buyer="Priya Shah" data-prop="Urban Heights Residence" data-status="Closed" data-type="Property Details" data-date="2026-09-15">
+                <td style="font-weight:700; color:#0284C7;">ENQ-HP-1021</td>
+                <td style="font-weight:600; color:#0B192C;">Priya Shah</td>
+                <td>Urban Heights Residence</td>
+                <td><span class="badge-pill-gray">Property Details</span></td>
+                <td>15 Sep 2026</td>
+                <td><span class="badge-pill-gray">Closed</span></td>
+                <td style="text-align: right;">
+                  <button class="btn-prop-action" style="padding:5px 12px; font-size:0.75rem;" onclick="openReplyModal('Priya Shah', 'Urban Heights Residence', 'ENQ-HP-1021')">View</button>
+                </td>
+              </tr>
+              <tr class="enquiry-row-item" data-buyer="Kunal Shah" data-prop="Skyline Premium Residence" data-status="Responded" data-type="Property Visit" data-date="2026-09-14">
+                <td style="font-weight:700; color:#0284C7;">ENQ-HP-1019</td>
+                <td style="font-weight:600; color:#0B192C;">Kunal Shah</td>
+                <td>Skyline Premium Residence</td>
+                <td><span class="badge-pill-cyan">Property Visit</span></td>
+                <td>14 Sep 2026</td>
+                <td><span class="badge-pill-green">✓ Responded</span></td>
+                <td style="text-align: right;">
+                  <button class="btn-prop-action" style="padding:5px 12px; font-size:0.75rem;" onclick="openReplyModal('Kunal Shah', 'Skyline Premium Residence', 'ENQ-HP-1019')">View</button>
+                </td>
+              </tr>
+              <tr class="enquiry-row-item" data-buyer="Riya Patel" data-prop="Tranquil Garden Villa" data-status="Awaiting Response" data-type="Contact Seller" data-date="2026-09-12">
+                <td style="font-weight:700; color:#0284C7;">ENQ-HP-1016</td>
+                <td style="font-weight:600; color:#0B192C;">Riya Patel</td>
+                <td>Tranquil Garden Villa</td>
+                <td><span class="badge-pill-cyan">Contact Seller</span></td>
+                <td>12 Sep 2026</td>
+                <td><span class="badge-pill-amber">● Awaiting Response</span></td>
+                <td style="text-align: right;">
+                  <button class="btn-prop-action primary" style="padding:5px 12px; font-size:0.75rem;" onclick="openReplyModal('Riya Patel', 'Tranquil Garden Villa', 'ENQ-HP-1016')">Reply</button>
+                </td>
+              </tr>
+              <tr class="enquiry-row-item" data-buyer="Anil Joshi" data-prop="Riverside Modern Apartment" data-status="Responded" data-type="Property Visit" data-date="2026-09-10">
+                <td style="font-weight:700; color:#0284C7;">ENQ-HP-1012</td>
+                <td style="font-weight:600; color:#0B192C;">Anil Joshi</td>
+                <td>Riverside Modern Apartment</td>
+                <td><span class="badge-pill-cyan">Property Visit</span></td>
+                <td>10 Sep 2026</td>
+                <td><span class="badge-pill-green">✓ Responded</span></td>
+                <td style="text-align: right;">
+                  <button class="btn-prop-action" style="padding:5px 12px; font-size:0.75rem;" onclick="openReplyModal('Anil Joshi', 'Riverside Modern Apartment', 'ENQ-HP-1012')">View</button>
+                </td>
+              </tr>
+              <tr class="enquiry-row-item" data-buyer="Neha Desai" data-prop="Urban Heights Residence" data-status="Responded" data-type="Price Discussion" data-date="2026-09-08">
+                <td style="font-weight:700; color:#0284C7;">ENQ-HP-1008</td>
+                <td style="font-weight:600; color:#0B192C;">Neha Desai</td>
+                <td>Urban Heights Residence</td>
+                <td><span class="badge-pill-cyan">Price Discussion</span></td>
+                <td>08 Sep 2026</td>
+                <td><span class="badge-pill-green">✓ Responded</span></td>
+                <td style="text-align: right;">
+                  <button class="btn-prop-action" style="padding:5px 12px; font-size:0.75rem;" onclick="openReplyModal('Neha Desai', 'Urban Heights Residence', 'ENQ-HP-1008')">View</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+    <!-- END: Main Content Area -->
+
+  </main>
+  <!-- END: Dashboard Layout -->
+
+  <!-- MODAL: Reply to Buyer -->
+  <div class="modal-overlay" id="replyModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <div class="eyebrow" id="replyEnqId">ENQ-HP-1028</div>
+          <h3 class="modal-title" id="replyBuyerName">Reply to Buyer</h3>
+        </div>
+        <button style="color:#64748B; font-size:1.2rem;" onclick="closeReplyModal()" type="button">✕</button>
+      </div>
+      <div style="background:#F8FAFC; border:1px solid #E2E8F0; padding:10px 14px; border-radius:8px; margin-bottom:14px;">
+        <span style="font-size:0.74rem; color:#64748B;">Interested Property</span>
+        <strong id="replyPropName" style="font-size:0.88rem; color:#0B192C; display:block;">Skyline Premium Residence</strong>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="replyMsgText">Your Response</label>
+        <textarea class="form-textarea" id="replyMsgText" rows="4" placeholder="Type your response or schedule a site visit..."></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-action-secondary" onclick="closeReplyModal()" type="button">Cancel</button>
+        <button class="btn-action-primary" onclick="sendReply()" type="button">Send Reply</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="floating-toast" id="demoToast">
+    <div>
+      <div id="toastTitle" style="font-weight:700; font-size:0.88rem; margin-bottom:2px;">Notification</div>
+      <div id="toastMessage" style="font-size:0.8rem; color:#94A3B8;">Action completed.</div>
+    </div>
+    <button style="color:#64748B; margin-left:auto;" onclick="hideToast()" type="button">✕</button>
+  </div>
+
+  <!-- BEGIN: Approved HOUSEPREDICT 2.0 Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand-title">
+          <svg fill="none" height="22" stroke="currentColor" stroke-width="2" style="color: #38BDF8;" viewBox="0 0 24 24" width="22">
+            <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span>HOUSEPREDICT</span>
+        </div>
+        <div class="footer-tagline">DISCOVER. UNDERSTAND. DECIDE.</div>
+        <p class="footer-about-text">
+          AI-powered real estate insights for smarter property decisions. Delivering transparency to home buyers, sellers, and property owners.
+        </p>
+        <div class="footer-contact-item">
+          <svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="14"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          <span>Ahmedabad, Gujarat, India</span>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Platform</div>
+        <ul class="footer-links-list">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../pages/properties.html">Properties</a></li>
+          <li><a href="../pages/prediction.html">Price Prediction</a></li>
+          <li><a href="../index.html#how-it-works">How It Works</a></li>
+          <li><a href="../index.html#about">About Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">For Buyers</div>
+        <ul class="footer-links-list">
+          <li><a href="../pages/properties.html">Browse Properties</a></li>
+          <li><a href="../pages/compare.html">Compare Properties</a></li>
+          <li><a href="../pages/shortlist.html">Shortlisted Properties</a></li>
+          <li><a href="../pages/prediction.html">Price Insights</a></li>
+          <li><a href="../pages/prediction-history.html">Prediction History</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">For Sellers</div>
+        <ul class="footer-links-list">
+          <li><a href="../pages/add-property.html">List Your Property</a></li>
+          <li><a href="../pages/seller-properties.html">Manage Properties</a></li>
+          <li><a href="../pages/seller-enquiries.html">Property Enquiries</a></li>
+          <li><a href="../pages/prediction.html">Price Prediction</a></li>
+          <li><a href="../pages/seller-transactions.html">Transaction History</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Support</div>
+        <ul class="footer-links-list">
+          <li><a data-demo-link="true" href="#">Help Center</a></li>
+          <li><a data-demo-link="true" href="#">Contact Us</a></li>
+          <li><a data-demo-link="true" href="#">Privacy Policy</a></li>
+          <li><a data-demo-link="true" href="#">Terms &amp; Conditions</a></li>
+          <li><a data-demo-link="true" href="#">FAQs</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 HOUSEPREDICT. All rights reserved.</div>
+      <div>AI-powered real estate platform</div>
+    </div>
+  </footer>
+</div>
+
+<script src="../assets/js/api.js"></script>
+<script defer="True" src="../app.js"></script>
+<script>
+  let toastTimer;
+  function triggerToast(title, msg) {
+    clearTimeout(toastTimer);
+    const t = document.getElementById('demoToast');
+    document.getElementById('toastTitle').textContent = title;
+    document.getElementById('toastMessage').textContent = msg;
+    t.classList.add('show');
+    toastTimer = setTimeout(() => hideToast(), 4000);
+  }
+  function hideToast() {
+    document.getElementById('demoToast').classList.remove('show');
+  }
+
+  function openReplyModal(buyer, prop, id) {
+    document.getElementById('replyEnqId').textContent = id;
+    document.getElementById('replyBuyerName').textContent = `Reply to ${buyer}`;
+    document.getElementById('replyPropName').textContent = prop;
+    document.getElementById('replyMsgText').value = '';
+    document.getElementById('replyModal').classList.add('active');
+  }
+  function closeReplyModal() {
+    document.getElementById('replyModal').classList.remove('active');
+  }
+  async function sendReply() {
+    const enqIdStr = document.getElementById('replyEnqId').textContent;
+    const replyText = document.getElementById('replyMsgText').value.trim();
+    closeReplyModal();
+
+    // Find row
+    const rows = document.querySelectorAll('.enquiry-row-item');
+    let matchedRow = null;
+    rows.forEach(r => {
+      const idTd = r.querySelector('td');
+      if (idTd && idTd.textContent.trim() === enqIdStr) {
+        matchedRow = r;
+      }
+    });
+
+    if (matchedRow) {
+      matchedRow.setAttribute('data-status', 'Responded');
+      const statusTd = matchedRow.querySelectorAll('td')[5];
+      if (statusTd) {
+        statusTd.innerHTML = '<span class="badge-pill-green">✓ Responded</span>';
+      }
+    }
+
+    if (window.HP_API) {
+      try {
+        const numId = parseInt(enqIdStr.replace(/\D/g, ''), 10);
+        if (numId) {
+          await window.HP_API.updateEnquiryStatus(numId, 'Responded');
+        }
+      } catch (err) {
+        console.warn('API enquiry status update fallback:', err);
+      }
+    }
+
+    triggerToast('Reply Sent', 'Your response has been communicated to the buyer.');
+  }
+
+  async function loadSellerEnquiriesFromApi() {
+    if (window.HP_API) {
+      try {
+        const res = await window.HP_API.getEnquiries();
+        if (res && res.data && Array.isArray(res.data) && res.data.length > 0) {
+          const tbody = document.querySelector('#enquiriesTable tbody');
+          res.data.forEach(enq => {
+            const formattedId = `ENQ-HP-${enq.enquiry_id}`;
+            // check if already rendered
+            let exists = false;
+            tbody.querySelectorAll('tr').forEach(tr => {
+              if (tr.textContent.includes(formattedId)) exists = true;
+            });
+            if (!exists) {
+              const tr = document.createElement('tr');
+              tr.className = 'enquiry-row-item';
+              tr.setAttribute('data-buyer', enq.buyer_name || 'Buyer');
+              tr.setAttribute('data-prop', enq.property_name || 'Listing');
+              tr.setAttribute('data-status', enq.status === 'Pending' ? 'Awaiting Response' : (enq.status === 'Closed' ? 'Closed' : 'Responded'));
+              tr.setAttribute('data-type', enq.subject || 'Property Details');
+              tr.setAttribute('data-date', enq.created_date ? enq.created_date.split('T')[0] : '2026-09-18');
+
+              const isAwaiting = (enq.status === 'Pending' || enq.status === 'Awaiting Response');
+              const badgeHtml = isAwaiting 
+                ? '<span class="badge-pill-amber">● Awaiting Response</span>' 
+                : '<span class="badge-pill-green">✓ Responded</span>';
+
+              tr.innerHTML = `
+                <td style="font-weight:700; color:#0284C7;">${formattedId}</td>
+                <td style="font-weight:600; color:#0B192C;">${enq.buyer_name || 'Interested Buyer'}</td>
+                <td>${enq.property_name || 'Modern Property'}</td>
+                <td><span class="badge-pill-cyan">${enq.subject || 'General'}</span></td>
+                <td>${enq.created_date ? enq.created_date.split('T')[0] : 'Today'}</td>
+                <td>${badgeHtml}</td>
+                <td style="text-align: right;">
+                  <button class="btn-prop-action ${isAwaiting ? 'primary' : ''}" style="padding:5px 12px; font-size:0.75rem;" onclick="openReplyModal('${(enq.buyer_name || 'Buyer').replace(/'/g, "\\'")}', '${(enq.property_name || 'Property').replace(/'/g, "\\'")}', '${formattedId}')">${isAwaiting ? 'Reply' : 'View'}</button>
+                </td>
+              `;
+              tbody.prepend(tr);
+            }
+          });
+          filterEnquiries();
+        }
+      } catch (e) {
+        console.warn('Could not fetch seller enquiries from API:', e);
+      }
+    }
+  }
+
+  function filterEnquiries() {
+    const q = document.getElementById('searchEnquiry').value.toLowerCase().trim();
+    const st = document.getElementById('statusFilter').value;
+    const prop = document.getElementById('propFilter').value;
+    const type = document.getElementById('typeFilter').value;
+
+    const rows = document.querySelectorAll('.enquiry-row-item');
+    let visible = 0;
+    rows.forEach(r => {
+      const buyer = r.getAttribute('data-buyer').toLowerCase();
+      const p = r.getAttribute('data-prop');
+      const s = r.getAttribute('data-status');
+      const t = r.getAttribute('data-type');
+
+      const matchQ = !q || buyer.includes(q) || p.toLowerCase().includes(q);
+      const matchSt = (st === 'ALL' || s === st);
+      const matchProp = (prop === 'ALL' || p === prop);
+      const matchType = (type === 'ALL' || t === type);
+
+      if (matchQ && matchSt && matchProp && matchType) {
+        r.style.display = '';
+        visible++;
+      } else {
+        r.style.display = 'none';
+      }
+    });
+    document.getElementById('counterBadge').textContent = `Showing ${visible} of ${rows.length} buyer enquiries`;
+  }
+
+  function sortEnquiries() {
+    const s = document.getElementById('sortFilter').value;
+    const tbody = document.querySelector('#enquiriesTable tbody');
+    const rows = Array.from(tbody.querySelectorAll('.enquiry-row-item'));
+    rows.sort((a,b) => {
+      const dA = new Date(a.getAttribute('data-date'));
+      const dB = new Date(b.getAttribute('data-date'));
+      return s === 'newest' ? dB - dA : dA - dB;
+    });
+    rows.forEach(r => tbody.appendChild(r));
+  }
+
+  function clearEnquiryFilters() {
+    document.getElementById('searchEnquiry').value = '';
+    document.getElementById('statusFilter').value = 'ALL';
+    document.getElementById('propFilter').value = 'ALL';
+    document.getElementById('typeFilter').value = 'ALL';
+    document.getElementById('sortFilter').value = 'newest';
+    filterEnquiries();
+    sortEnquiries();
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    loadSellerEnquiriesFromApi();
+  });
+</script>
+</body>
+</html>

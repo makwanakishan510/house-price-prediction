@@ -1,0 +1,252 @@
+[
+  {
+    "screen": "housepredict_2.0_add_new_property_page",
+    "route": "pages/add-property.html",
+    "source": "housepredict_2.0_add_new_property_page/code.html"
+  },
+  {
+    "screen": "housepredict_2.0_administrator_categories_management",
+    "route": "pages/admin-categories.html",
+    "source": "housepredict_2.0_administrator_categories_management_5/code.html"
+  },
+  {
+    "screen": "housepredict_2.0_administrator_customer_management",
+    "route": "pages/admin-customers.html",
+    "source": "housepredict_2.0_administrator_customer_management_4/code.html"
+  },
+  {
+    "screen": "housepredict_2.0_administrator_dashboard",
+    "route": "pages/admin-dashboard.html",
+    "source": "housepredict_2.0_administrator_dashboard/code.html"
+  },
+  {
+    "screen": "housepredict_2.0_administrator_location_management",
+    "route": "pages/admin-location.html",
+    "source": "housepredict_2.0_administrator_location_management/code.html"
+  },
+  {
+    "screen": "housepredict_2.0_administrator_locations_management",
+    "route": "pages/admin-locations.html",
+    "source": "housepredict_2.0_administrator_locations_management_2/code.html"
+  },
+  {
+    "screen": "housepredict_2.0_administrator_ml_model_management",
+    "route": "pages/admin-ml-model.html",
+    "source": "housepredict_2.0_administrator_ml_model_management_5/code.html"
+  },
+  {
+    "screen": "housepredict_2.0_administrator_payment_management",
+    "route": "pages/admin-payments.html",
+    "source": "housepredict_2.0_administrator_payment_management_5/code.html"
+  },
+  {
+    "screen": "housepredict_2.0_administrator_prediction_management",
+    "route": "pages/admin-prediction.html",
+    "source": "housepredict_2.0_administrator_prediction_management/code.html"
+  },
+  {
+    "screen": "housepredict_2.0_administrator_predictions_management",
+    "route": "pages/admin-predictions.html",
+    "source": "housepredict_2.0_administrator_predictions_management_2/code.html"
+  },
+  {
+    "screen": "housepredict_2.0_administrator_property_management",
+    "route": "pages/admin-properties.html",
+    "source": "housepredict_2.0_administrator_property_management_2/code.html"
+  },
+  {
+    "screen": "housepredict_2.0_administrator_property_management_page",
+    "route": "pages/admin-property-management.html",
+    "source": "housepredict_2.0_administrator_property_management_page/code.html"
+  },
+  {
+    "screen": "housepredict_2.0_administrator_reports_management",
+    "route": "pages/admin-reports.html",
+    "source": "housepredict_2.0_administrator_reports_management_3/code.html"
+  },
+  {
+    "screen": "housepredict_2.0_administrator_system_settings",
+    "route": "pages/admin-settings.html",
+    "source": "housepredict_2.0_administrator_system_settings_3/code.html"
+  },
+  {
+    "screen": "housepredict_2.0_ai_property_price_prediction",
+    "route": "pages/prediction.html",
+    "source": "housepredict_2.0_ai_property_price_prediction/code.html"
+  },
+  {
+    "screen": "housepredict_2.0_buyer_dashboard",
+    "route": "pages/buyer-dashboard.html",
+    "source": "housepredict_2.0_buyer_dashboard/code.html"
+  },
+  {
+    "screen": "housepredict_2.0_buyer_my_enquiries_page",
+    "route": "pages/buyer-enquiries.html",
+    "source": "housepredict_2.0_buyer_my_enquiries_page/code.html"
+  },
+  {
+    "screen": "housepredict_2.0_buyer_my_purchases_page",
+    "route": "pages/buyer-purchases.html",
+    "source": "housepredict_2.0_buyer_my_purchases_page/code.html"
+  },
+  {
+    "screen": "housepredict_2.0_buyer_my_reviews_page",
+    "route": "pages/buyer-reviews.html",
+    "source": "housepredict_2.0_buyer_my_reviews_page/code.html"
+  },
+  {
+    "screen": "housepredict_2.0_buyer_profile_settings_page",
+    "route": "pages/buyer-profile.html",
+    "source": "housepredict_2.0_buyer_profile_settings_page/code.html"
+  },
+  {
+    "screen": "housepredict_2.0_buyer_viewed_properties_page",
+    "route": "pages/buyer-viewed.html",
+    "source": "housepredict_2.0_buyer_viewed_properties_page_2/code.html"
+  },
+  {
+    "screen": "housepredict_2.0_compare_properties_page",
+    "route": "pages/compare.html",
+    "source": "housepredict_2.0_compare_properties_page/code.html"
+  },
+  {
+    "screen": "housepredict_2.0_complete_homepage_with_categories_locations",
+    "route": "pages/home-categories.html",
+    "source": "housepredict_2.0_complete_homepage_with_categories_locations/code.html"
+  },
+  {
+    "screen": "housepredict_2.0_complete_homepage_with_final_cta_footer",
+    "route": "index.html",
+    "source": "housepredict_2.0_complete_homepage_with_final_cta_footer/code.html"
+  },
+  {
+    "screen": "housepredict_2.0_homepage_hero_foundation",
+    "route": "pages/home-hero.html",
+    "source": "housepredict_2.0_homepage_hero_foundation_2/code.html"
+  },
+  {
+    "screen": "housepredict_2.0_homepage_with_ai_intelligence",
+    "route": "pages/home-ai.html",
+    "source": "housepredict_2.0_homepage_with_ai_intelligence/code.html"
+  },
+  {
+    "screen": "housepredict_2.0_homepage_with_featured_properties",
+    "route": "pages/home-featured.html",
+    "source": "housepredict_2.0_homepage_with_featured_properties/code.html"
+  },
+  {
+    "screen": "housepredict_2.0_homepage_with_how_it_works",
+    "route": "pages/home-how-it-works.html",
+    "source": "housepredict_2.0_homepage_with_how_it_works/code.html"
+  },
+  {
+    "screen": "housepredict_2.0_login_authentication_page",
+    "route": "pages/login.html",
+    "source": "housepredict_2.0_login_authentication_page_2/code.html"
+  },
+  {
+    "screen": "housepredict_2.0_manage_properties_page",
+    "route": "pages/manage-properties.html",
+    "source": "housepredict_2.0_manage_properties_page/code.html"
+  },
+  {
+    "screen": "housepredict_2.0_my_enquiries_page",
+    "route": "pages/my-enquiries.html",
+    "source": "housepredict_2.0_my_enquiries_page/code.html"
+  },
+  {
+    "screen": "housepredict_2.0_my_purchases_page",
+    "route": "pages/my-purchases.html",
+    "source": "housepredict_2.0_my_purchases_page/code.html"
+  },
+  {
+    "screen": "housepredict_2.0_my_reviews_page",
+    "route": "pages/my-reviews.html",
+    "source": "housepredict_2.0_my_reviews_page/code.html"
+  },
+  {
+    "screen": "housepredict_2.0_my_shortlist_saved_properties_page",
+    "route": "pages/shortlist.html",
+    "source": "housepredict_2.0_my_shortlist_saved_properties_page/code.html"
+  },
+  {
+    "screen": "housepredict_2.0_prediction_history_page",
+    "route": "pages/prediction-history.html",
+    "source": "housepredict_2.0_prediction_history_page/code.html"
+  },
+  {
+    "screen": "housepredict_2.0_profile_settings_page",
+    "route": "pages/profile.html",
+    "source": "housepredict_2.0_profile_settings_page/code.html"
+  },
+  {
+    "screen": "housepredict_2.0_properties_listing_page",
+    "route": "pages/properties.html",
+    "source": "housepredict_2.0_properties_listing_page/code.html"
+  },
+  {
+    "screen": "housepredict_2.0_property_details_page",
+    "route": "pages/property-details.html",
+    "source": "housepredict_2.0_property_details_page/code.html"
+  },
+  {
+    "screen": "housepredict_2.0_property_enquiries_page",
+    "route": "pages/property-enquiries.html",
+    "source": "housepredict_2.0_property_enquiries_page/code.html"
+  },
+  {
+    "screen": "housepredict_2.0_property_reviews_page",
+    "route": "pages/property-reviews.html",
+    "source": "housepredict_2.0_property_reviews_page/code.html"
+  },
+  {
+    "screen": "housepredict_2.0_seller_dashboard",
+    "route": "pages/seller-dashboard.html",
+    "source": "housepredict_2.0_seller_dashboard/code.html"
+  },
+  {
+    "screen": "housepredict_2.0_seller_manage_properties_page",
+    "route": "pages/seller-properties.html",
+    "source": "housepredict_2.0_seller_manage_properties_page/code.html"
+  },
+  {
+    "screen": "housepredict_2.0_seller_price_predictions_page",
+    "route": "pages/seller-price-predictions.html",
+    "source": "housepredict_2.0_seller_price_predictions_page_3/code.html"
+  },
+  {
+    "screen": "housepredict_2.0_seller_profile_settings_page",
+    "route": "pages/seller-profile.html",
+    "source": "housepredict_2.0_seller_profile_settings_page_5/code.html"
+  },
+  {
+    "screen": "housepredict_2.0_seller_property_enquiries_page",
+    "route": "pages/seller-enquiries.html",
+    "source": "housepredict_2.0_seller_property_enquiries_page/code.html"
+  },
+  {
+    "screen": "housepredict_2.0_seller_property_performance_page",
+    "route": "pages/seller-performance.html",
+    "source": "housepredict_2.0_seller_property_performance_page_5/code.html"
+  },
+  {
+    "screen": "housepredict_2.0_seller_property_reviews_page",
+    "route": "pages/seller-reviews.html",
+    "source": "housepredict_2.0_seller_property_reviews_page_3/code.html"
+  },
+  {
+    "screen": "housepredict_2.0_seller_transaction_history_page",
+    "route": "pages/seller-transactions.html",
+    "source": "housepredict_2.0_seller_transaction_history_page_6/code.html"
+  },
+  {
+    "screen": "housepredict_2.0_viewed_properties_page",
+    "route": "pages/viewed-properties.html",
+    "source": "housepredict_2.0_viewed_properties_page/code.html"
+  },
+  {
+    "screen": "housepredict_2.0_get_started_page",
+    "route": "pages/get-started.html",
+    "source": "pages/get-started.html"
+  }
+]

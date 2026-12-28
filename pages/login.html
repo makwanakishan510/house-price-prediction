@@ -1,0 +1,1693 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>HOUSEPREDICT 2.0 - Sign In &amp; Workspace Access</title>
+<!-- Typography -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+    :root {
+      --bg-body: #f8fafd;
+      --surface-white: #ffffff;
+      --surface-card: #ffffff;
+      --primary: #0284c7;
+      --primary-hover: #0369a1;
+      --primary-subtle: #eff6ff;
+      --primary-border: #bfdbfe;
+      --primary-dark: #006194;
+      --navy-heading: #0f172a;
+      --navy-dark: #0b1329;
+      --navy-card: #0d1b2e;
+      --slate-text: #475569;
+      --slate-muted: #64748b;
+      --border-color: #e2e8f0;
+      --border-subtle: #f1f5f9;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-card: 0 10px 25px -5px rgba(15, 23, 42, 0.05), 0 8px 10px -6px rgba(15, 23, 42, 0.03);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--navy-heading);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: color 0.2s ease;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      outline: none;
+    }
+
+    /* Container Utility */
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation Bar */
+    .navbar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav-inner {
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand-wrap {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+    }
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--navy-heading);
+    }
+    .brand-logo-icon {
+      width: 26px;
+      height: 26px;
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      color: white;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .brand-logo-icon svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+    .brand-accent {
+      color: var(--primary);
+    }
+    .brand-badge-v2 {
+      font-size: 10px;
+      font-weight: 700;
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-left: 2px;
+      vertical-align: middle;
+    }
+    .brand-subtitle {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--slate-muted);
+      letter-spacing: 0.01em;
+      margin-top: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-link {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--slate-text);
+      padding: 8px 0;
+      position: relative;
+    }
+    .nav-link:hover {
+      color: var(--primary);
+    }
+    .nav-link.active {
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .nav-link.active::after {
+      content: "";
+      position: absolute;
+      bottom: -18px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--primary);
+      border-radius: 2px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--slate-text);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: #ffffff;
+      transition: all 0.2s;
+    }
+    .btn-back:hover {
+      background: var(--bg-body);
+      color: var(--navy-heading);
+      border-color: #cbd5e1;
+    }
+    .btn-signin-pill {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-subtle);
+      border: 1px solid var(--primary-border);
+      padding: 8px 16px;
+      border-radius: 20px;
+    }
+    .btn-primary-nav {
+      font-size: 13px;
+      font-weight: 600;
+      color: #ffffff;
+      background: var(--primary);
+      padding: 8px 18px;
+      border-radius: var(--radius-sm);
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-primary-nav:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-signin-pill {
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-signin-pill:hover {
+      background: #dbeafe;
+      border-color: #93c5fd;
+    }
+
+    /* Main Area */
+    .main-layout {
+      flex: 1;
+      padding: 44px 0 68px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .auth-wrapper {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .auth-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.08fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    /* Visual Left Card */
+    .visual-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 40px 36px;
+      color: #ffffff;
+      min-height: 620px;
+      background: var(--navy-dark);
+      box-shadow: var(--shadow-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .visual-bg-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.38;
+      filter: saturate(1.1) brightness(0.9);
+      transition: transform 0.6s ease;
+    }
+    .visual-card:hover .visual-bg-image {
+      transform: scale(1.02);
+    }
+    .visual-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(175deg, rgba(11, 19, 41, 0.72) 0%, rgba(11, 19, 41, 0.94) 80%, #0b1329 100%);
+    }
+    .visual-content-top {
+      position: relative;
+      z-index: 2;
+    }
+    .prototype-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(2, 132, 199, 0.22);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+    .prototype-pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #38bdf8;
+    }
+    .visual-heading {
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+    .visual-heading span {
+      color: #38bdf8;
+    }
+    .visual-desc {
+      font-size: 14px;
+      color: #cbd5e1;
+      line-height: 1.6;
+      max-width: 440px;
+    }
+
+    .visual-features-list {
+      position: relative;
+      z-index: 2;
+      margin: 32px 0 24px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .visual-feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .feature-icon-bubble {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: rgba(2, 132, 199, 0.24);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #38bdf8;
+      flex-shrink: 0;
+    }
+    .feature-icon-bubble svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+    }
+    .feature-text-block h4 {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-bottom: 2px;
+    }
+    .feature-text-block p {
+      font-size: 12px;
+      color: #94a3b8;
+      line-height: 1.4;
+    }
+
+    .visual-card-footer {
+      position: relative;
+      z-index: 2;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+    .visual-card-footer .demo-tag {
+      font-weight: 600;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Right Auth Form Card */
+    .auth-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 38px 40px;
+      display: flex;
+      flex-direction: column;
+    }
+    .auth-header {
+      margin-bottom: 22px;
+    }
+    .auth-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .auth-heading {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--navy-heading);
+      letter-spacing: -0.02em;
+    }
+    .auth-subheading {
+      font-size: 13.5px;
+      color: var(--slate-muted);
+    }
+    .auth-badge-status {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: #f1f5f9;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Role Switcher Tabs */
+    .role-section {
+      margin-bottom: 18px;
+    }
+    .role-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+    .role-segmented-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 8px;
+      gap: 4px;
+    }
+    .role-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--slate-text);
+      background: transparent;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .role-btn svg {
+      width: 15px;
+      height: 15px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+    }
+    .role-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Role Description Context Box */
+    .role-description-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--slate-text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .role-description-box svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      stroke: var(--primary);
+    }
+
+    /* Forms */
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .form-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .form-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy-heading);
+      letter-spacing: 0.02em;
+    }
+    .form-forgot-link {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+    .form-forgot-link:hover {
+      text-decoration: underline;
+    }
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .input-icon-left {
+      position: absolute;
+      left: 12px;
+      color: #94a3b8;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+    }
+    .input-icon-left svg {
+      width: 17px;
+      height: 17px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+    }
+    .form-input {
+      width: 100%;
+      height: 42px;
+      padding: 0 14px 0 38px;
+      font-size: 13.5px;
+      color: var(--navy-heading);
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      transition: all 0.2s;
+    }
+    .form-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+    }
+    .form-input::placeholder {
+      color: #94a3b8;
+      font-size: 13px;
+    }
+    .input-wrapper.no-icon .form-input {
+      padding-left: 14px;
+    }
+    .input-btn-toggle {
+      position: absolute;
+      right: 10px;
+      background: none;
+      border: none;
+      color: #94a3b8;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      padding: 4px;
+      border-radius: 4px;
+    }
+    .input-btn-toggle:hover {
+      color: var(--navy-heading);
+    }
+    .input-btn-toggle svg {
+      width: 17px;
+      height: 17px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+    }
+
+    .form-options-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 2px;
+    }
+    .custom-checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--slate-text);
+      cursor: pointer;
+      user-select: none;
+    }
+    .custom-checkbox-label input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Submit Button */
+    .btn-submit-main {
+      height: 44px;
+      width: 100%;
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.25);
+      transition: all 0.2s;
+      margin-top: 6px;
+    }
+    .btn-submit-main:hover {
+      background: linear-gradient(135deg, #0369a1 0%, #075985 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+    }
+    .btn-submit-main:active {
+      transform: translateY(0);
+    }
+    .btn-submit-main svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      fill: none;
+    }
+
+    /* Fast Fill Demo Utility */
+    .demo-fast-fill {
+      background: #f8fafc;
+      border: 1px dashed var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      margin-top: 18px;
+    }
+    .demo-fill-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--slate-muted);
+      margin-bottom: 8px;
+    }
+    .demo-buttons-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .btn-quick-fill {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      padding: 6px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--slate-text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.15s;
+    }
+    .btn-quick-fill:hover {
+      border-color: #0284c7;
+      color: #0284c7;
+      background: #eff6ff;
+    }
+    .dot-role {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+    .dot-role.buyer { background: #0284c7; }
+    .dot-role.seller { background: #059669; }
+    .dot-role.admin { background: #d97706; }
+
+    /* Switch Auth View (Bottom) */
+    .auth-toggle-footer {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--slate-muted);
+    }
+    .btn-link-toggle {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-weight: 700;
+      cursor: pointer;
+      margin-left: 4px;
+    }
+    .btn-link-toggle:hover {
+      text-decoration: underline;
+    }
+
+    /* Register View Specifics */
+    .register-container {
+      display: none;
+    }
+    .account-type-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .type-radio-card {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      background: #f8fafc;
+      transition: all 0.2s;
+    }
+    .type-radio-card.selected {
+      background: #f0f9ff;
+      border-color: var(--primary);
+    }
+    .type-radio-card input {
+      accent-color: var(--primary);
+    }
+    .type-radio-card span {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--navy-heading);
+    }
+    .grid-two-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    /* Alert Banner (Simulated Feedback) */
+    .feedback-alert {
+      display: none;
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+      font-size: 12.5px;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .feedback-alert svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      stroke: #0284c7;
+      fill: none;
+      stroke-width: 2;
+    }
+    .feedback-alert-body {
+      flex: 1;
+    }
+    .feedback-alert-title {
+      font-weight: 700;
+      margin-bottom: 2px;
+      color: #1e3a8a;
+    }
+    .feedback-alert-close {
+      background: none;
+      border: none;
+      color: #60a5fa;
+      cursor: pointer;
+      font-size: 14px;
+      line-height: 1;
+    }
+    .feedback-alert-close:hover {
+      color: #1e40af;
+    }
+
+    /* Static Prototype Notice Card */
+    .static-demo-banner {
+      width: 100%;
+      max-width: 1140px;
+      margin: 28px auto 0 auto;
+      padding: 0 20px;
+    }
+    .notice-card {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .notice-icon-box {
+      color: #1d4ed8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 1px;
+    }
+    .notice-icon-box svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+    }
+    .notice-text {
+      font-size: 12.5px;
+      color: #1e40af;
+      line-height: 1.5;
+    }
+    .notice-text strong {
+      color: #1e3a8a;
+    }
+
+    /* Footer */
+    .footer {
+      background: #0b1329;
+      color: #94a3b8;
+      padding: 56px 0 28px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 13px;
+      margin-top: auto;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+      gap: 36px;
+      margin-bottom: 40px;
+    }
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 18px;
+      color: #ffffff;
+    }
+    .footer-logo-icon {
+      width: 22px;
+      height: 22px;
+      background: #0284c7;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+    }
+    .footer-logo-icon svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+    }
+    .footer-motto {
+      font-weight: 600;
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      color: #38bdf8;
+      text-transform: uppercase;
+    }
+    .footer-about {
+      font-size: 12.5px;
+      color: #94a3b8;
+      line-height: 1.5;
+      max-width: 290px;
+    }
+    .footer-loc {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .footer-loc svg {
+      width: 14px;
+      height: 14px;
+      stroke: #38bdf8;
+      fill: none;
+      stroke-width: 2;
+    }
+    .footer-col-title {
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .footer-links-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .footer-links-list a {
+      color: #94a3b8;
+      font-size: 12.5px;
+    }
+    .footer-links-list a:hover {
+      color: #ffffff;
+    }
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    /* Responsive Queries */
+    @media (max-width: 992px) {
+      .auth-grid {
+        grid-template-columns: 1fr;
+      }
+      .visual-card {
+        min-height: auto;
+      }
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .footer-brand {
+        grid-column: span 2;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+    @media (max-width: 640px) {
+      .auth-card {
+        padding: 24px 20px;
+      }
+      .visual-card {
+        padding: 28px 20px;
+      }
+      .grid-two-inputs {
+        grid-template-columns: 1fr;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-brand {
+        grid-column: span 1;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- TOP HEADER / NAVBAR -->
+<header class="navbar" data-purpose="main-navigation">
+<div class="container">
+<div class="nav-inner">
+<!-- Brand Logo & Platform Subtitle -->
+<a class="brand-wrap" href="../index.html">
+<div class="brand-logo">
+<div class="brand-logo-icon">
+<svg viewBox="0 0 24 24"><path d="M12 2L2 9.5V21a1 1 0 001 1h6a1 1 0 001-1v-5h4v5a1 1 0 001 1h6a1 1 0 001-1V9.5L12 2zm0 2.8l7 5.25V20h-4v-5a1 1 0 00-1-1h-4a1 1 0 00-1 1v5H5V10.05l7-5.25z"></path></svg>
+</div>
+<span>HOUSEPREDICT<span class="brand-badge-v2">2.0</span></span>
+</div>
+<span class="brand-subtitle">AI Real Estate Intelligence &amp; Price Prediction</span>
+</a>
+<!-- Center Navigation Links -->
+<nav>
+<ul class="nav-links">
+<li><a class="nav-link active" href="../index.html">Home</a></li>
+<li><a class="nav-link" href="../pages/properties.html">Properties</a></li>
+<li><a class="nav-link" href="../pages/prediction.html">Price Prediction</a></li>
+<li><a class="nav-link" href="../index.html#how-it-works">How It Works</a></li>
+<li><a class="nav-link" href="../index.html#about">About</a></li>
+</ul>
+</nav>
+<!-- Right Header Actions -->
+<div class="nav-actions">
+<a class="btn-back" href="../index.html">
+<svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="14"><line x1="19" x2="5" y1="12" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+<span>Back to Home</span>
+</a>
+<button class="btn-signin-pill" id="navBtnSignIn" onclick="toggleAuthView('signin')" type="button">Sign In</button>
+<button class="btn-primary-nav" id="navBtnGetStarted" onclick="toggleAuthView('register')" type="button">Get Started</button>
+</div>
+</div>
+</div>
+</header>
+<!-- MAIN AUTH WORKSPACE -->
+<main class="main-layout">
+<div class="auth-wrapper">
+<div class="auth-grid">
+<!-- LEFT CARD: Visual Experience Panel -->
+<div class="visual-card">
+<img alt="Modern residential home architecture" class="visual-bg-image" src="https://lh3.googleusercontent.com/aida/AEtjO1X2yzdb961NMF8niwVKPt96u1uSzCJ-9Ww3uxc4rrCjNzOeERpxOteHt1vU6_qz6VysZR5EtH7alg11HRwAzcwUs6NoV7vJOPE9EQ0eC75FH9_8Dz5MlZppxwSdoPt6Na3cNZsCKKtSWlyFVH9GCR8scZq3__gpQz1F0yypvwr-q614Lg9Mn6BCYXbwXxoGjZXmhS4BngreA_DQvWVrC0ID9caFVzBPm7KfqnTyWmrVZuLnODlXl4tp1Od3">
+<div class="visual-overlay"></div>
+<div class="visual-content-top">
+<div class="prototype-pill">
+<span class="prototype-pill-dot"></span>
+<span>HOUSEPREDICT Platform</span>
+</div>
+<h1 class="visual-heading">
+              Find the Right Home.<br>
+<span>Know the Right Price.</span>
+</h1>
+<p class="visual-desc">
+              Explore properties, compare listings, and understand AI-assisted price estimates through a simple real estate experience.
+            </p>
+</div>
+<!-- 3 Key Features -->
+<div class="visual-features-list">
+<div class="visual-feature-item">
+<div class="feature-icon-bubble">
+<svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+</div>
+<div class="feature-text-block">
+<h4>Property Discovery</h4>
+<p>Browse and explore available residential properties across micro-locations.</p>
+</div>
+</div>
+<div class="visual-feature-item">
+<div class="feature-icon-bubble">
+<svg viewBox="0 0 24 24"><line x1="18" x2="18" y1="20" y2="10"></line><line x1="12" x2="12" y1="20" y2="4"></line><line x1="6" x2="6" y1="20" y2="14"></line></svg>
+</div>
+<div class="feature-text-block">
+<h4>AI-Assisted Price Insights</h4>
+<p>Understand illustrative AI-assisted property estimates and fair-market metrics.</p>
+</div>
+</div>
+<div class="visual-feature-item">
+<div class="feature-icon-bubble">
+<svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+</div>
+<div class="feature-text-block">
+<h4>Buyer &amp; Seller Workspaces</h4>
+<p>Manage your property journey, comparisons, and saved favorites from one platform.</p>
+</div>
+</div>
+</div>
+<!-- Bottom Footer of Visual Panel -->
+<div class="visual-card-footer">
+<div class="demo-tag">
+<svg fill="none" height="14" stroke="#38bdf8" stroke-width="2" viewBox="0 0 24 24" width="14"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
+<span>Prototype Release v2.0</span>
+</div>
+<span>Ahmedabad Micro-Market Focus</span>
+</div>
+</div>
+<!-- RIGHT CARD: Authentication Panel -->
+<div class="auth-card">
+<!-- STATE 1: SIGN IN -->
+<div id="signInContainer">
+<div class="auth-header">
+<div class="auth-title-row">
+<h2 class="auth-heading">Welcome Back</h2>
+<span class="auth-badge-status" id="badgeRoleDisplay">Buyer View</span>
+</div>
+<p class="auth-subheading">Sign in to continue to your HOUSEPREDICT workspace.</p>
+</div>
+
+<!-- Registration Information Pre-filled Display Banner -->
+<div id="registeredUserBanner" style="display:none; background:#f0fdf4; border:1.5px solid #86efac; border-radius:10px; padding:13px 16px; margin-bottom:18px;">
+  <div style="display:flex; align-items:flex-start; gap:12px;">
+    <div style="width:28px; height:28px; border-radius:50%; background:#16a34a; color:#ffffff; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:14px; font-weight:800;">✓</div>
+    <div style="flex:1;">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
+        <span style="font-size:13px; font-weight:700; color:#14532d;">Account Created Successfully!</span>
+        <span id="registeredRoleBadge" style="font-size:11px; font-weight:700; background:#dcfce7; color:#15803d; padding:2px 8px; border-radius:12px; text-transform:uppercase;">Buyer Account</span>
+      </div>
+      <div style="font-size:12.5px; color:#166534; line-height:1.45;">
+        Registered Name: <strong id="registeredNameDisplay"></strong><br>
+        Registered Email / Username: <strong id="registeredEmailDisplay"></strong>
+      </div>
+      <div style="margin-top:6px; font-size:11.5px; color:#15803d; border-top:1px dashed #bbf7d0; padding-top:6px;">
+        Your registered credentials have been pre-filled below. Click <strong>Sign In</strong> to enter your workspace.
+      </div>
+    </div>
+    <button aria-label="Close banner" onclick="closeRegisteredBanner()" style="background:none; border:none; color:#16a34a; font-size:16px; cursor:pointer; line-height:1; padding:0 4px;" type="button">✕</button>
+  </div>
+</div>
+<!-- Role Selector Segmented Tabs -->
+<div class="role-section">
+<span class="role-label">Select Workspace Persona</span>
+<div class="role-segmented-tabs" role="tablist">
+<button class="role-btn active" id="tabBuyer" onclick="selectRole('buyer')" type="button">
+<svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+<span>Buyer</span>
+</button>
+<button class="role-btn" id="tabSeller" onclick="selectRole('seller')" type="button">
+<svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+<span>Seller</span>
+</button>
+<button class="role-btn" id="tabAdmin" onclick="selectRole('admin')" type="button">
+<svg viewBox="0 0 24 24"><rect height="11" rx="2" ry="2" width="18" x="3" y="11"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+<span>Administrator</span>
+</button>
+</div>
+<!-- Dynamic Role Description -->
+<div class="role-description-box" id="roleDescriptionCard">
+<svg fill="none" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="16" y2="12"></line><line x1="12" x2="12.01" y1="8" y2="8"></line></svg>
+<span id="roleDescriptionText">Browse properties, compare listings, save properties and explore price insights.</span>
+</div>
+</div>
+<!-- Sign In Form -->
+<form class="auth-form" id="signInForm" onsubmit="handleSignInSubmit(event)">
+<!-- Email Input -->
+<div class="form-group">
+<label class="form-label" for="loginEmail">Email Address</label>
+<div class="input-wrapper">
+<span class="input-icon-left">
+<svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+</span>
+<input class="form-input" id="loginEmail" placeholder="Enter your email address" required="" type="email" value="buyer@example.com">
+</div>
+</div>
+<!-- Password Input with Toggle -->
+<div class="form-group">
+<div class="form-label-row">
+<label class="form-label" for="loginPassword">Password</label>
+<button class="form-forgot-link" onclick="triggerForgotPassword()" type="button">Forgot Password?</button>
+</div>
+<div class="input-wrapper">
+<span class="input-icon-left">
+<svg viewBox="0 0 24 24"><rect height="11" rx="2" ry="2" width="18" x="3" y="11"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+</span>
+<input class="form-input" id="loginPassword" placeholder="Enter your password" required="" type="password" value="BuyerPass2026">
+<button aria-label="Toggle password visibility" class="input-btn-toggle" onclick="togglePasswordVisibility('loginPassword', 'pwdEyeIcon')" type="button">
+<svg id="pwdEyeIcon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+</button>
+</div>
+</div>
+<!-- Options: Remember Me -->
+<div class="form-options-row">
+<label class="custom-checkbox-label">
+<input checked="" id="rememberMe" type="checkbox">
+<span>Remember me on this browser</span>
+</label>
+</div>
+<!-- Submit Button -->
+<button class="btn-submit-main" id="btnSignInSubmit" type="submit">
+<span id="signInBtnLabel">Sign In as Buyer</span>
+<svg viewBox="0 0 24 24"><line x1="5" x2="19" y1="12" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+</button>
+</form>
+<!-- Quick Demo Credentials Fast-Fill -->
+<div class="demo-fast-fill">
+<div class="demo-fill-title">
+<span>Quick Demo Fill</span>
+<span style="font-size: 10px; color: var(--primary);">Click to auto-populate</span>
+</div>
+<div class="demo-buttons-group">
+<button class="btn-quick-fill" onclick="fillDemoCredentials('buyer')" type="button">
+<span class="dot-role buyer"></span>
+<span>Buyer Demo</span>
+</button>
+<button class="btn-quick-fill" onclick="fillDemoCredentials('seller')" type="button">
+<span class="dot-role seller"></span>
+<span>Seller Demo</span>
+</button>
+<button class="btn-quick-fill" onclick="fillDemoCredentials('admin')" type="button">
+<span class="dot-role admin"></span>
+<span>Admin Demo</span>
+</button>
+</div>
+</div>
+<!-- Switch to Registration -->
+<div class="auth-toggle-footer">
+<span>Don't have an account?</span>
+<button class="btn-link-toggle" onclick="toggleAuthView('register')" type="button">Create Account</button>
+</div>
+</div>
+<!-- STATE 2: CREATE ACCOUNT (Hidden by default) -->
+<div class="register-container" id="registerContainer">
+<div class="auth-header">
+<div class="auth-title-row">
+<h2 class="auth-heading">Create Your Account</h2>
+<span class="auth-badge-status" style="background:#ecfdf5; color:#065f46;">New Account</span>
+</div>
+<p class="auth-subheading">Sign up to access your prototype property workspace.</p>
+</div>
+<!-- Account Objective Toggle -->
+<div class="role-section">
+<span class="role-label">Primary Account Objective</span>
+<div class="account-type-grid">
+<label class="type-radio-card selected" id="cardBuyerRole">
+<input checked="" name="regRole" onchange="toggleRegRadioStyle('buyer')" type="radio" value="buyer">
+<span>Buyer / Home Seeker</span>
+</label>
+<label class="type-radio-card" id="cardSellerRole">
+<input name="regRole" onchange="toggleRegRadioStyle('seller')" type="radio" value="seller">
+<span>Property Seller / Owner</span>
+</label>
+</div>
+</div>
+<!-- Registration Form -->
+<form class="auth-form" id="registerForm" onsubmit="handleRegisterSubmit(event)">
+<div class="form-group">
+<label class="form-label" for="regFullName">Full Name</label>
+<div class="input-wrapper no-icon">
+<input class="form-input" id="regFullName" placeholder="e.g. Aarav Patel" required="" type="text">
+</div>
+</div>
+<div class="grid-two-inputs">
+<div class="form-group">
+<label class="form-label" for="regEmail">Email Address</label>
+<div class="input-wrapper no-icon">
+<input class="form-input" id="regEmail" placeholder="e.g. name@example.com" required="" type="email">
+</div>
+</div>
+<div class="form-group">
+<label class="form-label" for="regPhone">Phone Number</label>
+<div class="input-wrapper no-icon">
+<input class="form-input" id="regPhone" placeholder="e.g. +91 98980 12345" required="" type="tel">
+</div>
+</div>
+</div>
+<div class="grid-two-inputs">
+<div class="form-group">
+<label class="form-label" for="regPassword">Password</label>
+<div class="input-wrapper no-icon">
+<input class="form-input" id="regPassword" placeholder="Create password" required="" type="password">
+</div>
+</div>
+<div class="form-group">
+<label class="form-label" for="regConfirmPassword">Confirm Password</label>
+<div class="input-wrapper no-icon">
+<input class="form-input" id="regConfirmPassword" placeholder="Re-type password" required="" type="password">
+</div>
+</div>
+</div>
+<div class="form-options-row">
+<label class="custom-checkbox-label" style="align-items: flex-start; gap: 8px;">
+<input required="" style="margin-top: 3px;" type="checkbox">
+<span style="font-size: 12px; color: var(--slate-text); line-height: 1.4;">
+                    I agree to the <a data-demo-link="true" href="#" style="color:var(--primary); font-weight:600;">Terms of Service</a> and explore simulated property estimates responsibly.
+                  </span>
+</label>
+</div>
+<button class="btn-submit-main" style="background: linear-gradient(135deg, #059669 0%, #047857 100%);" type="submit">
+<span>Create Demo Account</span>
+<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+</button>
+</form>
+<div class="auth-toggle-footer">
+<span>Already have an account?</span>
+<button class="btn-link-toggle" onclick="toggleAuthView('signin')" type="button">Back to Sign In</button>
+</div>
+</div>
+<!-- Dynamic Simulated Feedback Notice -->
+<div class="feedback-alert" id="simulatedToast">
+<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
+<div class="feedback-alert-body">
+<div class="feedback-alert-title" id="toastTitle">Simulation Notice</div>
+<div id="toastMessage">Action simulated in browser.</div>
+</div>
+<button class="feedback-alert-close" onclick="closeToast()" type="button">✕</button>
+</div>
+</div>
+</div>
+</div>
+<!-- STATIC DEMO NOTICE CARD -->
+<div class="static-demo-banner">
+<div class="notice-card">
+<div class="notice-icon-box">
+<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg>
+</div>
+<p class="notice-text">
+<strong>STATIC DEMO NOTICE:</strong> Authentication is currently presented as a frontend prototype. Real account verification, sessions, password security, and backend authentication will be implemented during backend integration.
+        </p>
+</div>
+</div>
+</main>
+<!-- MULTI-COLUMN DARK FOOTER -->
+<footer class="footer" data-purpose="site-footer">
+<div class="container">
+<div class="footer-grid">
+<!-- Col 1: Brand & Contact -->
+<div class="footer-brand">
+<div class="footer-logo">
+<div class="footer-logo-icon">
+<svg viewBox="0 0 24 24"><path d="M12 2L2 9.5V21a1 1 0 001 1h6a1 1 0 001-1v-5h4v5a1 1 0 001 1h6a1 1 0 001-1V9.5L12 2zm0 2.8l7 5.25V20h-4v-5a1 1 0 00-1-1h-4a1 1 0 00-1 1v5H5V10.05l7-5.25z"></path></svg>
+</div>
+<span>HOUSEPREDICT 2.0</span>
+</div>
+<div class="footer-motto">Discover. Understand. Decide.</div>
+<p class="footer-about">
+            AI-powered real estate insights for smarter property decisions across Ahmedabad and Gujarat micro-markets.
+          </p>
+<div class="footer-loc">
+<svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+<span>Ahmedabad, Gujarat, India</span>
+</div>
+</div>
+<!-- Col 2: Platform -->
+<div>
+<div class="footer-col-title">Platform</div>
+<ul class="footer-links-list">
+<li><a href="../index.html">Home</a></li>
+<li><a href="../pages/properties.html">Properties</a></li>
+<li><a href="../pages/prediction.html">Price Prediction</a></li>
+<li><a href="../index.html#how-it-works">How It Works</a></li>
+<li><a href="../index.html#about">About Us</a></li>
+</ul>
+</div>
+<!-- Col 3: For Buyers -->
+<div>
+<div class="footer-col-title">For Buyers</div>
+<ul class="footer-links-list">
+<li><a href="../pages/properties.html">Browse Properties</a></li>
+<li><a href="../pages/compare.html">Compare Properties</a></li>
+<li><a href="../pages/shortlist.html">Shortlisted Properties</a></li>
+<li><a href="../pages/prediction.html">Price Insights</a></li>
+<li><a href="../pages/prediction-history.html">Prediction History</a></li>
+</ul>
+</div>
+<!-- Col 4: For Sellers -->
+<div>
+<div class="footer-col-title">For Sellers</div>
+<ul class="footer-links-list">
+<li><a href="../pages/add-property.html">List Your Property</a></li>
+<li><a href="../pages/seller-properties.html">Manage Properties</a></li>
+<li><a href="../pages/seller-enquiries.html">Property Enquiries</a></li>
+<li><a href="../pages/prediction.html">Price Prediction</a></li>
+<li><a href="../pages/seller-transactions.html">Transaction History</a></li>
+</ul>
+</div>
+<!-- Col 5: Support -->
+<div>
+<div class="footer-col-title">Support</div>
+<ul class="footer-links-list">
+<li><a data-demo-link="true" href="#">Help Center</a></li>
+<li><a data-demo-link="true" href="#">Contact Us</a></li>
+<li><a data-demo-link="true" href="#">Privacy Policy</a></li>
+<li><a data-demo-link="true" href="#">Terms &amp; Conditions</a></li>
+<li><a data-demo-link="true" href="#">FAQs</a></li>
+</ul>
+</div>
+</div>
+<!-- Footer Bottom -->
+<div class="footer-bottom">
+<div>© 2026 HOUSEPREDICT 2.0. Frontend Prototype.</div>
+<div>All rights reserved. Real estate decision platform.</div>
+</div>
+</div>
+</footer>
+<!-- Pure Vanilla JavaScript API & Router -->
+<script src="../assets/js/api.js"></script>
+<script defer="True" src="../app.js"></script>
+<script>
+    const roleDescriptions = {
+      buyer: {
+        title: "Buyer View",
+        desc: "Browse properties, compare listings, save properties and explore price insights.",
+        btn: "Sign In as Buyer",
+        defaultEmail: "buyer@example.com",
+        defaultPass: "BuyerPass2026"
+      },
+      seller: {
+        title: "Seller View",
+        desc: "Manage properties, enquiries, predictions and transactions.",
+        btn: "Sign In as Seller",
+        defaultEmail: "seller@example.com",
+        defaultPass: "SellerPass2026"
+      },
+      admin: {
+        title: "Administrator View",
+        desc: "Manage properties, customers, predictions and reports.",
+        btn: "Sign In as Administrator",
+        defaultEmail: "admin@housepredict.internal",
+        defaultPass: "AdminPass2026"
+      }
+    };
+
+    let activeRole = 'buyer';
+
+    function selectRole(role, preserveCredentials = false) {
+      activeRole = role;
+      
+      // Update tab styles
+      document.getElementById('tabBuyer').classList.remove('active');
+      document.getElementById('tabSeller').classList.remove('active');
+      document.getElementById('tabAdmin').classList.remove('active');
+
+      if (role === 'buyer') document.getElementById('tabBuyer').classList.add('active');
+      if (role === 'seller') document.getElementById('tabSeller').classList.add('active');
+      if (role === 'admin') document.getElementById('tabAdmin').classList.add('active');
+
+      // Update descriptions and badge
+      const details = roleDescriptions[role];
+      if (details) {
+        document.getElementById('roleDescriptionText').textContent = details.desc;
+        document.getElementById('badgeRoleDisplay').textContent = details.title;
+        document.getElementById('signInBtnLabel').textContent = details.btn;
+
+        if (!preserveCredentials) {
+          const emailInput = document.getElementById('loginEmail');
+          const passInput = document.getElementById('loginPassword');
+          if (emailInput && passInput) {
+            emailInput.value = details.defaultEmail;
+            passInput.value = details.defaultPass;
+          }
+        }
+      }
+    }
+
+    function fillDemoCredentials(role) {
+      closeRegisteredBanner();
+      selectRole(role, false);
+      const details = roleDescriptions[role];
+      showToast("Demo Credentials Populated", `Loaded demo account for ${details.title}. Click Sign In to continue.`);
+    }
+
+    function displayRegisteredUser(user) {
+      if (!user) return;
+      const banner = document.getElementById('registeredUserBanner');
+      const nameEl = document.getElementById('registeredNameDisplay');
+      const emailEl = document.getElementById('registeredEmailDisplay');
+      const roleBadge = document.getElementById('registeredRoleBadge');
+      const emailInput = document.getElementById('loginEmail');
+      const passInput = document.getElementById('loginPassword');
+
+      const roleStr = (user.role || 'buyer').toLowerCase();
+
+      if (nameEl) nameEl.textContent = user.name || 'User';
+      if (emailEl) emailEl.textContent = user.email || '';
+      if (roleBadge) roleBadge.textContent = `${user.role || 'Buyer'} Account`;
+      if (banner) banner.style.display = 'block';
+
+      // Pre-fill input credentials
+      if (emailInput && user.email) emailInput.value = user.email;
+      if (passInput && user.password) passInput.value = user.password;
+
+      // Select matching persona tab while strictly preserving registered values
+      selectRole(roleStr === 'seller' ? 'seller' : 'buyer', true);
+    }
+
+    function closeRegisteredBanner() {
+      const banner = document.getElementById('registeredUserBanner');
+      if (banner) banner.style.display = 'none';
+      try { sessionStorage.removeItem('hp_just_registered'); } catch (e) {}
+    }
+
+    function togglePasswordVisibility(inputId, iconId) {
+      const input = document.getElementById(inputId);
+      const icon = document.getElementById(iconId);
+
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.innerHTML = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>';
+      } else {
+        input.type = 'password';
+        icon.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
+      }
+    }
+
+    function toggleAuthView(viewName) {
+      const signInView = document.getElementById('signInContainer');
+      const registerView = document.getElementById('registerContainer');
+      const btnSignInNav = document.getElementById('navBtnSignIn') || document.querySelector('.btn-signin-pill');
+      const btnGetStartedNav = document.getElementById('navBtnGetStarted') || document.querySelector('.btn-primary-nav');
+      closeToast();
+
+      if (viewName === 'register') {
+        signInView.style.display = 'none';
+        registerView.style.display = 'block';
+        try { history.replaceState(null, '', '#register'); } catch (e) {}
+        if (btnSignInNav) {
+          btnSignInNav.style.background = '#ffffff';
+          btnSignInNav.style.color = '#475569';
+          btnSignInNav.style.borderColor = '#e2e8f0';
+        }
+        if (btnGetStartedNav) {
+          btnGetStartedNav.style.background = '#0284c7';
+          btnGetStartedNav.style.color = '#ffffff';
+          btnGetStartedNav.style.boxShadow = '0 0 0 2px rgba(2, 132, 199, 0.3)';
+        }
+      } else {
+        registerView.style.display = 'none';
+        signInView.style.display = 'block';
+        try { history.replaceState(null, '', '#signin'); } catch (e) {}
+        if (btnSignInNav) {
+          btnSignInNav.style.background = '#eff6ff';
+          btnSignInNav.style.color = '#0284c7';
+          btnSignInNav.style.borderColor = '#bfdbfe';
+        }
+        if (btnGetStartedNav) {
+          btnGetStartedNav.style.background = '#0284c7';
+          btnGetStartedNav.style.color = '#ffffff';
+          btnGetStartedNav.style.boxShadow = 'none';
+        }
+      }
+    }
+
+    function toggleRegRadioStyle(type) {
+      const buyerCard = document.getElementById('cardBuyerRole');
+      const sellerCard = document.getElementById('cardSellerRole');
+      if (type === 'buyer') {
+        buyerCard.classList.add('selected');
+        sellerCard.classList.remove('selected');
+      } else {
+        sellerCard.classList.add('selected');
+        buyerCard.classList.remove('selected');
+      }
+    }
+
+    function checkInitialState() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const hash = (window.location.hash || '').replace('#', '').toLowerCase();
+      
+      const isRegister = hash.includes('register') || 
+                         hash.includes('get-started') || 
+                         hash.includes('getstarted') || 
+                         ['register', 'getstarted', 'get-started'].includes(urlParams.get('view')) ||
+                         ['register', 'getstarted', 'get-started'].includes(urlParams.get('tab')) ||
+                         ['register', 'getstarted', 'get-started'].includes(urlParams.get('mode')) ||
+                         urlParams.has('register') || 
+                         urlParams.has('getstarted') || 
+                         urlParams.has('get-started');
+
+      if (isRegister) {
+        toggleAuthView('register');
+      } else {
+        toggleAuthView('signin');
+        // Check if returning from a just-registered action
+        try {
+          const justRegStr = sessionStorage.getItem('hp_just_registered');
+          if (justRegStr) {
+            const justReg = JSON.parse(justRegStr);
+            if (justReg && justReg.email) {
+              displayRegisteredUser(justReg);
+              return;
+            }
+          }
+        } catch (e) {}
+
+        const queryRole = (urlParams.get('role') || '').toLowerCase();
+        if (['buyer', 'seller', 'admin'].includes(queryRole)) {
+          selectRole(queryRole);
+        } else if (['buyer', 'seller', 'admin'].includes(hash)) {
+          selectRole(hash);
+        }
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', checkInitialState);
+    window.addEventListener('hashchange', checkInitialState);
+
+    async function handleSignInSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const password = document.getElementById('loginPassword').value;
+      const dashboardByRole = {
+        buyer: '../pages/buyer-dashboard.html',
+        seller: '../pages/seller-dashboard.html',
+        admin: '../pages/admin-dashboard.html'
+      };
+
+      const btn = document.getElementById('btnSignInSubmit');
+      const originalText = document.getElementById('signInBtnLabel').textContent;
+
+      document.getElementById('signInBtnLabel').textContent = "Signing In...";
+      btn.disabled = true;
+
+      try {
+        const res = await window.HP_API.login(email, password, activeRole);
+        const loggedInUser = res.data;
+        showToast("Sign In Successful", `Welcome back, ${loggedInUser.name || email}! Opening your workspace...`);
+        try { sessionStorage.removeItem('hp_just_registered'); } catch (e) {}
+
+        const userRole = (loggedInUser.role || activeRole).toLowerCase();
+        const targetDashboard = dashboardByRole[userRole] || dashboardByRole[activeRole];
+        setTimeout(() => { window.location.href = targetDashboard; }, 600);
+      } catch (err) {
+        showToast("Sign In Failed", err.message || "Invalid credentials. Please verify your email and password.");
+        document.getElementById('signInBtnLabel').textContent = originalText;
+        btn.disabled = false;
+      }
+    }
+
+    async function handleRegisterSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('regFullName').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      const phone = document.getElementById('regPhone').value.trim();
+      const password = document.getElementById('regPassword').value;
+      const confirmPassword = document.getElementById('regConfirmPassword').value;
+      const role = document.querySelector('input[name="regRole"]:checked')?.value || 'buyer';
+
+      if (!name || name.length < 2) {
+        showToast("Validation Error", "Please enter your full name (at least 2 characters).");
+        return;
+      }
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showToast("Validation Error", "Please enter a valid email address.");
+        return;
+      }
+      if (!phone || phone.length < 8) {
+        showToast("Validation Error", "Please enter a valid phone number.");
+        return;
+      }
+      if (!password || password.length < 6) {
+        showToast("Validation Error", "Password must be at least 6 characters long.");
+        return;
+      }
+      if (password !== confirmPassword) {
+        showToast("Validation Error", "Passwords do not match. Please re-enter.");
+        return;
+      }
+
+      const roleFormatted = role.charAt(0).toUpperCase() + role.slice(1);
+      const regData = {
+        name,
+        email: email.toLowerCase(),
+        phone,
+        password,
+        role: roleFormatted
+      };
+
+      try {
+        await window.HP_API.register(regData);
+
+        // Save last registered data in sessionStorage
+        try {
+          sessionStorage.setItem('hp_just_registered', JSON.stringify(regData));
+        } catch (e) {}
+
+        showToast("Account Created Successfully", `Welcome, ${name}! Your account has been registered. Redirecting to Sign In...`);
+
+        // Switch to Sign In view, pre-fill and display registered credentials
+        setTimeout(() => {
+          toggleAuthView('signin');
+          displayRegisteredUser(regData);
+          document.getElementById('registerForm').reset();
+        }, 800);
+      } catch (err) {
+        showToast("Registration Failed", err.message || "Could not create account. Please check your details.");
+      }
+    }
+
+    function triggerForgotPassword() {
+      showToast("Password Recovery", "In production, an automated password reset verification link is delivered to your registered email address.");
+    }
+
+    function showToast(title, msg) {
+      const toast = document.getElementById('simulatedToast');
+      document.getElementById('toastTitle').textContent = title;
+      document.getElementById('toastMessage').textContent = msg;
+      toast.style.display = 'flex';
+      toast.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function closeToast() {
+      const toast = document.getElementById('simulatedToast');
+      if (toast) toast.style.display = 'none';
+    }
+  </script>
+</body></html>

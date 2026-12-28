@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Profile &amp; Settings | HOUSEPREDICT 2.0</title>
+
+  <!-- BEGIN: Custom CSS Styling matching buyer-viewed.html -->
+  <style data-purpose="base-layout">
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body {
+      background-color: #F8FAFC;
+      color: #334155;
+      font-size: 14px;
+      line-height: 1.5;
+      min-width: 1280px;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+    }
+  </style>
+
+  <!-- Navigation & Header Styles -->
+  <style data-purpose="navigation">
+    .global-header {
+      background-color: #FFFFFF;
+      border-bottom: 1px solid #E2E8F0;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 20px;
+      font-weight: 800;
+      color: #0F172A;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-pill {
+      background-color: #0EA5E9;
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      letter-spacing: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #475569;
+      font-weight: 500;
+      font-size: 14px;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: #0284C7;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .notification-btn {
+      position: relative;
+      background: none;
+      border: 1px solid #E2E8F0;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #475569;
+      transition: background-color 0.2s;
+    }
+
+    .notification-btn:hover {
+      background-color: #F1F5F9;
+    }
+
+    .notification-dot {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      width: 8px;
+      height: 8px;
+      background-color: #0EA5E9;
+      border-radius: 50%;
+      border: 2px solid #FFFFFF;
+    }
+
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 14px 4px 6px;
+      border: 1px solid #E2E8F0;
+      border-radius: 9999px;
+      background-color: #FFFFFF;
+    }
+
+    .user-avatar {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #0284C7, #0F172A);
+      color: #FFFFFF;
+      font-weight: 600;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+
+    .user-meta-name {
+      font-weight: 600;
+      color: #0F172A;
+      font-size: 13px;
+      line-height: 1.2;
+    }
+
+    .user-meta-role {
+      font-size: 11px;
+      color: #64748B;
+    }
+  </style>
+
+  <!-- Dashboard Shell & Sidebar Styles -->
+  <style data-purpose="dashboard-layout">
+    .breadcrumb-bar {
+      background-color: #FFFFFF;
+      border-bottom: 1px solid #E2E8F0;
+      padding: 12px 40px;
+      font-size: 13px;
+      color: #64748B;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .breadcrumb-bar a:hover {
+      color: #0284C7;
+    }
+
+    .breadcrumb-bar span.active {
+      color: #0F172A;
+      font-weight: 600;
+    }
+
+    .dashboard-container {
+      display: flex;
+      max-width: 1440px;
+      margin: 0 auto;
+      min-height: calc(100vh - 120px);
+    }
+
+    .dashboard-sidebar {
+      width: 280px;
+      background-color: #FFFFFF;
+      border-right: 1px solid #E2E8F0;
+      padding: 28px 16px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-header {
+      font-size: 11px;
+      font-weight: 700;
+      color: #94A3B8;
+      letter-spacing: 1px;
+      padding: 0 16px 14px;
+      text-transform: uppercase;
+    }
+
+    .sidebar-menu {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      color: #475569;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .sidebar-link svg {
+      width: 18px;
+      height: 18px;
+      stroke-width: 1.8;
+      color: #64748B;
+    }
+
+    .sidebar-link:hover {
+      background-color: #F1F5F9;
+      color: #0F172A;
+    }
+
+    .sidebar-link:hover svg {
+      color: #0F172A;
+    }
+
+    .sidebar-link.active {
+      background-color: #0F172A;
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .sidebar-link.active svg {
+      color: #38BDF8;
+    }
+
+    .sidebar-badge-box {
+      margin-top: 32px;
+      padding: 12px 14px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sidebar-badge-box .badge-txt {
+      font-size: 11px;
+      color: #64748B;
+      font-weight: 500;
+    }
+
+    .sidebar-badge-box .badge-val {
+      font-size: 12px;
+      font-weight: 700;
+      color: #0F172A;
+    }
+
+    .sidebar-badge-box .pulse-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #10B981;
+      border-radius: 50%;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+    }
+
+    .dashboard-main {
+      flex: 1;
+      padding: 36px 40px 60px;
+      min-width: 0;
+    }
+  </style>
+
+  <!-- Page Header & Metrics Card Styles -->
+  <style data-purpose="metrics-and-header">
+    .page-header-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+
+    .page-eyebrow {
+      color: #0284C7;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    .page-title {
+      font-size: 28px;
+      font-weight: 800;
+      color: #0F172A;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }
+
+    .page-subtitle {
+      color: #64748B;
+      font-size: 14px;
+      max-width: 650px;
+    }
+
+    .header-actions-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      background-color: #0284C7;
+      color: #FFFFFF;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #0369A1;
+    }
+
+    .btn-secondary {
+      background-color: #FFFFFF;
+      color: #334155;
+      border: 1px solid #CBD5E1;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: #F8FAFC;
+      border-color: #94A3B8;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+      position: relative;
+    }
+
+    .stat-icon-wrapper {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background-color: #F0F9FF;
+      color: #0284C7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .stat-icon-wrapper.amber {
+      background-color: #FFFBEB;
+      color: #D97706;
+    }
+
+    .stat-icon-wrapper.green {
+      background-color: #ECFDF5;
+      color: #059669;
+    }
+
+    .stat-icon-wrapper.slate {
+      background-color: #F1F5F9;
+      color: #475569;
+    }
+
+    .stat-value {
+      font-size: 26px;
+      font-weight: 800;
+      color: #0F172A;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: #64748B;
+      font-weight: 500;
+    }
+  </style>
+
+  <!-- Profile & Settings Custom Styles -->
+  <style data-purpose="profile-settings-layout">
+    .profile-hero-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    }
+
+    .profile-hero-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .profile-large-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0284C7, #0F172A);
+      color: #FFFFFF;
+      font-size: 28px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .profile-verified-badge {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 22px;
+      height: 22px;
+      background: #10B981;
+      border: 2px solid #FFFFFF;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-size: 12px;
+    }
+
+    .profile-name-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .profile-name {
+      font-size: 22px;
+      font-weight: 800;
+      color: #0F172A;
+    }
+
+    .profile-meta-tags {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+      color: #64748B;
+    }
+
+    .meta-tag-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .settings-section-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+    }
+
+    .settings-section-head {
+      padding: 16px 24px;
+      background-color: #F8FAFC;
+      border-bottom: 1px solid #E2E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .settings-head-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0F172A;
+    }
+
+    .settings-head-sub {
+      font-size: 12.5px;
+      color: #64748B;
+    }
+
+    .settings-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      padding: 24px;
+    }
+
+    .settings-form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .settings-form-group.full {
+      grid-column: span 2;
+    }
+
+    .settings-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .settings-input,
+    .settings-select {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      font-size: 13.5px;
+      color: #0F172A;
+      background: #FFFFFF;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .settings-input:focus,
+    .settings-select:focus {
+      border-color: #0284C7;
+    }
+
+    /* Switch / Toggle Rows */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 24px;
+      border-bottom: 1px solid #F1F5F9;
+    }
+
+    .toggle-row:last-child {
+      border-bottom: none;
+    }
+
+    .toggle-info-title {
+      font-weight: 600;
+      color: #0F172A;
+      font-size: 13.5px;
+    }
+
+    .toggle-info-desc {
+      font-size: 12px;
+      color: #64748B;
+    }
+
+    .switch-toggle {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+    }
+
+    .switch-toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .switch-slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #CBD5E1;
+      transition: .3s;
+      border-radius: 24px;
+    }
+
+    .switch-slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .3s;
+      border-radius: 50%;
+    }
+
+    input:checked+.switch-slider {
+      background-color: #0284C7;
+    }
+
+    input:checked+.switch-slider:before {
+      transform: translateX(20px);
+    }
+
+    /* Modal Styles */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      padding: 20px;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-dialog {
+      background: #FFFFFF;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 460px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+      transform: scale(0.96);
+      transition: transform 0.2s ease;
+    }
+
+    .modal-overlay.open .modal-dialog {
+      transform: scale(1);
+    }
+
+    .modal-head {
+      padding: 18px 24px;
+      background: #F8FAFC;
+      border-bottom: 1px solid #E2E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0F172A;
+    }
+
+    .modal-close-btn {
+      background: none;
+      border: none;
+      font-size: 20px;
+      color: #64748B;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9999;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+
+    .toast-container.show {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .toast-content {
+      background-color: #0F172A;
+      color: #FFFFFF;
+      padding: 12px 18px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Static Demo Banner & Footer */
+    .static-demo-banner {
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .demo-icon-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: #E0F2FE;
+      color: #0284C7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .demo-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #0F172A;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .demo-desc {
+      font-size: 13px;
+      color: #64748B;
+    }
+
+    /* Global 5-Column Footer */
+    .global-footer {
+      background-color: #090D16;
+      color: #94A3B8;
+      padding: 60px 40px 30px;
+    }
+
+    .footer-container {
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-brand-desc {
+      font-size: 13px;
+      line-height: 1.6;
+      color: #64748B;
+      max-width: 300px;
+    }
+
+    .footer-col-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #F8FAFC;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      color: #94A3B8;
+      font-size: 13px;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover,
+    .footer-links a.active-link {
+      color: #0EA5E9;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #1E293B;
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #64748B;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- BEGIN: TopGlobalHeader -->
+  <header class="global-header" data-purpose="site-navigation">
+    <a class="brand-logo" href="../index.html">
+      <span>HOUSEPREDICT</span>
+      <span class="brand-pill">2.0</span>
+    </a>
+
+    <nav>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../pages/properties.html">Properties</a></li>
+        <li><a href="../pages/prediction.html">Price Prediction</a></li>
+        <li><a href="../index.html#how-it-works">How It Works</a></li>
+        <li><a href="../index.html#about">About</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <button aria-label="Notifications" class="notification-btn" type="button">
+        <svg fill="none" height="18" stroke="currentColor" viewbox="0 0 24 24" width="18">
+          <path
+            d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
+            stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+        </svg>
+        <div class="notification-dot"></div>
+      </button>
+
+      <div class="user-pill">
+        <div class="user-avatar">M</div>
+        <div>
+          <div class="user-meta-name">Manan</div>
+          <div class="user-meta-role">Buyer · Ahmedabad</div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <!-- END: TopGlobalHeader -->
+
+  <!-- BEGIN: BreadcrumbBar -->
+  <div class="breadcrumb-bar" data-purpose="breadcrumb-hierarchy">
+    <a href="../index.html">Home</a>
+    <span>/</span>
+    <a href="../pages/buyer-dashboard.html">Buyer Dashboard</a>
+    <span>/</span>
+    <span class="active">Profile &amp; Settings</span>
+  </div>
+  <!-- END: BreadcrumbBar -->
+
+  <!-- BEGIN: DashboardLayoutContainer -->
+  <div class="dashboard-container">
+
+    <!-- BEGIN: LeftSidebar -->
+    <aside class="dashboard-sidebar" data-purpose="buyer-sidebar">
+      <div class="sidebar-header">BUYER DASHBOARD</div>
+      <ul class="sidebar-menu">
+        <li>
+          <a class="sidebar-link" href="../pages/buyer-dashboard.html">
+            <svg fill="none" stroke="currentColor" viewbox="0 0 24 24">
+              <rect height="7" rx="1" width="7" x="3" y="3"></rect>
+              <rect height="7" rx="1" width="7" x="14" y="3"></rect>
+              <rect height="7" rx="1" width="7" x="14" y="14"></rect>
+              <rect height="7" rx="1" width="7" x="3" y="14"></rect>
+            </svg>
+            Overview
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-link" href="../pages/shortlist.html">
+            <svg fill="none" stroke="currentColor" viewbox="0 0 24 24">
+              <path
+                d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+                stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            My Shortlist
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-link" href="../pages/compare.html">
+            <svg fill="none" stroke="currentColor" viewbox="0 0 24 24">
+              <path
+                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+                stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            Compare Properties
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-link" href="../pages/prediction-history.html">
+            <svg fill="none" stroke="currentColor" viewbox="0 0 24 24">
+              <path
+                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"
+                stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            Prediction History
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-link" href="../pages/buyer-viewed.html">
+            <svg fill="none" stroke="currentColor" viewbox="0 0 24 24">
+              <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path
+                d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            Viewed Properties
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-link" href="../pages/buyer-enquiries.html">
+            <svg fill="none" stroke="currentColor" viewbox="0 0 24 24">
+              <path
+                d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"
+                stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            My Enquiries
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-link" href="../pages/buyer-purchases.html">
+            <svg fill="none" stroke="currentColor" viewbox="0 0 24 24">
+              <path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" stroke-linecap="round" stroke-linejoin="round">
+              </path>
+            </svg>
+            My Purchases
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-link" href="../pages/buyer-reviews.html">
+            <svg fill="none" stroke="currentColor" viewbox="0 0 24 24">
+              <path
+                d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"
+                stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            My Reviews
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-link active" href="../pages/buyer-profile.html">
+            <svg fill="none" stroke="currentColor" viewbox="0 0 24 24">
+              <path
+                d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
+                stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            Profile &amp; Settings
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-badge-box">
+        <div>
+          <div class="badge-txt">Engine Status</div>
+          <div class="badge-val">v2.4 Active</div>
+        </div>
+        <div class="pulse-dot"></div>
+      </div>
+    </aside>
+    <!-- END: LeftSidebar -->
+
+    <!-- BEGIN: MainContentArea -->
+    <main class="dashboard-main" data-purpose="primary-content">
+
+      <!-- Page Header Row -->
+      <section class="page-header-row">
+        <div>
+          <div class="page-eyebrow">Account Management / Buyer Portal v2.4</div>
+          <h1 class="page-title">Profile &amp; Settings</h1>
+          <p class="page-subtitle">Manage your personal identity, algorithmic valuation parameters, notification
+            pipelines, and audit compliance controls.</p>
+        </div>
+        <div class="header-actions-group">
+          <button class="btn-secondary" id="btn-reset-settings" type="button">
+            <svg fill="none" height="16" stroke="currentColor" viewbox="0 0 24 24" width="16">
+              <path
+                d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
+                stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+            </svg>
+            Reset
+          </button>
+          <button class="btn-primary" id="btn-save-settings" type="button">
+            <svg fill="none" height="16" stroke="currentColor" viewbox="0 0 24 24" width="16">
+              <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+            </svg>
+            Save Changes
+          </button>
+        </div>
+      </section>
+
+      <!-- Profile Overview Hero Card -->
+      <section class="profile-hero-card">
+        <div class="profile-hero-left">
+          <div class="profile-large-avatar">
+            M
+            <div class="profile-verified-badge" title="RERA KYC Validated">✓</div>
+          </div>
+          <div>
+            <div class="profile-name-row">
+              <span class="profile-name">Manan Barad</span>
+              <span
+                style="background: #E0F2FE; color: #0284C7; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 9999px;">Buyer</span>
+              <span
+                style="background: #ECFDF5; color: #059669; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 9999px;">Active
+                Account</span>
+            </div>
+            <div class="profile-meta-tags">
+              <div class="meta-tag-item">
+                <svg fill="none" height="14" stroke="currentColor" viewbox="0 0 24 24" width="14">
+                  <path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                    stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                </svg>
+                Ahmedabad, Gujarat
+              </div>
+              <div class="meta-tag-item">
+                <svg fill="none" height="14" stroke="currentColor" viewbox="0 0 24 24" width="14">
+                  <path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                    stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                </svg>
+                Member Since Sep 2026
+              </div>
+              <div class="meta-tag-item">
+                <svg fill="none" height="14" stroke="currentColor" viewbox="0 0 24 24" width="14">
+                  <path
+                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+                    stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                </svg>
+                Hedonic Score: 98.4
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-secondary"
+          onclick="showToast('Edit profile drawer will connect with backend identity service.')" type="button">
+          Edit Profile
+        </button>
+      </section>
+
+      <!-- BEGIN: StatisticsCards -->
+      <section class="stats-grid" data-purpose="statistics-overview">
+        <div class="stat-card">
+          <div class="stat-icon-wrapper green">
+            <svg fill="none" height="20" stroke="currentColor" viewbox="0 0 24 24" width="20">
+              <path
+                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+                stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+            </svg>
+          </div>
+          <div class="stat-value">100%</div>
+          <div class="stat-label">Account Security · 2FA Active</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon-wrapper">
+            <svg fill="none" height="20" stroke="currentColor" viewbox="0 0 24 24" width="20">
+              <path
+                d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+            </svg>
+          </div>
+          <div class="stat-value">1 Active</div>
+          <div class="stat-label">Web Session · Ahmedabad</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon-wrapper slate">
+            <svg fill="none" height="20" stroke="currentColor" viewbox="0 0 24 24" width="20">
+              <path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+              </path>
+            </svg>
+          </div>
+          <div class="stat-value">v2.4 Active</div>
+          <div class="stat-label">Hedonic Engine Model</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon-wrapper amber">
+            <svg fill="none" height="20" stroke="currentColor" viewbox="0 0 24 24" width="20">
+              <path
+                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+            </svg>
+          </div>
+          <div class="stat-value">RERA / ISO</div>
+          <div class="stat-label">Data Privacy Compliant</div>
+        </div>
+      </section>
+      <!-- END: StatisticsCards -->
+
+      <!-- Section 1: Personal Identity -->
+      <section class="settings-section-card">
+        <div class="settings-section-head">
+          <div>
+            <h2 class="settings-head-title">Personal Identity &amp; Contact Information</h2>
+            <p class="settings-head-sub">Basic account credentials and verified communication endpoints.</p>
+          </div>
+          <span
+            style="font-size: 11px; font-weight: 700; color: #059669; background: #ECFDF5; padding: 3px 8px; border-radius: 6px;">KYC
+            Validated</span>
+        </div>
+
+        <div class="settings-form-grid">
+          <div class="settings-form-group">
+            <label class="settings-label">Full Name</label>
+            <input id="buyerFullName" class="settings-input" type="text" value="Manan Barad" />
+          </div>
+          <div class="settings-form-group">
+            <label class="settings-label">Email Address</label>
+            <input id="buyerEmail" class="settings-input" type="email" value="manan.barad@example.com" readonly />
+          </div>
+          <div class="settings-form-group">
+            <label class="settings-label">Phone Number</label>
+            <input id="buyerPhone" class="settings-input" type="tel" value="+91 98765 43210" />
+          </div>
+          <div class="settings-form-group">
+            <label class="settings-label">Primary City / Region</label>
+            <input id="buyerAddress" class="settings-input" type="text" value="Ahmedabad, Gujarat" />
+          </div>
+          <div class="settings-form-group">
+            <label class="settings-label">Preferred Investment Locality</label>
+            <input class="settings-input" type="text" value="Bodakdev, Satellite, SG Highway" />
+          </div>
+          <div class="settings-form-group">
+            <label class="settings-label">Investment Budget Range</label>
+            <select class="settings-select">
+              <option value="60-150">₹60 L - ₹1.5 Cr (Selected)</option>
+              <option value="150-300">₹1.5 Cr - ₹3.0 Cr</option>
+              <option value="300+">₹3.0 Cr+</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Valuation Model Preferences -->
+      <section class="settings-section-card">
+        <div class="settings-section-head">
+          <div>
+            <h2 class="settings-head-title">Valuation Engine &amp; Model Preferences</h2>
+            <p class="settings-head-sub">Configure algorithmic hyper-parameters and spatial computation formats.</p>
+          </div>
+          <span
+            style="font-size: 11px; font-weight: 700; color: #0284C7; background: #E0F2FE; padding: 3px 8px; border-radius: 6px;">v2.4
+            Engine</span>
+        </div>
+
+        <div class="settings-form-grid">
+          <div class="settings-form-group">
+            <label class="settings-label">Default Valuation Algorithm</label>
+            <select class="settings-select">
+              <option value="hedonic">Linear Hedonic Regression (Benchmark)</option>
+              <option value="rf" selected>Random Forest Ensemble v2.4 (Recommended)</option>
+              <option value="xgb">XGBoost High-Dimension Regressor</option>
+            </select>
+          </div>
+          <div class="settings-form-group">
+            <label class="settings-label">Valuation Currency &amp; Notation</label>
+            <select class="settings-select">
+              <option value="inr" selected>Indian Rupee (₹ Lakhs &amp; Crores)</option>
+              <option value="standard">Standard Rupee Notation (₹ Full Values)</option>
+            </select>
+          </div>
+          <div class="settings-form-group">
+            <label class="settings-label">Area Unit Standard</label>
+            <select class="settings-select">
+              <option value="sqft" selected>Square Feet (sq.ft)</option>
+              <option value="sqyd">Square Yards (sq.yd / Vigha)</option>
+            </select>
+          </div>
+          <div class="settings-form-group">
+            <label class="settings-label">Valuation Confidence Threshold</label>
+            <select class="settings-select">
+              <option value="90">90% Confidence Interval</option>
+              <option value="95" selected>95% Empirical Standard</option>
+              <option value="99">99% Institutional Strict</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Notification Pipelines -->
+      <section class="settings-section-card">
+        <div class="settings-section-head">
+          <div>
+            <h2 class="settings-head-title">Notifications &amp; Alert Pipelines</h2>
+            <p class="settings-head-sub">Control automated real-time price alerts, broker messages, and email digests.
+            </p>
+          </div>
+        </div>
+
+        <div>
+          <div class="toggle-row">
+            <div>
+              <div class="toggle-info-title">Property Price Alerts</div>
+              <div class="toggle-info-desc">Instant alerts when saved properties experience algorithmic valuation shifts
+                exceeding 3%.</div>
+            </div>
+            <label class="switch-toggle">
+              <input type="checkbox" checked onchange="handleToggleChange(this, 'Property Price Alerts')" />
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-row">
+            <div>
+              <div class="toggle-info-title">Direct Broker Messages &amp; Enquiry Follow-ups</div>
+              <div class="toggle-info-desc">Push notifications when a seller or representative responds to your
+                submitted inquiry.</div>
+            </div>
+            <label class="switch-toggle">
+              <input type="checkbox" checked onchange="handleToggleChange(this, 'Broker Inquiry')" />
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-row">
+            <div>
+              <div class="toggle-info-title">Weekly Ahmedabad Real Estate Digest</div>
+              <div class="toggle-info-desc">Automated weekly intelligence summary covering West Ahmedabad price trends
+                and newly registered units.</div>
+            </div>
+            <label class="switch-toggle">
+              <input type="checkbox" onchange="handleToggleChange(this, 'Weekly Digest')" />
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Security & Credentials -->
+      <section class="settings-section-card">
+        <div class="settings-section-head">
+          <div>
+            <h2 class="settings-head-title">Security &amp; Credentials</h2>
+            <p class="settings-head-sub">Manage authentication credentials, two-factor authentication, and connected
+              devices.</p>
+          </div>
+        </div>
+
+        <div style="padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+          <div
+            style="display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px;">
+            <div>
+              <div style="font-weight: 700; color: #0F172A;">Account Password</div>
+              <div style="font-size: 12px; color: #64748B;">Last changed 14 days ago · Protected with 256-bit encryption
+              </div>
+            </div>
+            <button class="btn-primary" id="btn-open-password" type="button">Change Password</button>
+          </div>
+
+          <div
+            style="display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px;">
+            <div>
+              <div style="font-weight: 700; color: #0F172A;">Two-Factor Authentication (2FA)</div>
+              <div style="font-size: 12px; color: #059669; font-weight: 600;">✓ Active via Authenticator App</div>
+            </div>
+            <button class="btn-secondary" onclick="showToast('2FA settings managed via demo identity provider.')"
+              type="button">Manage 2FA</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Danger Zone -->
+      <section class="settings-section-card" style="border-color: #FECACA;">
+        <div class="settings-section-head" style="background-color: #FEF2F2; border-color: #FCA5A5;">
+          <div>
+            <h2 class="settings-head-title" style="color: #991B1B;">Data Management &amp; Danger Zone</h2>
+            <p class="settings-head-sub" style="color: #B91C1C;">Actions affecting account data history and session
+              compliance archives.</p>
+          </div>
+        </div>
+
+        <div style="padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+          <div style="display: flex; align-items: center; justify-content: space-between;">
+            <div>
+              <div style="font-weight: 700; color: #0F172A;">Clear Valuation History &amp; Cache</div>
+              <div style="font-size: 12px; color: #64748B;">Permanently erase stored search preferences and cached
+                prediction histories from session memory.</div>
+            </div>
+            <button class="btn-secondary" style="color: #DC2626; border-color: #FCA5A5;"
+              onclick="triggerAccountAction('Clear Cache', 'Are you sure you want to clear your local valuation model cache? This will reset custom preferences.')"
+              type="button">
+              Clear Cache
+            </button>
+          </div>
+
+          <div
+            style="display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #FEE2E2; padding-top: 16px;">
+            <div>
+              <div style="font-weight: 700; color: #991B1B;">Sign Out of Account</div>
+              <div style="font-size: 12px; color: #64748B;">Terminate active session on this device and return to the
+                Sign In page.</div>
+            </div>
+            <button class="btn-primary" style="background-color: #DC2626; border-color: #DC2626; color: #FFFFFF;"
+              onclick="window.HP_AUTH_LOGOUT()" type="button">
+              Log Out
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- BEGIN: AcademicDemoNotice -->
+      <section class="static-demo-banner" data-purpose="static-demo-notice">
+        <div class="demo-icon-circle">
+          <svg fill="none" height="20" stroke="currentColor" viewbox="0 0 24 24" width="20">
+            <path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round"
+              stroke-linejoin="round" stroke-width="2"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="demo-title">Static Demo Notice</div>
+          <div class="demo-desc">
+            All profile credentials, algorithm parameters, notification toggles, and security settings displayed on this
+            page are illustrative frontend prototype data. Real database storage, session authentication, and backend
+            integration will be implemented during the backend integration phase.
+          </div>
+        </div>
+      </section>
+      <!-- END: AcademicDemoNotice -->
+
+    </main>
+    <!-- END: MainContentArea -->
+
+  </div>
+  <!-- END: DashboardLayoutContainer -->
+
+  <!-- Change Password Modal -->
+  <div class="modal-overlay" id="password-modal">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div class="modal-title">Change Account Password</div>
+        <button class="modal-close-btn" id="close-password-modal" type="button">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="settings-form-group">
+          <label class="settings-label">Current Password</label>
+          <input class="settings-input" id="current-pwd" type="password" value="InstitutionalDemo2026!" />
+        </div>
+
+        <div class="settings-form-group">
+          <label class="settings-label">New Password</label>
+          <input class="settings-input" id="new-pwd" placeholder="Enter secure passphrase" type="password" />
+        </div>
+
+        <div class="settings-form-group">
+          <label class="settings-label">Confirm New Password</label>
+          <input class="settings-input" id="confirm-pwd" placeholder="Confirm secure passphrase" type="password" />
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 10px;">
+          <button class="btn-secondary" id="cancel-password-modal" type="button">Cancel</button>
+          <button class="btn-primary" id="submit-password-modal" type="button">Update Password</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Destructive Action Modal -->
+  <div class="modal-overlay" id="action-modal">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div class="modal-title" id="action-modal-title" style="color: #DC2626;">Confirm Action</div>
+        <button class="modal-close-btn" id="cancel-action-modal" type="button">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <p style="font-size: 13.5px; color: #475569; line-height: 1.5;" id="action-modal-desc">
+          Are you sure you want to proceed with this action?
+        </p>
+
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 10px;">
+          <button class="btn-secondary" onclick="document.getElementById('action-modal').classList.remove('open')"
+            type="button">Dismiss</button>
+          <button class="btn-primary" id="confirm-action-modal" style="background-color: #DC2626;"
+            type="button">Proceed</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="demo-toast">
+    <div class="toast-content">
+      <svg fill="none" height="20" stroke="#10B981" viewbox="0 0 24 24" width="20">
+        <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"
+          stroke-width="2"></path>
+      </svg>
+      <div>
+        <div style="font-weight: 700; font-size: 13px;" id="toast-message">Changes saved in demo session.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BEGIN: GlobalFooter -->
+  <footer class="global-footer" data-purpose="site-footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-title">
+            <span>HOUSEPREDICT</span>
+            <span class="brand-pill">2.0</span>
+          </div>
+          <p class="footer-brand-desc">
+            Ahmedabad's leading AI-assisted residential real estate estimation engine and buyer intelligence portal.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Discover</div>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../pages/properties.html">Properties</a></li>
+            <li><a href="../pages/prediction.html">Price Prediction</a></li>
+            <li><a href="../index.html#how-it-works">How It Works</a></li>
+            <li><a href="../index.html#about">About Us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Platform</div>
+          <ul class="footer-links">
+            <li><a href="../pages/properties.html">Properties</a></li>
+            <li><a href="../pages/prediction.html">Price Prediction</a></li>
+            <li><a href="../pages/shortlist.html">Shortlist</a></li>
+            <li><a href="../pages/compare.html">Compare</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Buyer Dashboard</div>
+          <ul class="footer-links">
+            <li><a href="../pages/buyer-dashboard.html">Overview</a></li>
+            <li><a href="../pages/shortlist.html">My Shortlist</a></li>
+            <li><a href="../pages/compare.html">Compare Properties</a></li>
+            <li><a href="../pages/prediction-history.html">Prediction History</a></li>
+            <li><a href="../pages/buyer-viewed.html">Viewed Properties</a></li>
+            <li><a href="../pages/buyer-enquiries.html">My Enquiries</a></li>
+            <li><a href="../pages/buyer-purchases.html">My Purchases</a></li>
+            <li><a href="../pages/buyer-reviews.html">My Reviews</a></li>
+            <li><a class="active-link" href="../pages/buyer-profile.html">Profile &amp; Settings</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Support</div>
+          <ul class="footer-links">
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">FAQs</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 HOUSEPREDICT. All rights reserved. | Ahmedabad Real Estate Analytics · MCA Project Demo</div>
+        <div>Static Frontend Prototype · Pure Vanilla JS</div>
+      </div>
+    </div>
+  </footer>
+  <!-- END: GlobalFooter -->
+
+  <!-- Embedded JavaScript Logic -->
+  <script>
+    function showToast(message) {
+      const toast = document.getElementById('demo-toast');
+      const msgEl = document.getElementById('toast-message');
+      if (!toast || !msgEl) return;
+
+      msgEl.textContent = message;
+      toast.classList.add('show');
+
+      clearTimeout(window._toastTimeout);
+      window._toastTimeout = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3500);
+    }
+
+    function handleToggleChange(checkbox, label) {
+      const state = checkbox.checked ? 'activated' : 'deactivated';
+      showToast(label + ' notifications ' + state + '.');
+    }
+
+    function triggerAccountAction(actionName, description) {
+      const modal = document.getElementById('action-modal');
+      const titleEl = document.getElementById('action-modal-title');
+      const descEl = document.getElementById('action-modal-desc');
+      if (!modal || !titleEl || !descEl) return;
+
+      titleEl.textContent = actionName;
+      descEl.textContent = description;
+      modal.classList.add('open');
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      // Dynamic profile retrieval from database
+      async function populateBuyerProfile() {
+        if (!window.HP_API) return;
+        try {
+          const user = await window.HP_API.getCurrentUser();
+          if (user) {
+            const nameInput = document.getElementById('buyerFullName');
+            const emailInput = document.getElementById('buyerEmail');
+            const phoneInput = document.getElementById('buyerPhone');
+            const addrInput = document.getElementById('buyerAddress');
+            const metaName = document.querySelector('.user-meta-name');
+            const profName = document.querySelector('.profile-name');
+            const avatar = document.querySelector('.user-avatar');
+
+            if (nameInput && user.name) nameInput.value = user.name;
+            if (emailInput && user.email) emailInput.value = user.email;
+            if (phoneInput && user.phone) phoneInput.value = user.phone;
+            if (addrInput && user.address) addrInput.value = user.address;
+
+            if (metaName && user.name) metaName.textContent = user.name;
+            if (profName && user.name) profName.textContent = user.name;
+            if (avatar && user.name) avatar.textContent = user.name.charAt(0).toUpperCase();
+          }
+        } catch (e) {
+          console.warn('Profile fetch note:', e);
+        }
+      }
+      await populateBuyerProfile();
+
+      const saveBtn = document.getElementById('btn-save-settings');
+      if (saveBtn) {
+        saveBtn.addEventListener('click', async () => {
+          const nameInput = document.getElementById('buyerFullName');
+          const phoneInput = document.getElementById('buyerPhone');
+          const addrInput = document.getElementById('buyerAddress');
+          const payload = {};
+          if (nameInput && nameInput.value.trim()) payload.name = nameInput.value.trim();
+          if (phoneInput && phoneInput.value.trim()) payload.phone = phoneInput.value.trim();
+          if (addrInput && addrInput.value.trim()) payload.address = addrInput.value.trim();
+
+          try {
+            if (window.HP_API && typeof window.HP_API.updateProfile === 'function') {
+              const res = await window.HP_API.updateProfile(payload);
+              if (res && res.data) {
+                const u = res.data;
+                const metaName = document.querySelector('.user-meta-name');
+                const profName = document.querySelector('.profile-name');
+                const avatar = document.querySelector('.user-avatar');
+                if (metaName && u.name) metaName.textContent = u.name;
+                if (profName && u.name) profName.textContent = u.name;
+                if (avatar && u.name) avatar.textContent = u.name.charAt(0).toUpperCase();
+              }
+            }
+            showToast('Personal information updated and saved successfully.');
+          } catch (err) {
+            showToast('Save failed: ' + (err.message || 'Database error'));
+          }
+        });
+      }
+
+      const resetBtn = document.getElementById('btn-reset-settings');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          showToast('Form inputs restored to default demo snapshot.');
+        });
+      }
+
+      const openPwdBtn = document.getElementById('btn-open-password');
+      const pwdModal = document.getElementById('password-modal');
+      const closePwdBtn = document.getElementById('close-password-modal');
+      const cancelPwdBtn = document.getElementById('cancel-password-modal');
+      const submitPwdBtn = document.getElementById('submit-password-modal');
+
+      if (openPwdBtn && pwdModal) {
+        openPwdBtn.addEventListener('click', () => {
+          pwdModal.classList.add('open');
+        });
+      }
+
+      const closePwd = () => {
+        if (pwdModal) {
+          pwdModal.classList.remove('open');
+        }
+      };
+
+      if (closePwdBtn) closePwdBtn.addEventListener('click', closePwd);
+      if (cancelPwdBtn) cancelPwdBtn.addEventListener('click', closePwd);
+      if (submitPwdBtn) {
+        submitPwdBtn.addEventListener('click', () => {
+          closePwd();
+          showToast('Demo password update completed. Real authentication will be connected during backend integration.');
+        });
+      }
+
+      const actionModal = document.getElementById('action-modal');
+      const confirmActionBtn = document.getElementById('confirm-action-modal');
+
+      if (confirmActionBtn) {
+        confirmActionBtn.addEventListener('click', () => {
+          if (actionModal) actionModal.classList.remove('open');
+          showToast('Compliance event registered in demo session.');
+        });
+      }
+    });
+  </script>
+  <script src="../assets/js/api.js"></script>
+  <script defer="True" src="../app.js"></script>
+</body>
+
+</html>

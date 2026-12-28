@@ -1,0 +1,55 @@
+{
+  "liveServer.settings.ignoreFiles": [
+    "**/backend/**",
+    "backend/**",
+    "**/*.db",
+    "**/*.db-journal",
+    "**/*.db-wal",
+    "**/*.db-shm",
+    "**/*.sqlite*",
+    "**/*.log",
+    "**/__pycache__/**",
+    "**/.pytest_cache/**",
+    ".pytest_cache/**",
+    "**/assets/images/uploads/**",
+    "assets/images/uploads/**",
+    "**/.git/**",
+    ".git/**",
+    "**/brain/**",
+    ".vscode/**"
+  ],
+  "liveServer.settings.donotShowInfoMsg": true,
+  "python.testing.autoTestDiscoverOnSaveEnabled": false,
+  "json.schemaDownload.enable": false,
+  "python.defaultInterpreterPath": "G:\\Anaconda3\\python.exe",
+  "python.analysis.typeCheckingMode": "off",
+  "python.analysis.extraPaths": [
+    "${workspaceFolder}",
+    "${workspaceFolder}/backend",
+    "backend"
+  ],
+  "python.autoComplete.extraPaths": [
+    "${workspaceFolder}",
+    "${workspaceFolder}/backend",
+    "backend"
+  ],
+  "python.testing.pytestArgs": [
+    "backend/tests"
+  ],
+  "python.testing.pytestEnabled": true,
+  "python.testing.unittestEnabled": false,
+  "pylint.args": [
+    "--rcfile=${workspaceFolder}/.pylintrc"
+  ],
+  "flake8.args": [
+    "--config=${workspaceFolder}/.flake8"
+  ],
+  "python.analysis.diagnosticSeverityOverrides": {
+    "reportMissingImports": "none",
+    "reportMissingModuleSource": "none",
+    "reportGeneralTypeIssues": "none",
+    "reportUndefinedVariable": "none",
+    "reportOptionalMemberAccess": "none",
+    "reportAttributeAccessIssue": "none"
+  }
+}

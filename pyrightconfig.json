@@ -1,0 +1,18 @@
+{
+  "include": [
+    ".",
+    "backend"
+  ],
+  "extraPaths": [
+    ".",
+    "backend",
+    "backend/app"
+  ],
+  "typeCheckingMode": "off",
+  "reportMissingImports": false,
+  "reportMissingModuleSource": false,
+  "reportGeneralTypeIssues": false,
+  "reportUndefinedVariable": false,
+  "reportOptionalMemberAccess": false,
+  "reportAttributeAccessIssue": false
+}

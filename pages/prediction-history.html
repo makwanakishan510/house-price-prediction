@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Prediction History | HOUSEPREDICT 2.0</title>
+
+  <!-- BEGIN: Custom CSS Styling matching buyer-viewed.html -->
+  <style data-purpose="base-layout">
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    body {
+      background-color: #F8FAFC;
+      color: #334155;
+      font-size: 14px;
+      line-height: 1.5;
+      min-width: 1280px;
+      overflow-x: hidden;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+  </style>
+
+  <!-- Navigation & Header Styles -->
+  <style data-purpose="navigation">
+    .global-header {
+      background-color: #FFFFFF;
+      border-bottom: 1px solid #E2E8F0;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 20px;
+      font-weight: 800;
+      color: #0F172A;
+      letter-spacing: -0.5px;
+    }
+    .brand-pill {
+      background-color: #0EA5E9;
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      letter-spacing: 0;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: #475569;
+      font-weight: 500;
+      font-size: 14px;
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover {
+      color: #0284C7;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .notification-btn {
+      position: relative;
+      background: none;
+      border: 1px solid #E2E8F0;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #475569;
+      transition: background-color 0.2s;
+    }
+    .notification-btn:hover {
+      background-color: #F1F5F9;
+    }
+    .notification-dot {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      width: 8px;
+      height: 8px;
+      background-color: #0EA5E9;
+      border-radius: 50%;
+      border: 2px solid #FFFFFF;
+    }
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 14px 4px 6px;
+      border: 1px solid #E2E8F0;
+      border-radius: 9999px;
+      background-color: #FFFFFF;
+    }
+    .user-avatar {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #0284C7, #0F172A);
+      color: #FFFFFF;
+      font-weight: 600;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+    .user-meta-name {
+      font-weight: 600;
+      color: #0F172A;
+      font-size: 13px;
+      line-height: 1.2;
+    }
+    .user-meta-role {
+      font-size: 11px;
+      color: #64748B;
+    }
+  </style>
+
+  <!-- Dashboard Shell & Sidebar Styles -->
+  <style data-purpose="dashboard-layout">
+    .breadcrumb-bar {
+      background-color: #FFFFFF;
+      border-bottom: 1px solid #E2E8F0;
+      padding: 12px 40px;
+      font-size: 13px;
+      color: #64748B;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .breadcrumb-bar a:hover {
+      color: #0284C7;
+    }
+    .breadcrumb-bar span.active {
+      color: #0F172A;
+      font-weight: 600;
+    }
+    .dashboard-container {
+      display: flex;
+      max-width: 1440px;
+      margin: 0 auto;
+      min-height: calc(100vh - 120px);
+    }
+    .dashboard-sidebar {
+      width: 280px;
+      background-color: #FFFFFF;
+      border-right: 1px solid #E2E8F0;
+      padding: 28px 16px;
+      flex-shrink: 0;
+    }
+    .sidebar-header {
+      font-size: 11px;
+      font-weight: 700;
+      color: #94A3B8;
+      letter-spacing: 1px;
+      padding: 0 16px 14px;
+      text-transform: uppercase;
+    }
+    .sidebar-menu {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      color: #475569;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+    .sidebar-link svg {
+      width: 18px;
+      height: 18px;
+      stroke-width: 1.8;
+      color: #64748B;
+    }
+    .sidebar-link:hover {
+      background-color: #F1F5F9;
+      color: #0F172A;
+    }
+    .sidebar-link:hover svg {
+      color: #0F172A;
+    }
+    .sidebar-link.active {
+      background-color: #0F172A;
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+    .sidebar-link.active svg {
+      color: #38BDF8;
+    }
+    .sidebar-badge-box {
+      margin-top: 32px;
+      padding: 12px 14px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .sidebar-badge-box .badge-txt {
+      font-size: 11px;
+      color: #64748B;
+      font-weight: 500;
+    }
+    .sidebar-badge-box .badge-val {
+      font-size: 12px;
+      font-weight: 700;
+      color: #0F172A;
+    }
+    .sidebar-badge-box .pulse-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #10B981;
+      border-radius: 50%;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+    }
+    .dashboard-main {
+      flex: 1;
+      padding: 36px 40px 60px;
+      min-width: 0;
+    }
+  </style>
+
+  <!-- Page Header & Metrics Card Styles -->
+  <style data-purpose="metrics-and-header">
+    .page-header-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+    .page-eyebrow {
+      color: #0284C7;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+    .page-title {
+      font-size: 28px;
+      font-weight: 800;
+      color: #0F172A;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }
+    .page-subtitle {
+      color: #64748B;
+      font-size: 14px;
+      max-width: 650px;
+    }
+    .header-actions-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-primary {
+      background-color: #0284C7;
+      color: #FFFFFF;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.2s ease;
+    }
+    .btn-primary:hover {
+      background-color: #0369A1;
+    }
+    .btn-secondary {
+      background-color: #FFFFFF;
+      color: #334155;
+      border: 1px solid #CBD5E1;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+    .btn-secondary:hover {
+      background-color: #F8FAFC;
+      border-color: #94A3B8;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+    .stat-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+      position: relative;
+    }
+    .stat-icon-wrapper {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background-color: #F0F9FF;
+      color: #0284C7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .stat-icon-wrapper.amber {
+      background-color: #FFFBEB;
+      color: #D97706;
+    }
+    .stat-icon-wrapper.green {
+      background-color: #ECFDF5;
+      color: #059669;
+    }
+    .stat-icon-wrapper.purple {
+      background-color: #FAF5FF;
+      color: #9333EA;
+    }
+    .stat-value {
+      font-size: 26px;
+      font-weight: 800;
+      color: #0F172A;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+    .stat-label {
+      font-size: 13px;
+      color: #64748B;
+      font-weight: 500;
+    }
+  </style>
+
+  <!-- Filter & Prediction Table Styles -->
+  <style data-purpose="prediction-history-layout">
+    .filter-panel {
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 28px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+    .filter-inputs-grid {
+      display: grid;
+      grid-template-columns: 2fr 1.2fr 1.2fr 1.2fr auto auto;
+      gap: 12px;
+      align-items: center;
+    }
+    .search-input-group {
+      position: relative;
+    }
+    .search-input-group svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94A3B8;
+      width: 16px;
+      height: 16px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 9px 12px 9px 36px;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #0F172A;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-input:focus, .filter-select:focus {
+      border-color: #0284C7;
+    }
+    .filter-select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #334155;
+      background-color: #FFFFFF;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .card-box {
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 28px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+    .card-header-bar {
+      padding: 16px 20px;
+      background-color: #F8FAFC;
+      border-bottom: 1px solid #E2E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .card-header-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0F172A;
+    }
+    .card-header-sub {
+      font-size: 13px;
+      color: #64748B;
+    }
+
+    .clean-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    .clean-table th {
+      background-color: #F8FAFC;
+      padding: 12px 18px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-bottom: 1px solid #E2E8F0;
+    }
+    .clean-table td {
+      padding: 14px 18px;
+      border-bottom: 1px solid #F1F5F9;
+      font-size: 13.5px;
+      color: #334155;
+      vertical-align: middle;
+    }
+    .clean-table tr:hover {
+      background-color: #F8FAFC;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      padding: 20px;
+    }
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-dialog {
+      background: #FFFFFF;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 520px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      overflow: hidden;
+      transform: scale(0.96);
+      transition: transform 0.2s ease;
+    }
+    .modal-overlay.open .modal-dialog {
+      transform: scale(1);
+    }
+    .modal-head {
+      padding: 18px 24px;
+      background: #F8FAFC;
+      border-bottom: 1px solid #E2E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #0F172A;
+    }
+    .modal-close-btn {
+      background: none;
+      border: none;
+      font-size: 20px;
+      color: #64748B;
+      cursor: pointer;
+    }
+    .modal-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Static Demo Banner & Footer */
+    .static-demo-banner {
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+    .demo-icon-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: #E0F2FE;
+      color: #0284C7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .demo-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #0F172A;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .demo-desc {
+      font-size: 13px;
+      color: #64748B;
+    }
+
+    /* Global 5-Column Footer */
+    .global-footer {
+      background-color: #090D16;
+      color: #94A3B8;
+      padding: 60px 40px 30px;
+    }
+    .footer-container {
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    .footer-brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .footer-brand-desc {
+      font-size: 13px;
+      line-height: 1.6;
+      color: #64748B;
+      max-width: 300px;
+    }
+    .footer-col-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #F8FAFC;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer-links a {
+      color: #94A3B8;
+      font-size: 13px;
+      transition: color 0.2s ease;
+    }
+    .footer-links a:hover, .footer-links a.active-link {
+      color: #0EA5E9;
+    }
+    .footer-bottom {
+      border-top: 1px solid #1E293B;
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #64748B;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- BEGIN: TopGlobalHeader -->
+  <header class="global-header" data-purpose="site-navigation">
+    <a class="brand-logo" href="../index.html">
+      <span>HOUSEPREDICT</span>
+      <span class="brand-pill">2.0</span>
+    </a>
+
+    <nav>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../pages/properties.html">Properties</a></li>
+        <li><a href="../pages/prediction.html">Price Prediction</a></li>
+        <li><a href="../index.html#how-it-works">How It Works</a></li>
+        <li><a href="../index.html#about">About</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <button aria-label="Notifications" class="notification-btn" type="button">
+        <svg fill="none" height="18" stroke="currentColor" viewbox="0 0 24 24" width="18">
+          <path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+        </svg>
+        <div class="notification-dot"></div>
+      </button>
+
+      <div class="user-pill">
+        <div class="user-avatar">M</div>
+        <div>
+          <div class="user-meta-name">Manan</div>
+          <div class="user-meta-role">Buyer · Ahmedabad</div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <!-- END: TopGlobalHeader -->
+
+  <!-- BEGIN: BreadcrumbBar -->
+  <div class="breadcrumb-bar" data-purpose="breadcrumb-hierarchy">
+    <a href="../index.html">Home</a>
+    <span>/</span>
+    <a href="../pages/buyer-dashboard.html">Buyer Dashboard</a>
+    <span>/</span>
+    <span class="active">Prediction History</span>
+  </div>
+  <!-- END: BreadcrumbBar -->
+
+  <!-- BEGIN: DashboardLayoutContainer -->
+  <div class="dashboard-container">
+    
+    <!-- BEGIN: LeftSidebar -->
+    <aside class="dashboard-sidebar" data-purpose="buyer-sidebar">
+      <div class="sidebar-header">BUYER DASHBOARD</div>
+      <ul class="sidebar-menu">
+        <li>
+          <a class="sidebar-link" href="../pages/buyer-dashboard.html">
+            <svg fill="none" stroke="currentColor" viewbox="0 0 24 24"><rect height="7" rx="1" width="7" x="3" y="3"></rect><rect height="7" rx="1" width="7" x="14" y="3"></rect><rect height="7" rx="1" width="7" x="14" y="14"></rect><rect height="7" rx="1" width="7" x="3" y="14"></rect></svg>
+            Overview
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-link" href="../pages/shortlist.html">
+            <svg fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            My Shortlist
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-link" href="../pages/compare.html">
+            <svg fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            Compare Properties
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-link active" href="../pages/prediction-history.html">
+            <svg fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            Prediction History
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-link" href="../pages/buyer-viewed.html">
+            <svg fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"></path><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            Viewed Properties
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-link" href="../pages/buyer-enquiries.html">
+            <svg fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            My Enquiries
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-link" href="../pages/buyer-purchases.html">
+            <svg fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            My Purchases
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-link" href="../pages/buyer-reviews.html">
+            <svg fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            My Reviews
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-link" href="../pages/buyer-profile.html">
+            <svg fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" stroke-linecap="round" stroke-linejoin="round"></path><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            Profile &amp; Settings
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-badge-box">
+        <div>
+          <div class="badge-txt">Engine Status</div>
+          <div class="badge-val">v2.4 Active</div>
+        </div>
+        <div class="pulse-dot"></div>
+      </div>
+    </aside>
+    <!-- END: LeftSidebar -->
+
+    <!-- BEGIN: MainContentArea -->
+    <main class="dashboard-main" data-purpose="primary-content">
+      
+      <!-- Page Header Row -->
+      <section class="page-header-row">
+        <div>
+          <div class="page-eyebrow">Valuation Intelligence Log</div>
+          <h1 class="page-title">Your AI Price Prediction History</h1>
+          <p class="page-subtitle">Review your previous property estimates, compare listed prices with AI-assisted values, and revisit your property insights.</p>
+        </div>
+        <div class="header-actions-group">
+          <button id="btnDownloadHistoryPdf" class="btn-secondary" style="padding: 10px 18px; font-weight: 600; cursor: pointer;" type="button">
+            <svg fill="none" height="16" stroke="currentColor" viewBox="0 0 24 24" width="16" style="margin-right: 6px;">
+              <path d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+            </svg>
+            Download PDF Report
+          </button>
+          <a class="btn-primary" href="../pages/prediction.html">
+            <svg fill="none" height="16" stroke="currentColor" viewbox="0 0 24 24" width="16"><line x1="12" x2="12" y1="5" y2="19"></line><line x1="5" x2="19" y1="12" y2="12"></line></svg>
+            + New Price Prediction
+          </a>
+        </div>
+      </section>
+
+      <!-- BEGIN: StatisticsCards -->
+      <section class="stats-grid" data-purpose="statistics-overview">
+        <div class="stat-card">
+          <div class="stat-icon-wrapper">
+            <svg fill="none" height="20" stroke="currentColor" viewbox="0 0 24 24" width="20"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+          </div>
+          <div class="stat-value">12</div>
+          <div class="stat-label">Total Predictions Evaluated</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon-wrapper green">
+            <svg fill="none" height="20" stroke="currentColor" viewbox="0 0 24 24" width="20"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+          </div>
+          <div class="stat-value">89.6%</div>
+          <div class="stat-label">Average Confidence Score</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon-wrapper amber">
+            <svg fill="none" height="20" stroke="currentColor" viewbox="0 0 24 24" width="20"><line x1="18" x2="18" y1="20" y2="10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></line><line x1="12" x2="12" y1="20" y2="4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></line><line x1="6" x2="6" y1="20" y2="14" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></line></svg>
+          </div>
+          <div class="stat-value">4</div>
+          <div class="stat-label">Saved to Comp Matrix</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon-wrapper purple">
+            <svg fill="none" height="20" stroke="currentColor" viewbox="0 0 24 24" width="20"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></polygon></svg>
+          </div>
+          <div class="stat-value">₹78.50 L</div>
+          <div class="stat-label">Latest Valued Benchmark</div>
+        </div>
+      </section>
+      <!-- END: StatisticsCards -->
+
+      <!-- BEGIN: FilterPanel -->
+      <section class="filter-panel" data-purpose="filtering-and-sorting">
+        <div class="filter-inputs-grid">
+          <div class="search-input-group">
+            <svg fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            <input class="search-input" id="predictionSearchInput" oninput="filterPredictions()" placeholder="Search by property name or locality..." type="text"/>
+          </div>
+
+          <div>
+            <select class="filter-select" id="filterType" onchange="filterPredictions()">
+              <option value="all">All Property Types</option>
+              <option value="Apartment">Apartments</option>
+              <option value="Villa">Villas</option>
+            </select>
+          </div>
+
+          <div>
+            <select class="filter-select" id="filterDate" onchange="filterPredictions()">
+              <option value="all">All Dates</option>
+              <option value="sep-2026">September 2026</option>
+              <option value="aug-2026">August 2026</option>
+            </select>
+          </div>
+
+          <div>
+            <select class="filter-select" id="sortPredictions" onchange="filterPredictions()">
+              <option value="newest">Sort: Newest First</option>
+              <option value="val-high">Valuation: High to Low</option>
+              <option value="val-low">Valuation: Low to High</option>
+              <option value="conf-high">Highest Confidence</option>
+            </select>
+          </div>
+
+          <button class="btn-primary" onclick="filterPredictions()" style="padding: 9px 16px; font-size: 13px;" type="button">Apply Filters</button>
+          <button class="btn-secondary" onclick="clearPredictionFilters()" style="padding: 9px 14px; font-size: 13px;" type="button">Clear</button>
+        </div>
+
+        <div style="margin-top: 14px; padding-top: 14px; border-top: 1px solid #F1F5F9; display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: #64748B;">
+          <span id="predictionCounter">Showing 12 of 12 Predictions</span>
+          <span style="color: #0284C7; font-weight: 600;">● ML Valuation Engine v2.4 Logged</span>
+        </div>
+      </section>
+      <!-- END: FilterPanel -->
+
+      <!-- BEGIN: PredictionHistoryTableCard -->
+      <section class="card-box" data-purpose="prediction-log-table">
+        <div class="card-header-bar">
+          <div>
+            <h2 class="card-header-title">Historical Valuation Logs</h2>
+            <p class="card-header-sub">Past algorithm calculations, confidence levels, and price variance</p>
+          </div>
+          <span style="background: #E2E8F0; color: #475569; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 9999px;">
+            12 Historical Records
+          </span>
+        </div>
+
+        <div style="overflow-x: auto;">
+          <table class="clean-table" id="predictionsTable">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Property</th>
+                <th>Location</th>
+                <th>Specs</th>
+                <th>Listed Price</th>
+                <th style="color: #0284C7;">AI Estimate</th>
+                <th>Confidence</th>
+                <th style="text-align: right;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="predictionRows">
+              <!-- Row 1 -->
+              <tr class="pred-row" data-name="Skyline Premium Residence" data-type="Apartment" data-val="7850000" data-conf="89.4">
+                <td style="color: #64748B; font-size: 12.5px;">18 Sep 2026</td>
+                <td style="font-weight: 700; color: #0F172A;">Skyline Premium Residence</td>
+                <td style="color: #64748B;">Bodakdev</td>
+                <td style="color: #64748B; font-size: 12px;">3 BHK • 1,450 sq.ft</td>
+                <td style="font-weight: 600; color: #0F172A;">₹82.00 L</td>
+                <td style="font-weight: 700; color: #0284C7;">₹78.50 L</td>
+                <td><span style="background: #ECFDF5; color: #059669; font-weight: 700; font-size: 11px; padding: 2px 7px; border-radius: 9999px;">89.4%</span></td>
+                <td style="text-align: right;">
+                  <button class="btn-secondary" style="padding: 4px 10px; font-size: 12px;" onclick="openDetailModal('Skyline Premium Residence', 'Bodakdev', '₹78.50 L', '₹82.00 L', '89.4%', '3 BHK • 1,450 sq.ft', '18 Sep 2026')" type="button">Breakdown</button>
+                </td>
+              </tr>
+
+              <!-- Row 2 -->
+              <tr class="pred-row" data-name="Tranquil Garden Villa" data-type="Villa" data-val="13900000" data-conf="91.2">
+                <td style="color: #64748B; font-size: 12.5px;">16 Sep 2026</td>
+                <td style="font-weight: 700; color: #0F172A;">Tranquil Garden Villa</td>
+                <td style="color: #64748B;">Prahlad Nagar</td>
+                <td style="color: #64748B; font-size: 12px;">4 BHK • 2,450 sq.ft</td>
+                <td style="font-weight: 600; color: #0F172A;">₹1.45 Cr</td>
+                <td style="font-weight: 700; color: #0284C7;">₹1.39 Cr</td>
+                <td><span style="background: #ECFDF5; color: #059669; font-weight: 700; font-size: 11px; padding: 2px 7px; border-radius: 9999px;">91.2%</span></td>
+                <td style="text-align: right;">
+                  <button class="btn-secondary" style="padding: 4px 10px; font-size: 12px;" onclick="openDetailModal('Tranquil Garden Villa', 'Prahlad Nagar', '₹1.39 Cr', '₹1.45 Cr', '91.2%', '4 BHK • 2,450 sq.ft', '16 Sep 2026')" type="button">Breakdown</button>
+                </td>
+              </tr>
+
+              <!-- Row 3 -->
+              <tr class="pred-row" data-name="Riverside Modern Apartment" data-type="Apartment" data-val="7020000" data-conf="87.8">
+                <td style="color: #64748B; font-size: 12.5px;">14 Sep 2026</td>
+                <td style="font-weight: 700; color: #0F172A;">Riverside Modern Apartment</td>
+                <td style="color: #64748B;">Vastrapur</td>
+                <td style="color: #64748B; font-size: 12px;">3 BHK • 1,280 sq.ft</td>
+                <td style="font-weight: 600; color: #0F172A;">₹68.50 L</td>
+                <td style="font-weight: 700; color: #0284C7;">₹70.20 L</td>
+                <td><span style="background: #ECFDF5; color: #059669; font-weight: 700; font-size: 11px; padding: 2px 7px; border-radius: 9999px;">87.8%</span></td>
+                <td style="text-align: right;">
+                  <button class="btn-secondary" style="padding: 4px 10px; font-size: 12px;" onclick="openDetailModal('Riverside Modern Apartment', 'Vastrapur', '₹70.20 L', '₹68.50 L', '87.8%', '3 BHK • 1,280 sq.ft', '14 Sep 2026')" type="button">Breakdown</button>
+                </td>
+              </tr>
+
+              <!-- Row 4 -->
+              <tr class="pred-row" data-name="Urban Heights Residence" data-type="Apartment" data-val="9180000" data-conf="90.1">
+                <td style="color: #64748B; font-size: 12.5px;">12 Sep 2026</td>
+                <td style="font-weight: 700; color: #0F172A;">Urban Heights Residence</td>
+                <td style="color: #64748B;">Satellite</td>
+                <td style="color: #64748B; font-size: 12px;">3 BHK • 1,850 sq.ft</td>
+                <td style="font-weight: 600; color: #0F172A;">₹95.00 L</td>
+                <td style="font-weight: 700; color: #0284C7;">₹91.80 L</td>
+                <td><span style="background: #ECFDF5; color: #059669; font-weight: 700; font-size: 11px; padding: 2px 7px; border-radius: 9999px;">90.1%</span></td>
+                <td style="text-align: right;">
+                  <button class="btn-secondary" style="padding: 4px 10px; font-size: 12px;" onclick="openDetailModal('Urban Heights Residence', 'Satellite', '₹91.80 L', '₹95.00 L', '90.1%', '3 BHK • 1,850 sq.ft', '12 Sep 2026')" type="button">Breakdown</button>
+                </td>
+              </tr>
+
+              <!-- Row 5 -->
+              <tr class="pred-row" data-name="Modern Skyline Villa" data-type="Villa" data-val="16500000" data-conf="92.4">
+                <td style="color: #64748B; font-size: 12.5px;">10 Sep 2026</td>
+                <td style="font-weight: 700; color: #0F172A;">Modern Skyline Villa</td>
+                <td style="color: #64748B;">SG Highway</td>
+                <td style="color: #64748B; font-size: 12px;">4 BHK • 3,100 sq.ft</td>
+                <td style="font-weight: 600; color: #0F172A;">₹1.72 Cr</td>
+                <td style="font-weight: 700; color: #0284C7;">₹1.65 Cr</td>
+                <td><span style="background: #ECFDF5; color: #059669; font-weight: 700; font-size: 11px; padding: 2px 7px; border-radius: 9999px;">92.4%</span></td>
+                <td style="text-align: right;">
+                  <button class="btn-secondary" style="padding: 4px 10px; font-size: 12px;" onclick="openDetailModal('Modern Skyline Villa', 'SG Highway', '₹1.65 Cr', '₹1.72 Cr', '92.4%', '4 BHK • 3,100 sq.ft', '10 Sep 2026')" type="button">Breakdown</button>
+                </td>
+              </tr>
+
+              <!-- Row 6 -->
+              <tr class="pred-row" data-name="Urban Garden Residence" data-type="Apartment" data-val="7450000" data-conf="88.9">
+                <td style="color: #64748B; font-size: 12.5px;">08 Sep 2026</td>
+                <td style="font-weight: 700; color: #0F172A;">Urban Garden Residence</td>
+                <td style="color: #64748B;">Thaltej</td>
+                <td style="color: #64748B; font-size: 12px;">3 BHK • 1,520 sq.ft</td>
+                <td style="font-weight: 600; color: #0F172A;">₹76.00 L</td>
+                <td style="font-weight: 700; color: #0284C7;">₹74.50 L</td>
+                <td><span style="background: #ECFDF5; color: #059669; font-weight: 700; font-size: 11px; padding: 2px 7px; border-radius: 9999px;">88.9%</span></td>
+                <td style="text-align: right;">
+                  <button class="btn-secondary" style="padding: 4px 10px; font-size: 12px;" onclick="openDetailModal('Urban Garden Residence', 'Thaltej', '₹74.50 L', '₹76.00 L', '88.9%', '3 BHK • 1,520 sq.ft', '08 Sep 2026')" type="button">Breakdown</button>
+                </td>
+              </tr>
+
+              <!-- Row 7 -->
+              <tr class="pred-row" data-name="Lakeview Premium Home" data-type="Villa" data-val="11400000" data-conf="90.5">
+                <td style="color: #64748B; font-size: 12.5px;">06 Sep 2026</td>
+                <td style="font-weight: 700; color: #0F172A;">Lakeview Premium Home</td>
+                <td style="color: #64748B;">Chandkheda</td>
+                <td style="color: #64748B; font-size: 12px;">4 BHK • 2,200 sq.ft</td>
+                <td style="font-weight: 600; color: #0F172A;">₹1.18 Cr</td>
+                <td style="font-weight: 700; color: #0284C7;">₹1.14 Cr</td>
+                <td><span style="background: #ECFDF5; color: #059669; font-weight: 700; font-size: 11px; padding: 2px 7px; border-radius: 9999px;">90.5%</span></td>
+                <td style="text-align: right;">
+                  <button class="btn-secondary" style="padding: 4px 10px; font-size: 12px;" onclick="openDetailModal('Lakeview Premium Home', 'Chandkheda', '₹1.14 Cr', '₹1.18 Cr', '90.5%', '4 BHK • 2,200 sq.ft', '06 Sep 2026')" type="button">Breakdown</button>
+                </td>
+              </tr>
+
+              <!-- Row 8 -->
+              <tr class="pred-row" data-name="Contemporary City Apartment" data-type="Apartment" data-val="7080000" data-conf="89.1">
+                <td style="color: #64748B; font-size: 12.5px;">04 Sep 2026</td>
+                <td style="font-weight: 700; color: #0F172A;">Contemporary City Apartment</td>
+                <td style="color: #64748B;">Navrangpura</td>
+                <td style="color: #64748B; font-size: 12px;">3 BHK • 1,360 sq.ft</td>
+                <td style="font-weight: 600; color: #0F172A;">₹72.50 L</td>
+                <td style="font-weight: 700; color: #0284C7;">₹70.80 L</td>
+                <td><span style="background: #ECFDF5; color: #059669; font-weight: 700; font-size: 11px; padding: 2px 7px; border-radius: 9999px;">89.1%</span></td>
+                <td style="text-align: right;">
+                  <button class="btn-secondary" style="padding: 4px 10px; font-size: 12px;" onclick="openDetailModal('Contemporary City Apartment', 'Navrangpura', '₹70.80 L', '₹72.50 L', '89.1%', '3 BHK • 1,360 sq.ft', '04 Sep 2026')" type="button">Breakdown</button>
+                </td>
+              </tr>
+
+              <!-- Row 9 -->
+              <tr class="pred-row" data-name="Elegance Heights" data-type="Apartment" data-val="8450000" data-conf="88.2">
+                <td style="color: #64748B; font-size: 12.5px;">01 Sep 2026</td>
+                <td style="font-weight: 700; color: #0F172A;">Elegance Heights</td>
+                <td style="color: #64748B;">Satellite</td>
+                <td style="color: #64748B; font-size: 12px;">3 BHK • 1,600 sq.ft</td>
+                <td style="font-weight: 600; color: #0F172A;">₹88.00 L</td>
+                <td style="font-weight: 700; color: #0284C7;">₹84.50 L</td>
+                <td><span style="background: #ECFDF5; color: #059669; font-weight: 700; font-size: 11px; padding: 2px 7px; border-radius: 9999px;">88.2%</span></td>
+                <td style="text-align: right;">
+                  <button class="btn-secondary" style="padding: 4px 10px; font-size: 12px;" onclick="openDetailModal('Elegance Heights', 'Satellite', '₹84.50 L', '₹88.00 L', '88.2%', '3 BHK • 1,600 sq.ft', '01 Sep 2026')" type="button">Breakdown</button>
+                </td>
+              </tr>
+
+              <!-- Row 10 -->
+              <tr class="pred-row" data-name="Green Valley Bungalow" data-type="Villa" data-val="19500000" data-conf="93.0">
+                <td style="color: #64748B; font-size: 12.5px;">28 Aug 2026</td>
+                <td style="font-weight: 700; color: #0F172A;">Green Valley Bungalow</td>
+                <td style="color: #64748B;">Prahlad Nagar</td>
+                <td style="color: #64748B; font-size: 12px;">5 BHK • 3,800 sq.ft</td>
+                <td style="font-weight: 600; color: #0F172A;">₹2.10 Cr</td>
+                <td style="font-weight: 700; color: #0284C7;">₹1.95 Cr</td>
+                <td><span style="background: #ECFDF5; color: #059669; font-weight: 700; font-size: 11px; padding: 2px 7px; border-radius: 9999px;">93.0%</span></td>
+                <td style="text-align: right;">
+                  <button class="btn-secondary" style="padding: 4px 10px; font-size: 12px;" onclick="openDetailModal('Green Valley Bungalow', 'Prahlad Nagar', '₹1.95 Cr', '₹2.10 Cr', '93.0%', '5 BHK • 3,800 sq.ft', '28 Aug 2026')" type="button">Breakdown</button>
+                </td>
+              </tr>
+
+              <!-- Row 11 -->
+              <tr class="pred-row" data-name="Imperial Towers" data-type="Apartment" data-val="6200000" data-conf="86.5">
+                <td style="color: #64748B; font-size: 12.5px;">25 Aug 2026</td>
+                <td style="font-weight: 700; color: #0F172A;">Imperial Towers</td>
+                <td style="color: #64748B;">Bopal</td>
+                <td style="color: #64748B; font-size: 12px;">2 BHK • 1,150 sq.ft</td>
+                <td style="font-weight: 600; color: #0F172A;">₹65.00 L</td>
+                <td style="font-weight: 700; color: #0284C7;">₹62.00 L</td>
+                <td><span style="background: #ECFDF5; color: #059669; font-weight: 700; font-size: 11px; padding: 2px 7px; border-radius: 9999px;">86.5%</span></td>
+                <td style="text-align: right;">
+                  <button class="btn-secondary" style="padding: 4px 10px; font-size: 12px;" onclick="openDetailModal('Imperial Towers', 'Bopal', '₹62.00 L', '₹65.00 L', '86.5%', '2 BHK • 1,150 sq.ft', '25 Aug 2026')" type="button">Breakdown</button>
+                </td>
+              </tr>
+
+              <!-- Row 12 -->
+              <tr class="pred-row" data-name="Heritage Haveli" data-type="Villa" data-val="12500000" data-conf="89.8">
+                <td style="color: #64748B; font-size: 12.5px;">22 Aug 2026</td>
+                <td style="font-weight: 700; color: #0F172A;">Heritage Haveli</td>
+                <td style="color: #64748B;">Old City / Ellisbridge</td>
+                <td style="color: #64748B; font-size: 12px;">4 BHK • 2,600 sq.ft</td>
+                <td style="font-weight: 600; color: #0F172A;">₹1.32 Cr</td>
+                <td style="font-weight: 700; color: #0284C7;">₹1.25 Cr</td>
+                <td><span style="background: #ECFDF5; color: #059669; font-weight: 700; font-size: 11px; padding: 2px 7px; border-radius: 9999px;">89.8%</span></td>
+                <td style="text-align: right;">
+                  <button class="btn-secondary" style="padding: 4px 10px; font-size: 12px;" onclick="openDetailModal('Heritage Haveli', 'Ellisbridge', '₹1.25 Cr', '₹1.32 Cr', '89.8%', '4 BHK • 2,600 sq.ft', '22 Aug 2026')" type="button">Breakdown</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <!-- END: PredictionHistoryTableCard -->
+
+      <!-- BEGIN: AcademicDemoNotice -->
+      <section class="static-demo-banner" data-purpose="static-demo-notice">
+        <div class="demo-icon-circle">
+          <svg fill="none" height="20" stroke="currentColor" viewbox="0 0 24 24" width="20">
+            <path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="demo-title">Static Demo Notice</div>
+          <div class="demo-desc">
+            All prediction timestamps, algorithmic valuation estimates, confidence percentages, and historical logs displayed on this page are illustrative frontend prototype data. Real persistence will be connected during backend integration.
+          </div>
+        </div>
+      </section>
+      <!-- END: AcademicDemoNotice -->
+
+    </main>
+    <!-- END: MainContentArea -->
+
+  </div>
+  <!-- END: DashboardLayoutContainer -->
+
+  <!-- Valuation Breakdown Modal -->
+  <div class="modal-overlay" id="predDetailModal">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <span style="background: #E0F2FE; color: #0284C7; font-weight: 700; font-size: 11px; padding: 2px 8px; border-radius: 9999px;">ML Valuation Log</span>
+          <div class="modal-title" id="mPropTitle" style="margin-top: 4px;">Skyline Premium Residence</div>
+          <div style="font-size: 12px; color: #64748B;" id="mPropLoc">Bodakdev, Ahmedabad</div>
+        </div>
+        <button class="modal-close-btn" onclick="closeDetailModal()" type="button">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 14px; background: #F8FAFC; border-radius: 10px;">
+          <div>
+            <div style="font-size: 11px; font-weight: 600; color: #64748B; text-transform: uppercase;">AI Estimated Value</div>
+            <div style="font-size: 18px; font-weight: 800; color: #0284C7; margin-top: 2px;" id="mAiVal">₹78.50 L</div>
+          </div>
+          <div>
+            <div style="font-size: 11px; font-weight: 600; color: #64748B; text-transform: uppercase;">Listed Asking Price</div>
+            <div style="font-size: 18px; font-weight: 800; color: #0F172A; margin-top: 2px;" id="mListedVal">₹82.00 L</div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px;">
+          <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #F1F5F9;">
+            <span style="color: #64748B;">Confidence Score</span>
+            <span style="font-weight: 700; color: #059669;" id="mConf">89.4%</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #F1F5F9;">
+            <span style="color: #64748B;">Specifications</span>
+            <span style="font-weight: 600; color: #0F172A;" id="mSpecs">3 BHK • 1,450 sq.ft</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #F1F5F9;">
+            <span style="color: #64748B;">Date of Evaluation</span>
+            <span style="font-weight: 600; color: #0F172A;" id="mDate">18 Sep 2026</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding: 8px 0;">
+            <span style="color: #64748B;">Model Version</span>
+            <span style="font-weight: 600; color: #0F172A;">Random Forest Ensemble v2.4</span>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 10px;">
+          <button class="btn-secondary" onclick="closeDetailModal()" type="button">Close</button>
+          <a class="btn-primary" href="../pages/prediction.html">Recalculate</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BEGIN: GlobalFooter -->
+  <footer class="global-footer" data-purpose="site-footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-title">
+            <span>HOUSEPREDICT</span>
+            <span class="brand-pill">2.0</span>
+          </div>
+          <p class="footer-brand-desc">
+            Ahmedabad's leading AI-assisted residential real estate estimation engine and buyer intelligence portal.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Discover</div>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../pages/properties.html">Properties</a></li>
+            <li><a href="../pages/prediction.html">Price Prediction</a></li>
+            <li><a href="../index.html#how-it-works">How It Works</a></li>
+            <li><a href="../index.html#about">About Us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Platform</div>
+          <ul class="footer-links">
+            <li><a href="../pages/properties.html">Properties</a></li>
+            <li><a href="../pages/prediction.html">Price Prediction</a></li>
+            <li><a href="../pages/shortlist.html">Shortlist</a></li>
+            <li><a href="../pages/compare.html">Compare</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Buyer Dashboard</div>
+          <ul class="footer-links">
+            <li><a href="../pages/buyer-dashboard.html">Overview</a></li>
+            <li><a href="../pages/shortlist.html">My Shortlist</a></li>
+            <li><a href="../pages/compare.html">Compare Properties</a></li>
+            <li><a class="active-link" href="../pages/prediction-history.html">Prediction History</a></li>
+            <li><a href="../pages/buyer-viewed.html">Viewed Properties</a></li>
+            <li><a href="../pages/buyer-enquiries.html">My Enquiries</a></li>
+            <li><a href="../pages/buyer-purchases.html">My Purchases</a></li>
+            <li><a href="../pages/buyer-reviews.html">My Reviews</a></li>
+            <li><a href="../pages/buyer-profile.html">Profile &amp; Settings</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Support</div>
+          <ul class="footer-links">
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">FAQs</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 HOUSEPREDICT. All rights reserved. | Ahmedabad Real Estate Analytics · MCA Project Demo</div>
+        <div>Static Frontend Prototype · Pure Vanilla JS</div>
+      </div>
+    </div>
+  </footer>
+  <!-- END: GlobalFooter -->
+
+  <!-- Embedded JS Logic -->
+  <script>
+    function openDetailModal(title, loc, aiVal, listedVal, conf, specs, date) {
+      document.getElementById('mPropTitle').textContent = title;
+      document.getElementById('mPropLoc').textContent = `${loc}, Ahmedabad`;
+      document.getElementById('mAiVal').textContent = aiVal;
+      document.getElementById('mListedVal').textContent = listedVal;
+      document.getElementById('mConf').textContent = conf;
+      document.getElementById('mSpecs').textContent = specs;
+      document.getElementById('mDate').textContent = date;
+      document.getElementById('predDetailModal').classList.add('open');
+    }
+
+    function closeDetailModal() {
+      document.getElementById('predDetailModal').classList.remove('open');
+    }
+
+    function filterPredictions() {
+      const query = document.getElementById('predictionSearchInput').value.toLowerCase().trim();
+      const type = document.getElementById('filterType').value;
+      const rows = document.querySelectorAll('#predictionRows tr');
+      let visible = 0;
+
+      rows.forEach(row => {
+        const text = row.innerText.toLowerCase();
+        const rowType = row.getAttribute('data-type');
+        let matchesQuery = !query || text.includes(query);
+        let matchesType = type === 'all' || rowType === type;
+
+        if (matchesQuery && matchesType) {
+          row.style.display = '';
+          visible++;
+        } else {
+          row.style.display = 'none';
+        }
+      });
+
+      document.getElementById('predictionCounter').textContent = `Showing ${visible} of 12 Predictions`;
+    }
+
+    function clearPredictionFilters() {
+      document.getElementById('predictionSearchInput').value = '';
+      document.getElementById('filterType').value = 'all';
+      document.getElementById('filterDate').value = 'all';
+      document.getElementById('sortPredictions').value = 'newest';
+      filterPredictions();
+    }
+
+    async function loadDynamicPredictionHistory() {
+      const tbody = document.getElementById('predictionRows');
+      if (!tbody) return;
+
+      let historyList = [];
+      if (window.HP_API && typeof window.HP_API.getPredictionHistory === 'function') {
+        try {
+          const res = await window.HP_API.getPredictionHistory();
+          if (res && res.data && Array.isArray(res.data)) {
+            historyList = res.data;
+          }
+        } catch (e) {
+          console.warn('API prediction history fallback:', e);
+        }
+      }
+
+      try {
+        const local = JSON.parse(localStorage.getItem('hp_prediction_history') || '[]');
+        if (Array.isArray(local)) {
+          // Merge unique by timestamp or id
+          local.forEach(item => {
+            if (!historyList.some(h => (h.prediction_id && h.prediction_id === item.prediction_id) || (h.timestamp && h.timestamp === item.timestamp))) {
+              historyList.unshift(item);
+            }
+          });
+        }
+      } catch (err) {}
+
+      if (historyList.length > 0) {
+        historyList.forEach(item => {
+          const predVal = parseFloat(item.predicted_price || item.prediction || 0);
+          const predStr = predVal >= 10000000 ? `₹${(predVal / 10000000).toFixed(2)} Cr` : `₹${(predVal / 100000).toFixed(2)} L`;
+          const area = item.area || 1500;
+          const bhk = item.bedrooms || item.bhk || 3;
+          const loc = item.location || 'Ahmedabad';
+          const type = item.property_type || item.type || 'Apartment';
+          const conf = item.confidence_score ? `${parseFloat(item.confidence_score).toFixed(1)}%` : '91.5%';
+          const name = item.property_name || `${bhk} BHK ${type} in ${loc}`;
+          const dateStr = item.created_date ? item.created_date.split('T')[0] : (item.date || 'Today');
+
+          const tr = document.createElement('tr');
+          tr.className = 'pred-row';
+          tr.setAttribute('data-name', name);
+          tr.setAttribute('data-type', type);
+          tr.setAttribute('data-val', predVal);
+          tr.setAttribute('data-conf', conf.replace('%', ''));
+
+          tr.innerHTML = `
+            <td style="color: #64748B; font-size: 12.5px;">${dateStr}</td>
+            <td style="font-weight: 700; color: #0F172A;">${name}</td>
+            <td style="color: #64748B;">${loc}</td>
+            <td style="color: #64748B; font-size: 12px;">${bhk} BHK • ${area} sq.ft</td>
+            <td style="font-weight: 600; color: #0F172A;">${predStr}</td>
+            <td style="font-weight: 700; color: #0284C7;">${predStr}</td>
+            <td><span style="background: #ECFDF5; color: #059669; font-weight: 700; font-size: 11px; padding: 2px 7px; border-radius: 9999px;">${conf}</span></td>
+            <td style="text-align: right;">
+              <button class="btn-secondary" style="padding: 4px 10px; font-size: 12px;" onclick="openDetailModal('${name.replace(/'/g, "\\'")}', '${loc.replace(/'/g, "\\'")}', '${predStr}', '${predStr}', '${conf}', '${bhk} BHK • ${area} sq.ft', '${dateStr}')" type="button">Breakdown</button>
+            </td>
+          `;
+          tbody.prepend(tr);
+        });
+        filterPredictions();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadDynamicPredictionHistory();
+
+      const btnPdf = document.getElementById('btnDownloadHistoryPdf');
+      if (btnPdf) {
+        btnPdf.addEventListener('click', function () {
+          const pdfUrl = window.HP_API ? window.HP_API.getReportPdfUrl('history') : '/api/reports/pdf?type=history';
+          window.location.href = pdfUrl;
+        });
+      }
+    });
+  </script>
+<script src="../assets/js/api.js"></script>
+<script defer="True" src="../app.js"></script>
+</body>
+</html>

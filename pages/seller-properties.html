@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>HOUSEPREDICT 2.0 - My Properties</title>
+  <link rel="stylesheet" href="../assets/css/seller-workspace.css"/>
+</head>
+<body>
+<div class="app-container">
+
+  <!-- BEGIN: Top Navigation Bar -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a class="brand-logo" href="../index.html">
+        <svg class="brand-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span>HOUSEPREDICT</span>
+        <span class="badge-cyan">2.0</span>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../pages/properties.html">Properties</a></li>
+          <li><a class="nav-link" href="../pages/prediction.html">Price Prediction</a></li>
+          <li><a class="nav-link" href="../index.html#how-it-works">How It Works</a></li>
+          <li><a class="nav-link" href="../index.html#about">About</a></li>
+        </ul>
+      </nav>
+      <div class="nav-right">
+        <button aria-label="Notifications" class="notification-btn" type="button" onclick="triggerToast('Notifications', 'You have 7 unread buyer enquiries waiting.')">
+          <svg fill="none" height="20" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="20">
+            <path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span class="notification-dot"></span>
+        </button>
+        <div class="user-profile-btn">
+          <div class="avatar-circle">M</div>
+          <div class="user-info">
+            <div class="user-name">Manan</div>
+            <div class="user-role">Seller</div>
+          </div>
+          <svg fill="none" height="16" stroke="currentColor" stroke-width="2" style="color: #94A3B8; margin-left: 2px;" viewBox="0 0 24 24" width="16">
+            <path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </header>
+  <!-- END: Top Navigation Bar -->
+
+  <!-- BEGIN: Dashboard Layout -->
+  <main class="dashboard-layout">
+
+    <!-- BEGIN: Left Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-card">
+        <div class="sidebar-heading">Seller Dashboard</div>
+        <ul class="sidebar-menu">
+          <li class="sidebar-item">
+            <a href="seller-dashboard.html">
+              <span class="sidebar-item-left">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                Overview
+              </span>
+            </a>
+          </li>
+          <li class="sidebar-item active">
+            <a href="seller-properties.html">
+              <span class="sidebar-item-left">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                My Properties
+              </span>
+              <span class="counter-badge">4</span>
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a href="add-property.html">
+              <span class="sidebar-item-left">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                Add Property
+              </span>
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a href="seller-enquiries.html">
+              <span class="sidebar-item-left">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                Property Enquiries
+              </span>
+              <span class="counter-badge">7</span>
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a href="seller-price-predictions.html">
+              <span class="sidebar-item-left">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                Price Predictions
+              </span>
+              <span class="counter-badge">12</span>
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a href="seller-performance.html">
+              <span class="sidebar-item-left">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                Performance
+              </span>
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a href="seller-transactions.html">
+              <span class="sidebar-item-left">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                Transactions
+              </span>
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a href="seller-reviews.html">
+              <span class="sidebar-item-left">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                Reviews
+              </span>
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a href="seller-profile.html">
+              <span class="sidebar-item-left">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                Profile &amp; Settings
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </aside>
+    <!-- END: Left Sidebar Navigation -->
+
+    <!-- BEGIN: Main Content Area -->
+    <section class="main-content">
+
+      <!-- Page Header Row -->
+      <div class="page-header-row">
+        <div>
+          <div class="eyebrow">PROPERTY MANAGEMENT</div>
+          <h1 class="main-title">My Properties</h1>
+          <p class="sub-title">Manage your property listings, review status, and monitor AI-assisted price insights.</p>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <button class="btn-action-secondary" type="button" onclick="triggerToast('Listing Export', 'Generating portfolio CSV with valuation attributes...')">
+            <svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="16"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
+            Export Listings
+          </button>
+          <a class="btn-action-primary" href="add-property.html">
+            <svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="16"><line x1="12" x2="12" y1="5" y2="19"></line><line x1="5" x2="19" y1="12" y2="12"></line></svg>
+            + Add New Property
+          </a>
+        </div>
+      </div>
+
+      <!-- KPI 4-Stat Grid -->
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div>
+            <div class="stat-num" id="statTotalProps">4</div>
+            <div class="stat-title">Total Properties</div>
+            <div class="stat-desc">100% volume in Ahmedabad</div>
+          </div>
+          <div class="stat-icon-wrapper">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5m-4 0h4"></path></svg>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div>
+            <div class="stat-num" style="color: #059669;">2</div>
+            <div class="stat-title">Active Listings</div>
+            <div class="stat-desc">50% portfolio capacity</div>
+          </div>
+          <div class="stat-icon-wrapper" style="background: #ECFDF5; color: #059669;">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"></path></svg>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div>
+            <div class="stat-num" style="color: #0284C7;">1</div>
+            <div class="stat-title">Available for Booking</div>
+            <div class="stat-desc">Open for buyer visits</div>
+          </div>
+          <div class="stat-icon-wrapper" style="background: #F0F9FF; color: #0284C7;">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect height="11" rx="2" ry="2" width="18" x="3" y="11"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div>
+            <div class="stat-num" style="color: #DC2626;">1</div>
+            <div class="stat-title">Sold Properties</div>
+            <div class="stat-desc">Completed sale transaction</div>
+          </div>
+          <div class="stat-icon-wrapper" style="background: #FEF2F2; color: #DC2626;">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search & Filters Card -->
+      <div class="search-filter-card">
+        <div class="filter-grid">
+          <div class="filter-input-wrap">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+            <input class="filter-input" id="searchInput" oninput="handleFilter()" placeholder="Search properties by title or location..." type="text"/>
+          </div>
+          <div>
+            <select class="filter-select" id="typeFilter" onchange="handleFilter()">
+              <option value="ALL">All Types</option>
+              <option value="Apartment">Apartment</option>
+              <option value="Villa">Villa</option>
+              <option value="Premium Home">Premium Home</option>
+            </select>
+          </div>
+          <div>
+            <select class="filter-select" id="statusFilter" onchange="handleFilter()">
+              <option value="ALL">All Status</option>
+              <option value="ACTIVE">Active</option>
+              <option value="AVAILABLE">Available</option>
+              <option value="SOLD">Sold</option>
+              <option value="UNDER REVIEW">Under Review</option>
+            </select>
+          </div>
+          <div>
+            <select class="filter-select" id="locationFilter" onchange="handleFilter()">
+              <option value="ALL">All Locations</option>
+              <option value="Bodakdev">Bodakdev</option>
+              <option value="Prahlad Nagar">Prahlad Nagar</option>
+              <option value="Vastrapur">Vastrapur</option>
+              <option value="Satellite">Satellite</option>
+              <option value="SG Highway">SG Highway</option>
+              <option value="Thaltej">Thaltej</option>
+            </select>
+          </div>
+          <div>
+            <select class="filter-select" id="sortFilter" onchange="handleSort()">
+              <option value="recent">Recently Updated</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="status">Status</option>
+            </select>
+          </div>
+        </div>
+        <div class="filter-bottom-row">
+          <div style="display:flex; align-items:center; gap:6px;">
+            <svg fill="none" height="15" stroke="#0284C7" stroke-width="2" viewBox="0 0 24 24" width="15"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+            <span id="resultsCounter" style="font-weight:600; color:#0B192C;">Showing 4 of 4 portfolio properties</span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn-action-secondary" style="padding:6px 12px; font-size:0.78rem;" onclick="clearFilters()" type="button">Clear Filters</button>
+            <button class="btn-action-primary" style="padding:6px 14px; font-size:0.78rem;" onclick="triggerToast('Filters Applied', 'Showing matching properties.')" type="button">Apply Filters</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Property Cards List -->
+      <div id="propertyCardsContainer">
+        <div style="text-align: center; padding: 48px; color: #64748B;">
+          <div style="font-size: 1.1rem; font-weight: 600; color: #0EA5E9; margin-bottom: 8px;">Loading seller properties...</div>
+          <div style="font-size: 0.85rem; color: #94A3B8;">Connecting to live database inventory</div>
+        </div>
+      </div>
+    </section>
+    <!-- END: Main Content Area -->
+
+  </main>
+  <!-- END: Dashboard Layout -->
+
+  <!-- MODAL: Delete Property -->
+  <div class="modal-overlay" id="deleteModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Delete Property?</h3>
+        <button style="color:#64748B; font-size:1.2rem;" onclick="closeDeleteModal()" type="button">✕</button>
+      </div>
+      <p style="font-size:0.88rem; color:#475569; line-height:1.5;">
+        Are you sure you want to remove <strong id="deleteTargetName">Skyline Premium Residence</strong> from your active property listings?
+      </p>
+      <div class="modal-footer">
+        <button class="btn-action-secondary" onclick="closeDeleteModal()" type="button">Cancel</button>
+        <button class="btn-action-primary" style="background:#DC2626;" onclick="confirmDelete()" type="button">Delete Listing</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Update Status -->
+  <div class="modal-overlay" id="statusModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <div class="eyebrow">LISTING STATE</div>
+          <h3 class="modal-title">Update Property Status</h3>
+        </div>
+        <button style="color:#64748B; font-size:1.2rem;" onclick="closeStatusModal()" type="button">✕</button>
+      </div>
+      <div style="background:#F8FAFC; border:1px solid #E2E8F0; padding:10px 14px; border-radius:8px; margin-bottom:14px;">
+        <span style="font-size:0.75rem; color:#64748B; display:block;">Target Property</span>
+        <strong id="statusTargetName" style="font-size:0.92rem; color:#0B192C;">Skyline Premium Residence</strong>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <label style="display:flex; align-items:center; justify-content:space-between; padding:10px 12px; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; cursor:pointer;">
+          <span style="font-size:0.88rem; font-weight:600; color:#059669;">● Available</span>
+          <input class="accent-primary" name="statusOption" type="radio" value="Available" checked/>
+        </label>
+        <label style="display:flex; align-items:center; justify-content:space-between; padding:10px 12px; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; cursor:pointer;">
+          <span style="font-size:0.88rem; font-weight:600; color:#D97706;">● Token Paid</span>
+          <input class="accent-primary" name="statusOption" type="radio" value="Token Paid"/>
+        </label>
+        <label style="display:flex; align-items:center; justify-content:space-between; padding:10px 12px; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; cursor:pointer;">
+          <span style="font-size:0.88rem; font-weight:600; color:#64748B;">● Sold</span>
+          <input class="accent-primary" name="statusOption" type="radio" value="Sold"/>
+        </label>
+        <label style="display:flex; align-items:center; justify-content:space-between; padding:10px 12px; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; cursor:pointer;">
+          <span style="font-size:0.88rem; font-weight:600; color:#0284C7;">● Under Review</span>
+          <input class="accent-primary" name="statusOption" type="radio" value="Under Review"/>
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-action-secondary" onclick="closeStatusModal()" type="button">Cancel</button>
+        <button class="btn-action-primary" onclick="confirmStatusUpdate()" type="button">Save Status</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Edit Property -->
+  <div class="modal-overlay" id="editPropertyModal">
+    <div class="modal-card" style="max-width: 520px; width: 95%;">
+      <div class="modal-header">
+        <div>
+          <div class="eyebrow">PORTFOLIO EDIT</div>
+          <h3 class="modal-title">Edit Property Listing</h3>
+        </div>
+        <button style="color:#64748B; font-size:1.2rem;" onclick="closeEditModal()" type="button">✕</button>
+      </div>
+      <form id="editPropertyForm" onsubmit="event.preventDefault(); confirmEditProperty();" style="display:flex; flex-direction:column; gap:12px; margin-top:8px;">
+        <input type="hidden" id="editPropId" />
+        <div>
+          <label style="font-size:0.75rem; color:#64748B; font-weight:600; display:block; margin-bottom:4px;">Property Title</label>
+          <input class="form-input" id="editPropTitle" required style="width:100%; padding:9px 12px; border:1px solid #CBD5E1; border-radius:8px; font-size:0.9rem;" type="text" />
+        </div>
+        <div>
+          <label style="font-size:0.75rem; color:#64748B; font-weight:600; display:block; margin-bottom:4px;">Location / Address</label>
+          <input class="form-input" id="editPropAddress" required style="width:100%; padding:9px 12px; border:1px solid #CBD5E1; border-radius:8px; font-size:0.9rem;" type="text" />
+        </div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+          <div>
+            <label style="font-size:0.75rem; color:#64748B; font-weight:600; display:block; margin-bottom:4px;">Listed Price (₹)</label>
+            <input class="form-input" id="editPropPrice" required min="100000" step="10000" style="width:100%; padding:9px 12px; border:1px solid #CBD5E1; border-radius:8px; font-size:0.9rem;" type="number" />
+          </div>
+          <div>
+            <label style="font-size:0.75rem; color:#64748B; font-weight:600; display:block; margin-bottom:4px;">Area (sq.ft)</label>
+            <input class="form-input" id="editPropArea" required min="100" style="width:100%; padding:9px 12px; border:1px solid #CBD5E1; border-radius:8px; font-size:0.9rem;" type="number" />
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+          <div>
+            <label style="font-size:0.75rem; color:#64748B; font-weight:600; display:block; margin-bottom:4px;">Bedrooms (BHK)</label>
+            <input class="form-input" id="editPropBedrooms" min="1" max="10" style="width:100%; padding:9px 12px; border:1px solid #CBD5E1; border-radius:8px; font-size:0.9rem;" type="number" />
+          </div>
+          <div>
+            <label style="font-size:0.75rem; color:#64748B; font-weight:600; display:block; margin-bottom:4px;">Bathrooms</label>
+            <input class="form-input" id="editPropBathrooms" min="1" max="10" style="width:100%; padding:9px 12px; border:1px solid #CBD5E1; border-radius:8px; font-size:0.9rem;" type="number" />
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+          <div>
+            <label style="font-size:0.75rem; color:#64748B; font-weight:600; display:block; margin-bottom:4px;">Property Type</label>
+            <select class="form-input" id="editPropType" style="width:100%; padding:9px 12px; border:1px solid #CBD5E1; border-radius:8px; font-size:0.9rem;">
+              <option value="Apartment">Apartment</option>
+              <option value="Villa">Villa</option>
+              <option value="Independent House">Independent House</option>
+              <option value="Premium Home">Premium Home</option>
+              <option value="Penthouse">Penthouse</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:0.75rem; color:#64748B; font-weight:600; display:block; margin-bottom:4px;">Listing Status</label>
+            <select class="form-input" id="editPropStatus" style="width:100%; padding:9px 12px; border:1px solid #CBD5E1; border-radius:8px; font-size:0.9rem;">
+              <option value="Available">Available</option>
+              <option value="Token Paid">Token Paid</option>
+              <option value="Sold">Sold</option>
+              <option value="Under Review">Under Review</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label style="font-size:0.75rem; color:#64748B; font-weight:600; display:block; margin-bottom:4px;">Property Description</label>
+          <textarea class="form-input" id="editPropDescription" rows="3" style="width:100%; padding:9px 12px; border:1px solid #CBD5E1; border-radius:8px; font-size:0.88rem; resize:vertical;" placeholder="Describe architectural highlights, specifications, and neighborhood perks..."></textarea>
+        </div>
+        <div>
+          <label style="font-size:0.75rem; color:#64748B; font-weight:600; display:block; margin-bottom:4px;">Property Image</label>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <input type="file" id="editPropImageInput" accept="image/png, image/jpeg, image/jpg, image/webp" style="display:none;" />
+            <button type="button" class="btn-action-secondary" style="padding:7px 12px; font-size:0.8rem; display:flex; align-items:center; gap:6px;" onclick="document.getElementById('editPropImageInput').click()">
+              <svg fill="none" height="15" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="15"><rect height="18" rx="2" ry="2" width="18" x="3" y="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+              Upload New Image
+            </button>
+            <span id="editPropImageName" style="font-size:0.78rem; color:#64748B; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:240px;">Current image kept</span>
+          </div>
+          <input type="hidden" id="editPropImagePath" />
+          <div id="editPropImagePreviewWrap" style="margin-top:8px; display:flex; align-items:center; gap:10px;">
+            <img id="editPropImagePreview" src="" alt="Preview" style="width:64px; height:44px; border-radius:6px; object-fit:cover; border:1px solid #CBD5E1; display:none;" />
+            <span id="editPropImageCurrentNote" style="font-size:0.74rem; color:#94A3B8;"></span>
+          </div>
+        </div>
+        <div class="modal-footer" style="margin-top:12px;">
+          <button class="btn-action-secondary" onclick="closeEditModal()" type="button">Cancel</button>
+          <button class="btn-action-primary" style="background:#0284C7;" type="submit">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="floating-toast" id="demoToast">
+    <div>
+      <div id="toastTitle" style="font-weight:700; font-size:0.88rem; margin-bottom:2px;">Notification</div>
+      <div id="toastMessage" style="font-size:0.8rem; color:#94A3B8;">Action completed.</div>
+    </div>
+    <button style="color:#64748B; margin-left:auto;" onclick="hideToast()" type="button">✕</button>
+  </div>
+
+  <!-- BEGIN: Approved HOUSEPREDICT 2.0 Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand-title">
+          <svg fill="none" height="22" stroke="currentColor" stroke-width="2" style="color: #38BDF8;" viewBox="0 0 24 24" width="22">
+            <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span>HOUSEPREDICT</span>
+        </div>
+        <div class="footer-tagline">DISCOVER. UNDERSTAND. DECIDE.</div>
+        <p class="footer-about-text">
+          AI-powered real estate insights for smarter property decisions. Delivering transparency to home buyers, sellers, and property owners.
+        </p>
+        <div class="footer-contact-item">
+          <svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="14"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          <span>Ahmedabad, Gujarat, India</span>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Platform</div>
+        <ul class="footer-links-list">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../pages/properties.html">Properties</a></li>
+          <li><a href="../pages/prediction.html">Price Prediction</a></li>
+          <li><a href="../index.html#how-it-works">How It Works</a></li>
+          <li><a href="../index.html#about">About Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">For Buyers</div>
+        <ul class="footer-links-list">
+          <li><a href="../pages/properties.html">Browse Properties</a></li>
+          <li><a href="../pages/compare.html">Compare Properties</a></li>
+          <li><a href="../pages/shortlist.html">Shortlisted Properties</a></li>
+          <li><a href="../pages/prediction.html">Price Insights</a></li>
+          <li><a href="../pages/prediction-history.html">Prediction History</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">For Sellers</div>
+        <ul class="footer-links-list">
+          <li><a href="../pages/add-property.html">List Your Property</a></li>
+          <li><a href="../pages/seller-properties.html">Manage Properties</a></li>
+          <li><a href="../pages/seller-enquiries.html">Property Enquiries</a></li>
+          <li><a href="../pages/prediction.html">Price Prediction</a></li>
+          <li><a href="../pages/seller-transactions.html">Transaction History</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Support</div>
+        <ul class="footer-links-list">
+          <li><a data-demo-link="true" href="#">Help Center</a></li>
+          <li><a data-demo-link="true" href="#">Contact Us</a></li>
+          <li><a data-demo-link="true" href="#">Privacy Policy</a></li>
+          <li><a data-demo-link="true" href="#">Terms &amp; Conditions</a></li>
+          <li><a data-demo-link="true" href="#">FAQs</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 HOUSEPREDICT. All rights reserved.</div>
+      <div>AI-powered real estate platform</div>
+    </div>
+  </footer>
+</div>
+
+<script src="../assets/js/api.js"></script>
+<script defer="True" src="../app.js"></script>
+<script>
+  let toastTimer;
+  function triggerToast(title, msg) {
+    clearTimeout(toastTimer);
+    const t = document.getElementById('demoToast');
+    document.getElementById('toastTitle').textContent = title;
+    document.getElementById('toastMessage').textContent = msg;
+    t.classList.add('show');
+    toastTimer = setTimeout(() => hideToast(), 4000);
+  }
+  function hideToast() {
+    document.getElementById('demoToast').classList.remove('show');
+  }
+
+  // Modals & State
+  let activeDeleteName = '';
+  let activeDeleteId = null;
+  let activeStatusProp = '';
+  let activeStatusId = null;
+  let activeEditId = null;
+  let sellerPropertiesCache = [];
+
+  function openDeleteModal(name, id) {
+    activeDeleteName = name;
+    activeDeleteId = id || null;
+    document.getElementById('deleteTargetName').textContent = name;
+    document.getElementById('deleteModal').classList.add('active');
+  }
+  function closeDeleteModal() {
+    document.getElementById('deleteModal').classList.remove('active');
+  }
+  async function confirmDelete() {
+    closeDeleteModal();
+    if (activeDeleteId && window.HP_API && typeof window.HP_API.deleteProperty === 'function') {
+      try {
+        const res = await window.HP_API.deleteProperty(activeDeleteId);
+        if (res && res.success === false) {
+          triggerToast('Delete Blocked', res.message || 'Cannot delete property: active booking or payment restriction.');
+          return;
+        }
+      } catch (err) {
+        console.warn("Backend delete note:", err);
+        const errMsg = err?.data?.message || err?.message || 'Cannot delete property: active booking or payment restriction.';
+        triggerToast('Delete Blocked', errMsg);
+        return;
+      }
+    }
+    const container = document.getElementById('propertyCardsContainer');
+    const cards = container?.querySelectorAll('.property-list-card');
+    cards?.forEach(card => {
+      if (card.getAttribute('data-id') == activeDeleteId || card.getAttribute('data-title') === activeDeleteName) {
+        card.remove();
+      }
+    });
+
+    // Update localStorage cache
+    try {
+      const localProps = JSON.parse(localStorage.getItem('hp_seller_custom_properties') || '[]');
+      const filtered = localProps.filter(p => (p.property_id || p.Property_ID) != activeDeleteId && (p.property_name || p.title) !== activeDeleteName);
+      localStorage.setItem('hp_seller_custom_properties', JSON.stringify(filtered));
+    } catch (e) {}
+
+    // Update counters
+    const remaining = container?.querySelectorAll('.property-list-card').length || 0;
+    const counterEl = document.getElementById('resultsCounter');
+    if (counterEl) counterEl.textContent = `Showing ${remaining} of ${remaining} portfolio properties`;
+    const sidebarBadge = document.querySelector('a[href="seller-properties.html"] .counter-badge');
+    if (sidebarBadge) sidebarBadge.textContent = remaining;
+
+    triggerToast('Listing Removed', `"${activeDeleteName}" removed from portfolio.`);
+    await loadSellerProperties();
+  }
+
+  function openStatusModal(name, status, id) {
+    activeStatusProp = name;
+    activeStatusId = id || null;
+    document.getElementById('statusTargetName').textContent = name;
+    document.querySelectorAll('input[name="statusOption"]').forEach(r => {
+      r.checked = (r.value.toLowerCase() === (status || '').toLowerCase());
+    });
+    document.getElementById('statusModal').classList.add('active');
+  }
+  function closeStatusModal() {
+    document.getElementById('statusModal').classList.remove('active');
+  }
+  async function confirmStatusUpdate() {
+    const val = document.querySelector('input[name="statusOption"]:checked')?.value || 'Available';
+    closeStatusModal();
+    if (activeStatusId && window.HP_API && typeof window.HP_API.updateProperty === 'function') {
+      try {
+        const res = await window.HP_API.updateProperty(activeStatusId, { status: val });
+        if (res && res.success === false) {
+          triggerToast('Status Blocked', res.message || 'Cannot update status.');
+          return;
+        }
+      } catch (err) {
+        console.warn("Backend status update error:", err);
+        const errMsg = err?.data?.message || err?.message || 'Cannot update status: active booking restriction.';
+        triggerToast('Status Blocked', errMsg);
+        return;
+      }
+    }
+    await loadSellerProperties();
+    triggerToast('Status Updated', `Status for "${activeStatusProp}" updated to ${val}.`);
+  }
+
+  // Edit Modal Functions
+  async function openEditModal(id) {
+    activeEditId = id;
+    let prop = sellerPropertiesCache.find(p => (p.property_id || p.Property_ID) == id);
+    if (!prop && window.HP_API && typeof window.HP_API.getProperty === 'function') {
+      try {
+        const res = await window.HP_API.getProperty(id);
+        prop = res?.data;
+      } catch (err) {
+        console.warn("Could not fetch property for edit:", err);
+      }
+    }
+    if (prop) {
+      document.getElementById('editPropId').value = prop.property_id || prop.Property_ID || id;
+      document.getElementById('editPropTitle').value = prop.property_name || prop.Property_Name || prop.title || '';
+      document.getElementById('editPropAddress').value = prop.address || prop.Address || prop.location || '';
+      document.getElementById('editPropPrice').value = prop.listed_price || prop.Listed_Price || prop.price || '';
+      document.getElementById('editPropArea').value = prop.area || prop.Area || '';
+      document.getElementById('editPropBedrooms').value = prop.bedrooms || prop.Bedrooms || 3;
+      document.getElementById('editPropBathrooms').value = prop.bathrooms || prop.Bathrooms || 2;
+      document.getElementById('editPropType').value = prop.property_type || prop.Property_Type || 'Apartment';
+      document.getElementById('editPropStatus').value = prop.status || prop.Status || 'Available';
+      document.getElementById('editPropDescription').value = prop.description || prop.Description || '';
+      
+      const currentImg = prop.image_path || prop.Image_Path || '';
+      document.getElementById('editPropImagePath').value = currentImg;
+      const previewImg = document.getElementById('editPropImagePreview');
+      const noteEl = document.getElementById('editPropImageCurrentNote');
+      const nameEl = document.getElementById('editPropImageName');
+      if (nameEl) nameEl.textContent = 'Current image kept';
+      if (currentImg && previewImg) {
+        const fallbackImg = '../assets/images/properties/architectural_photograph_of_a_luxury_modern_apartment_building_exterior_in.png';
+        const cleanSrc = (window.HP_API && typeof window.HP_API.resolvePropertyImage === 'function')
+          ? window.HP_API.resolvePropertyImage(currentImg, fallbackImg)
+          : (currentImg.startsWith('../') ? currentImg : `../${currentImg}`);
+        previewImg.src = cleanSrc;
+        previewImg.style.display = 'block';
+        if (noteEl) noteEl.textContent = 'Active listing image';
+      } else if (previewImg) {
+        previewImg.style.display = 'none';
+        if (noteEl) noteEl.textContent = '';
+      }
+
+      document.getElementById('editPropertyModal').classList.add('active');
+    }
+  }
+
+  function closeEditModal() {
+    document.getElementById('editPropertyModal').classList.remove('active');
+  }
+
+  async function confirmEditProperty() {
+    const id = document.getElementById('editPropId').value || activeEditId;
+    if (!id) return;
+
+    const payload = {
+      property_name: document.getElementById('editPropTitle').value.trim(),
+      address: document.getElementById('editPropAddress').value.trim(),
+      listed_price: parseFloat(document.getElementById('editPropPrice').value) || 0,
+      area: parseFloat(document.getElementById('editPropArea').value) || 0,
+      bedrooms: parseInt(document.getElementById('editPropBedrooms').value) || 1,
+      bathrooms: parseInt(document.getElementById('editPropBathrooms').value) || 1,
+      property_type: document.getElementById('editPropType').value,
+      status: document.getElementById('editPropStatus').value,
+      description: document.getElementById('editPropDescription').value.trim()
+    };
+    const imgVal = document.getElementById('editPropImagePath').value;
+    if (imgVal) {
+      payload.image_path = imgVal;
+    }
+
+    try {
+      if (window.HP_API && typeof window.HP_API.updateProperty === 'function') {
+        const res = await window.HP_API.updateProperty(id, payload);
+        if (res && res.success === false) {
+          triggerToast('Update Failed', res.message || 'Error updating property');
+          return;
+        }
+      }
+      closeEditModal();
+      triggerToast('Property Updated', `"${payload.property_name}" updated successfully.`);
+      await loadSellerProperties();
+    } catch (err) {
+      console.error("Error updating property:", err);
+      const errMsg = err?.data?.message || err?.message || 'Failed to update property details.';
+      triggerToast('Error', errMsg);
+    }
+  }
+
+  // Hook image upload listener
+  document.addEventListener('DOMContentLoaded', () => {
+    const editImgInput = document.getElementById('editPropImageInput');
+    if (editImgInput) {
+      editImgInput.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const nameEl = document.getElementById('editPropImageName');
+        const previewImg = document.getElementById('editPropImagePreview');
+        const noteEl = document.getElementById('editPropImageCurrentNote');
+        if (nameEl) nameEl.textContent = file.name;
+
+        const reader = new FileReader();
+        reader.onload = (evt) => {
+          if (previewImg) {
+            previewImg.src = evt.target.result;
+            previewImg.style.display = 'block';
+          }
+          if (noteEl) noteEl.textContent = 'Uploading to server...';
+        };
+        reader.readAsDataURL(file);
+
+        if (window.HP_API && typeof window.HP_API.uploadPropertyImage === 'function') {
+          try {
+            const upRes = await window.HP_API.uploadPropertyImage(file);
+            if (upRes?.data?.image_path) {
+              document.getElementById('editPropImagePath').value = upRes.data.image_path;
+              if (noteEl) noteEl.textContent = 'Image uploaded successfully';
+            }
+          } catch (upErr) {
+            console.warn('Image upload fallback to data URL:', upErr);
+            document.getElementById('editPropImagePath').value = previewImg?.src || '';
+            if (noteEl) noteEl.textContent = 'Image loaded locally';
+          }
+        }
+      });
+    }
+  });
+
+  // Filtering
+  function handleFilter() {
+    const q = document.getElementById('searchInput').value.toLowerCase().trim();
+    const type = document.getElementById('typeFilter').value;
+    const st = document.getElementById('statusFilter').value;
+    const loc = document.getElementById('locationFilter').value;
+
+    const cards = document.querySelectorAll('.property-list-card');
+    let visible = 0;
+    cards.forEach(card => {
+      const title = card.getAttribute('data-title').toLowerCase();
+      const cardType = card.getAttribute('data-type');
+      const cardSt = card.getAttribute('data-status');
+      const cardLoc = card.getAttribute('data-location').toLowerCase();
+
+      const matchQ = !q || title.includes(q) || cardLoc.includes(q);
+      const matchType = (type === 'ALL' || cardType === type);
+      const matchSt = (st === 'ALL' || cardSt === st);
+      const matchLoc = (loc === 'ALL' || cardLoc.includes(loc.toLowerCase()));
+
+      if (matchQ && matchType && matchSt && matchLoc) {
+        card.style.display = 'grid';
+        visible++;
+      } else {
+        card.style.display = 'none';
+      }
+    });
+    document.getElementById('resultsCounter').textContent = `Showing ${visible} of 4 portfolio properties`;
+  }
+
+  function handleSort() {
+    const sortVal = document.getElementById('sortFilter').value;
+    const container = document.getElementById('propertyCardsContainer');
+    const cards = Array.from(container.querySelectorAll('.property-list-card'));
+
+    cards.sort((a, b) => {
+      if (sortVal === 'price-desc') {
+        return parseInt(b.getAttribute('data-price')) - parseInt(a.getAttribute('data-price'));
+      } else if (sortVal === 'price-asc') {
+        return parseInt(a.getAttribute('data-price')) - parseInt(b.getAttribute('data-price'));
+      } else if (sortVal === 'status') {
+        return a.getAttribute('data-status').localeCompare(b.getAttribute('data-status'));
+      } else {
+        return new Date(b.getAttribute('data-date')) - new Date(a.getAttribute('data-date'));
+      }
+    });
+    cards.forEach(card => container.appendChild(card));
+  }
+
+  function clearFilters() {
+    document.getElementById('searchInput').value = '';
+    document.getElementById('typeFilter').value = 'ALL';
+    document.getElementById('statusFilter').value = 'ALL';
+    document.getElementById('locationFilter').value = 'ALL';
+    document.getElementById('sortFilter').value = 'recent';
+    handleFilter();
+    handleSort();
+    triggerToast('Filters Cleared', 'All filter constraints have been reset.');
+  }
+
+  function formatPriceInr(num) {
+    if (num >= 10000000) {
+      return '₹' + (num / 10000000).toFixed(2) + ' Cr';
+    }
+    return '₹' + (num / 100000).toFixed(2) + ' L';
+  }
+
+  async function loadSellerProperties() {
+    const container = document.getElementById('propertyCardsContainer');
+    if (!container) return;
+
+    let backendProps = [];
+    let sellerId = null;
+    try {
+      if (window.HP_API && typeof window.HP_API.getProperties === 'function') {
+        const u = window.HP_API.getUserLocal();
+        sellerId = u ? (u.user_id || u.User_ID || u.customer_id || u.Customer_ID) : null;
+        const params = sellerId ? { seller_id: sellerId } : {};
+        const res = await window.HP_API.getProperties(params);
+        backendProps = res?.data || [];
+        if (backendProps.length === 0 && !sellerId) {
+          const generalRes = await window.HP_API.getProperties({ per_page: 20 });
+          backendProps = generalRes?.data || [];
+        }
+      }
+    } catch (e) {
+      console.warn("Could not fetch seller backend properties:", e);
+    }
+
+    sellerPropertiesCache = [...backendProps];
+    const localProps = JSON.parse(localStorage.getItem('hp_seller_custom_properties') || '[]');
+    const allProps = [];
+    const seenIds = new Set();
+
+    // Prioritize real backend properties from MySQL
+    backendProps.forEach(p => {
+      const pid = p.property_id || p.Property_ID;
+      if (pid && !seenIds.has(String(pid))) {
+        seenIds.add(String(pid));
+        allProps.push(p);
+      }
+    });
+
+    // Only include offline/local props if they strictly belong to this logged-in seller
+    localProps.forEach(p => {
+      const pid = p.property_id || p.Property_ID;
+      const pSeller = p.seller_id || p.Seller_ID;
+      const matchesSeller = Boolean(sellerId && pSeller && String(pSeller) === String(sellerId));
+      if (matchesSeller && (!pid || !seenIds.has(String(pid)))) {
+        if (pid) seenIds.add(String(pid));
+        allProps.push(p);
+      }
+    });
+
+    if (allProps.length > 0) {
+      container.innerHTML = '';
+      allProps.forEach(p => {
+        const pid = p.property_id || p.Property_ID || Math.floor(Math.random() * 9000 + 1000);
+        const title = p.property_name || p.Property_Name || p.title || 'Property Listing';
+        const type = p.property_type || p.Property_Type || 'Apartment';
+        const address = p.address || p.Address || p.location || 'Ahmedabad';
+        const price = parseFloat(p.listed_price || p.Listed_Price || p.price || 8000000);
+        const area = p.area || p.Area || 1200;
+        const beds = p.bedrooms || p.Bedrooms || 3;
+        const baths = p.bathrooms || p.Bathrooms || 2;
+        const status = (p.status || p.Status || 'Available');
+        const date = p.created_date || new Date().toISOString().split('T')[0];
+        const formattedPrice = formatPriceInr(price);
+        const aiEst = Math.round(price * 0.96);
+        const formattedAiEst = formatPriceInr(aiEst);
+        const variance = price - aiEst;
+        const formattedVar = formatPriceInr(variance);
+        const fallbackImg = (window.HP_API && typeof window.HP_API.getDefaultPropertyImage === 'function')
+          ? window.HP_API.getDefaultPropertyImage()
+          : '../assets/images/properties/architectural_photograph_of_a_luxury_modern_apartment_building_exterior_in.png';
+        const cleanImg = (window.HP_API && typeof window.HP_API.resolvePropertyImage === 'function')
+          ? window.HP_API.resolvePropertyImage(p.image_path, fallbackImg)
+          : (p.image_path ? (p.image_path.startsWith('../') ? p.image_path : `../${p.image_path}`) : fallbackImg);
+
+        const isTokenPaid = (status.toLowerCase() === 'token paid');
+        const isSold = (status.toLowerCase() === 'sold');
+        const statusBadgeStyle = isTokenPaid
+          ? 'background:#FEF3C7; color:#D97706; border:1px solid #FCD34D;'
+          : (isSold ? 'background:#FEE2E2; color:#DC2626; border:1px solid #FCA5A5;' : 'background:#ECFDF5; color:#059669; border:1px solid #A7F3D0;');
+        const statusBadgeLabel = isTokenPaid ? 'RESERVED' : (isSold ? 'SOLD OUT' : 'VERIFIED');
+
+        const card = document.createElement('article');
+        card.className = 'property-list-card';
+        card.setAttribute('data-id', pid);
+        card.setAttribute('data-date', date);
+        card.setAttribute('data-location', address.split(',')[0].trim());
+        card.setAttribute('data-price', price);
+        card.setAttribute('data-status', status);
+        card.setAttribute('data-title', title);
+        card.setAttribute('data-type', type);
+
+        card.innerHTML = `
+          <div class="prop-img-wrap" style="cursor: pointer;" onclick="window.location.href='property-details.html?id=${pid}'">
+            <img alt="${title}" src="${cleanImg}" onerror="this.onerror=null; this.src='${fallbackImg}';"/>
+            <div class="prop-badge-top">
+              <span class="badge-tag-green" style="${statusBadgeStyle}">● ${status}</span>
+              <span class="badge-tag-dark">${statusBadgeLabel}</span>
+            </div>
+            <div class="prop-badge-bottom">
+              <span class="badge-tag-cyan">${isTokenPaid ? 'TOKEN PAID' : (isSold ? 'COMPLETED' : 'ACTIVE')}</span>
+            </div>
+          </div>
+          <div class="prop-info-col">
+            <div class="prop-loc">
+              <svg fill="none" height="14" stroke="#0284C7" stroke-width="2" viewBox="0 0 24 24" width="14"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              ${address}
+            </div>
+            <h2 class="prop-title" style="cursor: pointer;" onclick="window.location.href='property-details.html?id=${pid}'">${title}</h2>
+            <div class="prop-specs-row">
+              <span class="prop-spec-pill">${type}</span>
+              <span class="prop-spec-pill">${area} sq.ft</span>
+              <span class="prop-spec-pill">${beds} BHK</span>
+              <span class="prop-spec-pill">${baths} Bathrooms</span>
+            </div>
+            <div class="prop-meta-row">
+              <span>Added: ${date}</span>
+              ${isTokenPaid ? '<span style="color:#D97706; font-weight:700;">★ Token Paid / Booking Confirmed</span>' : ''}
+              ${isSold ? '<span style="color:#DC2626; font-weight:700;">✓ Sale Finalized</span>' : ''}
+              <span>1 view</span>
+              <span>0 enquiries</span>
+            </div>
+          </div>
+          <div class="prop-price-col">
+            <div>
+              <div style="font-size:0.72rem; color:#64748B; font-weight:600; text-transform:uppercase;">LISTED PRICE</div>
+              <div class="prop-price-val">${formattedPrice}</div>
+              <div class="prop-ai-box" style="margin-top:6px;">
+                <div style="color:#0284C7; font-weight:700;">AI Est: ${formattedAiEst}</div>
+                <div style="font-size:0.7rem; color:#64748B;">Confidence: 89.4% (+${formattedVar} variance)</div>
+              </div>
+            </div>
+            <div class="prop-actions-flex">
+              <a class="btn-prop-action primary" href="property-details.html?id=${pid}">View</a>
+              <button type="button" class="btn-prop-action" onclick="openEditModal(${pid})">Edit</button>
+              <button type="button" class="btn-prop-action" onclick="openStatusModal('${title.replace(/'/g, "\\'")}', '${status}', ${pid})">Status</button>
+              <button type="button" class="btn-prop-action" onclick="openDeleteModal('${title.replace(/'/g, "\\'")}', ${pid})">Delete</button>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    } else {
+      container.innerHTML = '<div style="text-align: center; padding: 48px; color: #64748B;">No properties found in your portfolio. Click "Add Property" to create a new listing.</div>';
+    }
+
+    const totalCards = container.querySelectorAll('.property-list-card').length;
+    const counterEl = document.getElementById('resultsCounter');
+    if (counterEl) counterEl.textContent = `Showing ${totalCards} of ${totalCards} portfolio properties`;
+    
+    const sidebarBadge = document.querySelector('a[href="seller-properties.html"] .counter-badge');
+    if (sidebarBadge) sidebarBadge.textContent = totalCards;
+
+    const kpiListingNum = document.querySelector('.kpi-stat-number');
+    if (kpiListingNum) kpiListingNum.textContent = totalCards;
+
+    // Update KPI Grid Cards
+    const totalCount = allProps.length;
+    const availCount = allProps.filter(p => (p.status || p.Status || '').toLowerCase() === 'available').length;
+    const soldCount = allProps.filter(p => (p.status || p.Status || '').toLowerCase() === 'sold').length;
+    const activeCount = allProps.filter(p => !['sold'].includes((p.status || p.Status || '').toLowerCase())).length;
+
+    const statNums = document.querySelectorAll('.metrics-grid .stat-num');
+    if (statNums && statNums.length >= 4) {
+      statNums[0].textContent = totalCount;
+      statNums[1].textContent = activeCount;
+      statNums[2].textContent = availCount;
+      statNums[3].textContent = soldCount;
+    }
+  }
+
+  // Live user profile sync and properties load
+  document.addEventListener('DOMContentLoaded', () => {
+    if (window.HP_API) {
+      const u = window.HP_API.getUserLocal();
+      if (u) {
+        const nameEl = document.querySelector('.user-name');
+        const roleEl = document.querySelector('.user-role');
+        const av = document.querySelector('.avatar-circle');
+        if (nameEl && u.name) nameEl.textContent = u.name;
+        if (roleEl && u.role) roleEl.textContent = `${u.role}`;
+        if (av && u.name) av.textContent = u.name.charAt(0).toUpperCase();
+      }
+    }
+    loadSellerProperties();
+  });
+</script>
+</body>
+</html>

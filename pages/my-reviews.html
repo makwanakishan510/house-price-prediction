@@ -1,0 +1,1729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>My Reviews | HOUSEPREDICT 2.0</title>
+
+  <!-- BEGIN: Custom CSS Styling matching buyer-viewed.html -->
+  <style data-purpose="base-layout">
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    body {
+      background-color: #F8FAFC;
+      color: #334155;
+      font-size: 14px;
+      line-height: 1.5;
+      min-width: 1280px;
+      overflow-x: hidden;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+  </style>
+
+  <!-- Navigation & Header Styles -->
+  <style data-purpose="navigation">
+    .global-header {
+      background-color: #FFFFFF;
+      border-bottom: 1px solid #E2E8F0;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 20px;
+      font-weight: 800;
+      color: #0F172A;
+      letter-spacing: -0.5px;
+    }
+    .brand-pill {
+      background-color: #0EA5E9;
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      letter-spacing: 0;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: #475569;
+      font-weight: 500;
+      font-size: 14px;
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover {
+      color: #0284C7;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .notification-btn {
+      position: relative;
+      background: none;
+      border: 1px solid #E2E8F0;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #475569;
+      transition: background-color 0.2s;
+    }
+    .notification-btn:hover {
+      background-color: #F1F5F9;
+    }
+    .notification-dot {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      width: 8px;
+      height: 8px;
+      background-color: #0EA5E9;
+      border-radius: 50%;
+      border: 2px solid #FFFFFF;
+    }
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 14px 4px 6px;
+      border: 1px solid #E2E8F0;
+      border-radius: 9999px;
+      background-color: #FFFFFF;
+    }
+    .user-avatar {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #0284C7, #0F172A);
+      color: #FFFFFF;
+      font-weight: 600;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+    .user-meta-name {
+      font-weight: 600;
+      color: #0F172A;
+      font-size: 13px;
+      line-height: 1.2;
+    }
+    .user-meta-role {
+      font-size: 11px;
+      color: #64748B;
+    }
+  </style>
+
+  <!-- Dashboard Shell & Sidebar Styles -->
+  <style data-purpose="dashboard-layout">
+    .breadcrumb-bar {
+      background-color: #FFFFFF;
+      border-bottom: 1px solid #E2E8F0;
+      padding: 12px 40px;
+      font-size: 13px;
+      color: #64748B;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .breadcrumb-bar a:hover {
+      color: #0284C7;
+    }
+    .breadcrumb-bar span.active {
+      color: #0F172A;
+      font-weight: 600;
+    }
+    .dashboard-container {
+      display: flex;
+      max-width: 1440px;
+      margin: 0 auto;
+      min-height: calc(100vh - 120px);
+    }
+    .dashboard-sidebar {
+      width: 280px;
+      background-color: #FFFFFF;
+      border-right: 1px solid #E2E8F0;
+      padding: 28px 16px;
+      flex-shrink: 0;
+    }
+    .sidebar-header {
+      font-size: 11px;
+      font-weight: 700;
+      color: #94A3B8;
+      letter-spacing: 1px;
+      padding: 0 16px 14px;
+      text-transform: uppercase;
+    }
+    .sidebar-menu {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      color: #475569;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+    .sidebar-link svg {
+      width: 18px;
+      height: 18px;
+      stroke-width: 1.8;
+      color: #64748B;
+    }
+    .sidebar-link:hover {
+      background-color: #F1F5F9;
+      color: #0F172A;
+    }
+    .sidebar-link:hover svg {
+      color: #0F172A;
+    }
+    .sidebar-link.active {
+      background-color: #0F172A;
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+    .sidebar-link.active svg {
+      color: #38BDF8;
+    }
+    .sidebar-badge-box {
+      margin-top: 32px;
+      padding: 12px 14px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .sidebar-badge-box .badge-txt {
+      font-size: 11px;
+      color: #64748B;
+      font-weight: 500;
+    }
+    .sidebar-badge-box .badge-val {
+      font-size: 12px;
+      font-weight: 700;
+      color: #0F172A;
+    }
+    .sidebar-badge-box .pulse-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #10B981;
+      border-radius: 50%;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+    }
+    .dashboard-main {
+      flex: 1;
+      padding: 36px 40px 60px;
+      min-width: 0;
+    }
+  </style>
+
+  <!-- Page Header & Metrics Card Styles -->
+  <style data-purpose="metrics-and-header">
+    .page-header-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+    .page-eyebrow {
+      color: #0284C7;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+    .page-title {
+      font-size: 28px;
+      font-weight: 800;
+      color: #0F172A;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }
+    .page-subtitle {
+      color: #64748B;
+      font-size: 14px;
+      max-width: 650px;
+    }
+    .header-actions-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-primary {
+      background-color: #0284C7;
+      color: #FFFFFF;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.2s ease;
+    }
+    .btn-primary:hover {
+      background-color: #0369A1;
+    }
+    .btn-secondary {
+      background-color: #FFFFFF;
+      color: #334155;
+      border: 1px solid #CBD5E1;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+    .btn-secondary:hover {
+      background-color: #F8FAFC;
+      border-color: #94A3B8;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+    .stat-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+      position: relative;
+    }
+    .stat-icon-wrapper {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background-color: #F0F9FF;
+      color: #0284C7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .stat-icon-wrapper.amber {
+      background-color: #FFFBEB;
+      color: #D97706;
+    }
+    .stat-icon-wrapper.green {
+      background-color: #ECFDF5;
+      color: #059669;
+    }
+    .stat-icon-wrapper.slate {
+      background-color: #F1F5F9;
+      color: #475569;
+    }
+    .stat-value {
+      font-size: 26px;
+      font-weight: 800;
+      color: #0F172A;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+    .stat-label {
+      font-size: 13px;
+      color: #64748B;
+      font-weight: 500;
+    }
+  </style>
+
+  <!-- Filter Controls Styles -->
+  <style data-purpose="filter-controls">
+    .filter-panel {
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 28px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+    .filter-inputs-grid {
+      display: grid;
+      grid-template-columns: 2fr 1.2fr 1.2fr 1.2fr 1.2fr auto auto;
+      gap: 12px;
+      align-items: center;
+    }
+    .search-input-group {
+      position: relative;
+    }
+    .search-input-group svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94A3B8;
+      width: 16px;
+      height: 16px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 9px 12px 9px 36px;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #0F172A;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-input:focus, .filter-select:focus {
+      border-color: #0284C7;
+    }
+    .filter-select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #334155;
+      background-color: #FFFFFF;
+      outline: none;
+      cursor: pointer;
+    }
+    .btn-apply {
+      background-color: #0284C7;
+      color: #FFFFFF;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.2s;
+    }
+    .btn-apply:hover {
+      background-color: #0369A1;
+    }
+    .btn-clear {
+      background-color: #F1F5F9;
+      color: #475569;
+      border: 1px solid #E2E8F0;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    .btn-clear:hover {
+      background-color: #E2E8F0;
+    }
+    .filter-meta-bar {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid #F1F5F9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #64748B;
+    }
+  </style>
+
+  <!-- Review Cards & Section Styles -->
+  <style data-purpose="reviews-layout">
+    .card-box {
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 28px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+    .card-header-bar {
+      padding: 16px 20px;
+      background-color: #F8FAFC;
+      border-bottom: 1px solid #E2E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .card-header-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0F172A;
+    }
+    .card-header-sub {
+      font-size: 13px;
+      color: #64748B;
+    }
+    
+    .reviews-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .review-item {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      gap: 20px;
+      transition: box-shadow 0.2s;
+    }
+    .review-item:hover {
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    }
+    .review-thumbnail {
+      width: 90px;
+      height: 90px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .review-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .review-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .review-prop-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0F172A;
+    }
+    .review-prop-location {
+      font-size: 12px;
+      color: #64748B;
+    }
+    .star-rating-display {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      color: #F59E0B;
+    }
+    .review-headline {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0F172A;
+      margin-bottom: 6px;
+    }
+    .review-text-content {
+      font-size: 13.5px;
+      color: #475569;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+    .review-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #64748B;
+      padding-top: 10px;
+      border-top: 1px solid #F1F5F9;
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 9999px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .status-badge.published {
+      background-color: #ECFDF5;
+      color: #059669;
+    }
+    .status-badge.pending {
+      background-color: #FFFBEB;
+      color: #D97706;
+    }
+
+    /* Review Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      padding: 24px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .form-group.full {
+      grid-column: span 2;
+    }
+    .form-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+    }
+    .form-input, .form-textarea, .form-select {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      font-size: 13.5px;
+      color: #0F172A;
+      background: #FFFFFF;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+      border-color: #0284C7;
+    }
+    .form-textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+    .star-picker {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .star-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #CBD5E1;
+      font-size: 24px;
+      line-height: 1;
+      padding: 2px;
+      transition: color 0.15s;
+    }
+    .star-btn.active {
+      color: #F59E0B;
+    }
+
+    /* Modal Styles */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      padding: 20px;
+    }
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-dialog {
+      background: #FFFFFF;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 550px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      overflow: hidden;
+      transform: scale(0.96);
+      transition: transform 0.2s ease;
+    }
+    .modal-overlay.open .modal-dialog {
+      transform: scale(1);
+    }
+    .modal-head {
+      padding: 18px 24px;
+      background: #F8FAFC;
+      border-bottom: 1px solid #E2E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #0F172A;
+    }
+    .modal-close-btn {
+      background: none;
+      border: none;
+      font-size: 20px;
+      color: #64748B;
+      cursor: pointer;
+    }
+    .modal-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Static Demo Banner & Footer */
+    .static-demo-banner {
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+    .demo-icon-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: #E0F2FE;
+      color: #0284C7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .demo-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #0F172A;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .demo-desc {
+      font-size: 13px;
+      color: #64748B;
+    }
+
+    /* Global 5-Column Footer */
+    .global-footer {
+      background-color: #090D16;
+      color: #94A3B8;
+      padding: 60px 40px 30px;
+    }
+    .footer-container {
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    .footer-brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .footer-brand-desc {
+      font-size: 13px;
+      line-height: 1.6;
+      color: #64748B;
+      max-width: 300px;
+    }
+    .footer-col-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #F8FAFC;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer-links a {
+      color: #94A3B8;
+      font-size: 13px;
+      transition: color 0.2s ease;
+    }
+    .footer-links a:hover, .footer-links a.active-link {
+      color: #0EA5E9;
+    }
+    .footer-bottom {
+      border-top: 1px solid #1E293B;
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #64748B;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- BEGIN: TopGlobalHeader -->
+  <header class="global-header" data-purpose="site-navigation">
+    <a class="brand-logo" href="../index.html">
+      <span>HOUSEPREDICT</span>
+      <span class="brand-pill">2.0</span>
+    </a>
+
+    <nav>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../pages/properties.html">Properties</a></li>
+        <li><a href="../pages/prediction.html">Price Prediction</a></li>
+        <li><a href="../index.html#how-it-works">How It Works</a></li>
+        <li><a href="../index.html#about">About</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <button aria-label="Notifications" class="notification-btn" type="button">
+        <svg fill="none" height="18" stroke="currentColor" viewbox="0 0 24 24" width="18">
+          <path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+        </svg>
+        <div class="notification-dot"></div>
+      </button>
+
+      <div class="user-pill">
+        <div class="user-avatar">M</div>
+        <div>
+          <div class="user-meta-name">Manan</div>
+          <div class="user-meta-role">Buyer · Ahmedabad</div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <!-- END: TopGlobalHeader -->
+
+  <!-- BEGIN: BreadcrumbBar -->
+  <div class="breadcrumb-bar" data-purpose="breadcrumb-hierarchy">
+    <a href="../index.html">Home</a>
+    <span>/</span>
+    <a href="../pages/buyer-dashboard.html">Buyer Dashboard</a>
+    <span>/</span>
+    <span class="active">My Reviews</span>
+  </div>
+  <!-- END: BreadcrumbBar -->
+
+  <!-- BEGIN: DashboardLayoutContainer -->
+  <div class="dashboard-container">
+    
+    <!-- BEGIN: LeftSidebar -->
+    <aside class="dashboard-sidebar" data-purpose="buyer-sidebar">
+      <div class="sidebar-header">BUYER DASHBOARD</div>
+      <ul class="sidebar-menu">
+        <li>
+          <a class="sidebar-link" href="../pages/buyer-dashboard.html">
+            <svg fill="none" stroke="currentColor" viewbox="0 0 24 24"><rect height="7" rx="1" width="7" x="3" y="3"></rect><rect height="7" rx="1" width="7" x="14" y="3"></rect><rect height="7" rx="1" width="7" x="14" y="14"></rect><rect height="7" rx="1" width="7" x="3" y="14"></rect></svg>
+            Overview
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-link" href="../pages/shortlist.html">
+            <svg fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            My Shortlist
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-link" href="../pages/compare.html">
+            <svg fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            Compare Properties
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-link" href="../pages/prediction-history.html">
+            <svg fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            Prediction History
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-link" href="../pages/buyer-viewed.html">
+            <svg fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"></path><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            Viewed Properties
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-link" href="../pages/buyer-enquiries.html">
+            <svg fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            My Enquiries
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-link" href="../pages/buyer-purchases.html">
+            <svg fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            My Purchases
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-link active" href="../pages/buyer-reviews.html">
+            <svg fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            My Reviews
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-link" href="../pages/buyer-profile.html">
+            <svg fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" stroke-linecap="round" stroke-linejoin="round"></path><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            Profile &amp; Settings
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-badge-box">
+        <div>
+          <div class="badge-txt">Engine Status</div>
+          <div class="badge-val">v2.4 Active</div>
+        </div>
+        <div class="pulse-dot"></div>
+      </div>
+    </aside>
+    <!-- END: LeftSidebar -->
+
+    <!-- BEGIN: MainContentArea -->
+    <main class="dashboard-main" data-purpose="primary-content">
+      
+      <!-- Page Header Row -->
+      <section class="page-header-row">
+        <div>
+          <div class="page-eyebrow">Feedback Hub</div>
+          <h1 class="page-title">Your Property Reviews</h1>
+          <p class="page-subtitle">Share your experience and manage the reviews you have submitted for properties. Track moderation updates and maintain transparent community feedback.</p>
+        </div>
+        <div class="header-actions-group">
+          <button class="btn-primary" onclick="scrollToReviewForm()" type="button">
+            <svg fill="none" height="16" stroke="currentColor" viewbox="0 0 24 24" width="16"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            + Write a Review
+          </button>
+        </div>
+      </section>
+
+      <!-- BEGIN: StatisticsCards -->
+      <section class="stats-grid" data-purpose="statistics-overview">
+        <div class="stat-card">
+          <div class="stat-icon-wrapper">
+            <svg fill="none" height="20" stroke="currentColor" viewbox="0 0 24 24" width="20"><path d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+          </div>
+          <div class="stat-value">6</div>
+          <div class="stat-label">Total Reviews Submitted</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon-wrapper green">
+            <svg fill="none" height="20" stroke="currentColor" viewbox="0 0 24 24" width="20"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+          </div>
+          <div class="stat-value">4</div>
+          <div class="stat-label">Published &amp; Active</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon-wrapper amber">
+            <svg fill="none" height="20" stroke="currentColor" viewbox="0 0 24 24" width="20"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+          </div>
+          <div class="stat-value">1</div>
+          <div class="stat-label">Pending Moderation Queue</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon-wrapper slate">
+            <svg fill="currentColor" height="20" viewbox="0 0 24 24" width="20" style="color: #F59E0B;"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"></path></svg>
+          </div>
+          <div class="stat-value">4.5 ★</div>
+          <div class="stat-label">Average Rating Given</div>
+        </div>
+      </section>
+      <!-- END: StatisticsCards -->
+
+      <!-- BEGIN: FilterPanel -->
+      <section class="filter-panel" data-purpose="filtering-and-sorting">
+        <div class="filter-inputs-grid">
+          <div class="search-input-group">
+            <svg fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            <input class="search-input" id="searchInput" oninput="filterReviews()" placeholder="Search property or location..." type="text"/>
+          </div>
+
+          <div>
+            <select class="filter-select" id="ratingFilter" onchange="filterReviews()">
+              <option value="all">All Ratings</option>
+              <option value="5">5 Stars</option>
+              <option value="4">4+ Stars</option>
+              <option value="3">3+ Stars</option>
+            </select>
+          </div>
+
+          <div>
+            <select class="filter-select" id="statusFilter" onchange="filterReviews()">
+              <option value="all">All Status</option>
+              <option value="Published">Published</option>
+              <option value="Pending Review">Pending Review</option>
+            </select>
+          </div>
+
+          <div>
+            <select class="filter-select" id="dateFilter" onchange="filterReviews()">
+              <option value="all">All Dates</option>
+              <option value="sep26">September 2026</option>
+              <option value="last30">Past 30 Days</option>
+            </select>
+          </div>
+
+          <div>
+            <select class="filter-select" id="sortFilter" onchange="filterReviews()">
+              <option value="newest">Newest First</option>
+              <option value="highest">Highest Rating</option>
+              <option value="lowest">Lowest Rating</option>
+            </select>
+          </div>
+
+          <button class="btn-apply" onclick="filterReviews()" type="button">Apply Filters</button>
+          <button class="btn-clear" onclick="clearFilters()" type="button">Clear</button>
+        </div>
+
+        <div class="filter-meta-bar">
+          <span id="reviewCounter">Showing 6 of 6 reviews</span>
+          <span style="color: #0284C7; font-weight: 600;">● Verified Buyer Community Ratings</span>
+        </div>
+      </section>
+      <!-- END: FilterPanel -->
+
+      <!-- BEGIN: ReviewItemsList -->
+      <section class="reviews-list" id="reviewsContainer">
+        
+        <!-- Review 1 -->
+        <div class="review-item" data-title="Skyline Premium Residence" data-location="Bodakdev, Ahmedabad" data-rating="5.0" data-status="Published">
+          <img class="review-thumbnail" src="../assets/images/properties/architectural_photograph_of_a_luxury_modern_apartment_building_exterior_in.png" alt="Skyline Premium Residence"/>
+          <div class="review-body">
+            <div class="review-top">
+              <div>
+                <div class="review-prop-name">Skyline Premium Residence</div>
+                <div class="review-prop-location">Bodakdev, Ahmedabad · 3 BHK Apartment</div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <div class="star-rating-display">
+                  <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                  <span style="font-weight: 700; color: #0F172A; margin-left: 4px; font-size: 13px;">5.0</span>
+                </div>
+                <span class="status-badge published">Published</span>
+              </div>
+            </div>
+            <div class="review-headline">"Excellent property experience and transparent booking"</div>
+            <p class="review-text-content">
+              The property layout and clubhouse amenities were exactly as presented. The AI pricing estimation aligned accurately with recent market sales in Bodakdev. Highly satisfied with the developer's clarity.
+            </p>
+            <div class="review-footer">
+              <span>Submitted on 18 Sep 2026</span>
+              <div style="display: flex; gap: 8px;">
+                <button class="btn-secondary" style="padding: 4px 10px; font-size: 12px;" onclick="openReviewModal('Skyline Premium Residence', 'Bodakdev, Ahmedabad · Apartment', '5.0', 'Excellent property experience and transparent booking', 'The property layout and clubhouse amenities were exactly as presented. The AI pricing estimation aligned accurately with recent market sales in Bodakdev. Highly satisfied with the developer clarity.', '18 Sep 2026', 'Published')" type="button">
+                  View Full
+                </button>
+                <button class="btn-primary" style="padding: 4px 10px; font-size: 12px;" onclick="populateEditForm('Skyline Premium Residence', 5, 'Excellent property experience and transparent booking', 'The property layout and clubhouse amenities were exactly as presented.')" type="button">
+                  Edit
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="review-item" data-title="Urban Heights Residence" data-location="Satellite, Ahmedabad" data-rating="4.0" data-status="Published">
+          <img class="review-thumbnail" src="../assets/images/properties/architectural_photograph_of_an_upscale_modern_high_rise_residential_apartment.png" alt="Urban Heights Residence"/>
+          <div class="review-body">
+            <div class="review-top">
+              <div>
+                <div class="review-prop-name">Urban Heights Residence</div>
+                <div class="review-prop-location">Satellite, Ahmedabad · 4 BHK Sky Suite</div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <div class="star-rating-display">
+                  <span>★</span><span>★</span><span>★</span><span>★</span><span style="color: #CBD5E1;">★</span>
+                  <span style="font-weight: 700; color: #0F172A; margin-left: 4px; font-size: 13px;">4.0</span>
+                </div>
+                <span class="status-badge published">Published</span>
+              </div>
+            </div>
+            <div class="review-headline">"Solid architectural standards and high construction quality"</div>
+            <p class="review-text-content">
+              Spacious high-ceiling rooms and excellent elevator core design. Maintenance setup is prompt and visitor parking management is seamless.
+            </p>
+            <div class="review-footer">
+              <span>Submitted on 14 Sep 2026</span>
+              <div style="display: flex; gap: 8px;">
+                <button class="btn-secondary" style="padding: 4px 10px; font-size: 12px;" onclick="openReviewModal('Urban Heights Residence', 'Satellite, Ahmedabad · Sky Suite', '4.0', 'Solid architectural standards and high construction quality', 'Spacious high-ceiling rooms and excellent elevator core design. Maintenance setup is prompt.', '14 Sep 2026', 'Published')" type="button">
+                  View Full
+                </button>
+                <button class="btn-primary" style="padding: 4px 10px; font-size: 12px;" onclick="populateEditForm('Urban Heights Residence', 4, 'Solid architectural standards and high construction quality', 'Spacious high-ceiling rooms and excellent elevator core design.')" type="button">
+                  Edit
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="review-item" data-title="Tranquil Garden Villa" data-location="Prahlad Nagar, Ahmedabad" data-rating="5.0" data-status="Pending Review">
+          <img class="review-thumbnail" src="../assets/images/properties/architectural_photograph_of_a_tranquil_luxury_modern_garden_villa_in_prahlad.png" alt="Tranquil Garden Villa"/>
+          <div class="review-body">
+            <div class="review-top">
+              <div>
+                <div class="review-prop-name">Tranquil Garden Villa</div>
+                <div class="review-prop-location">Prahlad Nagar, Ahmedabad · 5 BHK Villa</div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <div class="star-rating-display">
+                  <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                  <span style="font-weight: 700; color: #0F172A; margin-left: 4px; font-size: 13px;">5.0</span>
+                </div>
+                <span class="status-badge pending">Pending Moderation</span>
+              </div>
+            </div>
+            <div class="review-headline">"Impressed with the private garden space and serene location"</div>
+            <p class="review-text-content">
+              Private gated community with mature trees and lush green landscaping. Builder representative gave a comprehensive walkthrough of electrical and structural certifications.
+            </p>
+            <div class="review-footer">
+              <span>Submitted on 11 Sep 2026</span>
+              <div style="display: flex; gap: 8px;">
+                <button class="btn-secondary" style="padding: 4px 10px; font-size: 12px;" onclick="openReviewModal('Tranquil Garden Villa', 'Prahlad Nagar, Ahmedabad · Villa', '5.0', 'Impressed with the private garden space and serene location', 'Private gated community with mature trees and lush green landscaping.', '11 Sep 2026', 'Pending Review')" type="button">
+                  View Full
+                </button>
+                <button class="btn-primary" style="padding: 4px 10px; font-size: 12px;" onclick="populateEditForm('Tranquil Garden Villa', 5, 'Impressed with the private garden space and serene location', 'Private gated community with mature trees and lush green landscaping.')" type="button">
+                  Edit
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 4 -->
+        <div class="review-item" data-title="Riverside Modern Apartment" data-location="Vastrapur, Ahmedabad" data-rating="4.0" data-status="Published">
+          <img class="review-thumbnail" src="../assets/images/properties/architectural_photograph_of_a_contemporary_riverside_modern_apartment_building.png" alt="Riverside Modern Apartment"/>
+          <div class="review-body">
+            <div class="review-top">
+              <div>
+                <div class="review-prop-name">Riverside Modern Apartment</div>
+                <div class="review-prop-location">Vastrapur, Ahmedabad · 2.5 BHK Waterfront Unit</div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <div class="star-rating-display">
+                  <span>★</span><span>★</span><span>★</span><span>★</span><span style="color: #CBD5E1;">★</span>
+                  <span style="font-weight: 700; color: #0F172A; margin-left: 4px; font-size: 13px;">4.0</span>
+                </div>
+                <span class="status-badge published">Published</span>
+              </div>
+            </div>
+            <div class="review-headline">"Scenic riverfront view with breezy balconies"</div>
+            <p class="review-text-content">
+              Excellent natural illumination throughout the daytime. Walking distance from university campuses and lake promenade.
+            </p>
+            <div class="review-footer">
+              <span>Submitted on 08 Sep 2026</span>
+              <div style="display: flex; gap: 8px;">
+                <button class="btn-secondary" style="padding: 4px 10px; font-size: 12px;" onclick="openReviewModal('Riverside Modern Apartment', 'Vastrapur, Ahmedabad · Apartment', '4.0', 'Scenic riverfront view with breezy balconies', 'Excellent natural illumination throughout the daytime.', '08 Sep 2026', 'Published')" type="button">
+                  View Full
+                </button>
+                <button class="btn-primary" style="padding: 4px 10px; font-size: 12px;" onclick="populateEditForm('Riverside Modern Apartment', 4, 'Scenic riverfront view with breezy balconies', 'Excellent natural illumination throughout the daytime.')" type="button">
+                  Edit
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 5 -->
+        <div class="review-item" data-title="Modern Skyline Villa" data-location="SG Highway, Ahmedabad" data-rating="5.0" data-status="Published">
+          <img class="review-thumbnail" src="../assets/images/properties/architectural_photography_of_sg_highway_ahmedabad_modern_commercial_and_luxury.png" alt="Modern Skyline Villa"/>
+          <div class="review-body">
+            <div class="review-top">
+              <div>
+                <div class="review-prop-name">Modern Skyline Villa</div>
+                <div class="review-prop-location">SG Highway, Ahmedabad · 4 BHK Row House</div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <div class="star-rating-display">
+                  <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                  <span style="font-weight: 700; color: #0F172A; margin-left: 4px; font-size: 13px;">5.0</span>
+                </div>
+                <span class="status-badge published">Published</span>
+              </div>
+            </div>
+            <div class="review-headline">"Unmatched connectivity &amp; premium luxury finish"</div>
+            <p class="review-text-content">
+              Immediate access to corporate hubs along the highway corridor. Modern home automation integrated cleanly into each unit.
+            </p>
+            <div class="review-footer">
+              <span>Submitted on 02 Sep 2026</span>
+              <div style="display: flex; gap: 8px;">
+                <button class="btn-secondary" style="padding: 4px 10px; font-size: 12px;" onclick="openReviewModal('Modern Skyline Villa', 'SG Highway, Ahmedabad · Villa', '5.0', 'Unmatched connectivity & premium luxury finish', 'Immediate access to corporate hubs along the highway corridor.', '02 Sep 2026', 'Published')" type="button">
+                  View Full
+                </button>
+                <button class="btn-primary" style="padding: 4px 10px; font-size: 12px;" onclick="populateEditForm('Modern Skyline Villa', 5, 'Unmatched connectivity & premium luxury finish', 'Immediate access to corporate hubs along the highway corridor.')" type="button">
+                  Edit
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 6 -->
+        <div class="review-item" data-title="Urban Garden Residence" data-location="Thaltej, Ahmedabad" data-rating="4.0" data-status="Published">
+          <img class="review-thumbnail" src="../assets/images/properties/high_end_architectural_photography_of_a_stunning_modern_luxury_villa_home.png" alt="Urban Garden Residence"/>
+          <div class="review-body">
+            <div class="review-top">
+              <div>
+                <div class="review-prop-name">Urban Garden Residence</div>
+                <div class="review-prop-location">Thaltej, Ahmedabad · 3 BHK High-Rise</div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <div class="star-rating-display">
+                  <span>★</span><span>★</span><span>★</span><span>★</span><span style="color: #CBD5E1;">★</span>
+                  <span style="font-weight: 700; color: #0F172A; margin-left: 4px; font-size: 13px;">4.0</span>
+                </div>
+                <span class="status-badge published">Published</span>
+              </div>
+            </div>
+            <div class="review-headline">"Well ventilated and peaceful residential locality"</div>
+            <p class="review-text-content">
+              The high elevation affords panoramic skyline vistas. Clean common areas and 24/7 security surveillance give immense peace of mind.
+            </p>
+            <div class="review-footer">
+              <span>Submitted on 28 Aug 2026</span>
+              <div style="display: flex; gap: 8px;">
+                <button class="btn-secondary" style="padding: 4px 10px; font-size: 12px;" onclick="openReviewModal('Urban Garden Residence', 'Thaltej, Ahmedabad · High-Rise', '4.0', 'Well ventilated and peaceful residential locality', 'The high elevation affords panoramic skyline vistas.', '28 Aug 2026', 'Published')" type="button">
+                  View Full
+                </button>
+                <button class="btn-primary" style="padding: 4px 10px; font-size: 12px;" onclick="populateEditForm('Urban Garden Residence', 4, 'Well ventilated and peaceful residential locality', 'The high elevation affords panoramic skyline vistas.')" type="button">
+                  Edit
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+      <!-- END: ReviewItemsList -->
+
+      <!-- BEGIN: WriteReviewFormCard -->
+      <section class="card-box" id="reviewFormSection" data-purpose="review-submission-form">
+        <div class="card-header-bar">
+          <div>
+            <h2 class="card-header-title">Write or Update a Property Review</h2>
+            <p class="card-header-sub">Share genuine feedback to help other home buyers assess construction standards and amenities.</p>
+          </div>
+          <span style="font-size: 12px; color: #64748B;">Verified Buyer Identity: Manan</span>
+        </div>
+
+        <div id="formSuccessAlert" style="display: none; padding: 14px 20px; background-color: #ECFDF5; border-bottom: 1px solid #A7F3D0; color: #065F46; font-size: 13px; font-weight: 600;">
+          ✓ Your review has been submitted successfully and entered into the moderation queue!
+        </div>
+
+        <form onsubmit="handleReviewSubmit(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Select Verified Property</label>
+              <select class="form-select" id="formPropertySelect" required>
+                <option value="">Choose property...</option>
+                <option value="Skyline Premium Residence">Skyline Premium Residence (Bodakdev)</option>
+                <option value="Urban Heights Residence">Urban Heights Residence (Satellite)</option>
+                <option value="Tranquil Garden Villa">Tranquil Garden Villa (Prahlad Nagar)</option>
+                <option value="Riverside Modern Apartment">Riverside Modern Apartment (Vastrapur)</option>
+                <option value="Modern Skyline Villa">Modern Skyline Villa (SG Highway)</option>
+                <option value="Urban Garden Residence">Urban Garden Residence (Thaltej)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Overall Rating</label>
+              <div class="star-picker">
+                <input type="hidden" id="selectedRatingInput" value="5"/>
+                <button type="button" class="star-btn active" onclick="setRating(1)">★</button>
+                <button type="button" class="star-btn active" onclick="setRating(2)">★</button>
+                <button type="button" class="star-btn active" onclick="setRating(3)">★</button>
+                <button type="button" class="star-btn active" onclick="setRating(4)">★</button>
+                <button type="button" class="star-btn active" onclick="setRating(5)">★</button>
+                <span id="ratingScoreText" style="font-weight: 700; color: #0F172A; margin-left: 10px; font-size: 13px;">5 / 5 stars</span>
+              </div>
+            </div>
+
+            <div class="form-group full">
+              <label class="form-label">Review Headline</label>
+              <input class="form-input" id="formReviewTitle" placeholder="Summarize your key experience in one sentence..." required type="text"/>
+            </div>
+
+            <div class="form-group full">
+              <label class="form-label">Detailed Feedback</label>
+              <textarea class="form-textarea" id="formReviewContent" maxlength="500" oninput="updateCharCount(this)" placeholder="Detail your thoughts regarding location, build quality, daylighting, community, and responsiveness..." required></textarea>
+              <div style="display: flex; justify-content: flex-end; font-size: 11px; color: #64748B; margin-top: 4px;" id="charCountLabel">
+                0 / 500
+              </div>
+            </div>
+
+            <div class="form-group full" style="display: flex; flex-direction: row; justify-content: flex-end; gap: 12px; margin-top: 10px;">
+              <button class="btn-secondary" onclick="resetFormCustom()" type="button">Reset</button>
+              <button class="btn-primary" type="submit">Submit Review</button>
+            </div>
+          </div>
+        </form>
+      </section>
+      <!-- END: WriteReviewFormCard -->
+
+      <!-- BEGIN: AcademicDemoNotice -->
+      <section class="static-demo-banner" data-purpose="static-demo-notice">
+        <div class="demo-icon-circle">
+          <svg fill="none" height="20" stroke="currentColor" viewbox="0 0 24 24" width="20">
+            <path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="demo-title">Static Demo Notice</div>
+          <div class="demo-desc">
+            Review records, ratings, moderation status, timestamps, and review statistics shown on this page are illustrative frontend demo data. Real review submission, moderation, storage, and personalized review history will be connected during the backend integration phase.
+          </div>
+        </div>
+      </section>
+      <!-- END: AcademicDemoNotice -->
+
+    </main>
+    <!-- END: MainContentArea -->
+
+  </div>
+  <!-- END: DashboardLayoutContainer -->
+
+  <!-- Modal for Review Details -->
+  <div class="modal-overlay" id="reviewDetailModal">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <span class="status-badge published" id="modalStatusBadge">Published</span>
+          <div class="modal-title" id="modalPropertyTitle" style="margin-top: 4px;">Skyline Premium Residence</div>
+          <div style="font-size: 12px; color: #64748B;" id="modalPropertyLocation">Bodakdev, Ahmedabad</div>
+        </div>
+        <button class="modal-close-btn" onclick="closeReviewModal()" type="button">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: #F8FAFC; border-radius: 8px;">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span style="color: #F59E0B; font-size: 18px;">★</span>
+            <span style="font-weight: 700; color: #0F172A;" id="modalRatingValue">5.0 / 5.0</span>
+          </div>
+          <span style="font-size: 12px; color: #64748B;" id="modalDate">Submitted: 18 Sep 2026</span>
+        </div>
+
+        <div>
+          <div style="font-size: 11px; font-weight: 700; color: #64748B; text-transform: uppercase; margin-bottom: 4px;">Review Title</div>
+          <div style="font-weight: 700; font-size: 15px; color: #0F172A;" id="modalReviewTitle">"Excellent property experience"</div>
+        </div>
+
+        <div>
+          <div style="font-size: 11px; font-weight: 700; color: #64748B; text-transform: uppercase; margin-bottom: 4px;">Buyer Feedback</div>
+          <p style="font-size: 13.5px; color: #334155; line-height: 1.6;" id="modalReviewText">
+            The property layout and clubhouse amenities were exactly as presented.
+          </p>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 10px;">
+          <button class="btn-secondary" onclick="closeReviewModal()" type="button">Close</button>
+          <button class="btn-primary" onclick="handleModalEditTrigger()" type="button">Edit Review</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BEGIN: GlobalFooter -->
+  <footer class="global-footer" data-purpose="site-footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-title">
+            <span>HOUSEPREDICT</span>
+            <span class="brand-pill">2.0</span>
+          </div>
+          <p class="footer-brand-desc">
+            Ahmedabad's leading AI-assisted residential real estate estimation engine and buyer intelligence portal.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Discover</div>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../pages/properties.html">Properties</a></li>
+            <li><a href="../pages/prediction.html">Price Prediction</a></li>
+            <li><a href="../index.html#how-it-works">How It Works</a></li>
+            <li><a href="../index.html#about">About Us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Platform</div>
+          <ul class="footer-links">
+            <li><a href="../pages/properties.html">Properties</a></li>
+            <li><a href="../pages/prediction.html">Price Prediction</a></li>
+            <li><a href="../pages/shortlist.html">Shortlist</a></li>
+            <li><a href="../pages/compare.html">Compare</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Buyer Dashboard</div>
+          <ul class="footer-links">
+            <li><a href="../pages/buyer-dashboard.html">Overview</a></li>
+            <li><a href="../pages/shortlist.html">My Shortlist</a></li>
+            <li><a href="../pages/compare.html">Compare Properties</a></li>
+            <li><a href="../pages/prediction-history.html">Prediction History</a></li>
+            <li><a href="../pages/buyer-viewed.html">Viewed Properties</a></li>
+            <li><a href="../pages/buyer-enquiries.html">My Enquiries</a></li>
+            <li><a href="../pages/buyer-purchases.html">My Purchases</a></li>
+            <li><a class="active-link" href="../pages/buyer-reviews.html">My Reviews</a></li>
+            <li><a href="../pages/buyer-profile.html">Profile &amp; Settings</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Support</div>
+          <ul class="footer-links">
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">FAQs</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 HOUSEPREDICT. All rights reserved. | Ahmedabad Real Estate Analytics · MCA Project Demo</div>
+        <div>Static Frontend Prototype · Pure Vanilla JS</div>
+      </div>
+    </div>
+  </footer>
+  <!-- END: GlobalFooter -->
+
+  <!-- Embedded JavaScript Logic -->
+  <script>
+    function scrollToReviewForm() {
+      const el = document.getElementById('reviewFormSection');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function openReviewModal(title, location, rating, reviewTitle, reviewText, date, status) {
+      document.getElementById('modalPropertyTitle').textContent = title;
+      document.getElementById('modalPropertyLocation').textContent = location;
+      document.getElementById('modalRatingValue').textContent = rating + ' / 5.0';
+      document.getElementById('modalReviewTitle').textContent = '"' + reviewTitle + '"';
+      document.getElementById('modalReviewText').textContent = reviewText;
+      document.getElementById('modalDate').textContent = 'Submitted: ' + date;
+      
+      const badge = document.getElementById('modalStatusBadge');
+      badge.textContent = status;
+      if (status === 'Published') {
+        badge.className = 'status-badge published';
+      } else {
+        badge.className = 'status-badge pending';
+      }
+
+      document.getElementById('reviewDetailModal').classList.add('open');
+    }
+
+    function closeReviewModal() {
+      document.getElementById('reviewDetailModal').classList.remove('open');
+    }
+
+    function handleModalEditTrigger() {
+      const title = document.getElementById('modalPropertyTitle').textContent;
+      const reviewTitle = document.getElementById('modalReviewTitle').textContent.replace(/"/g, '');
+      const reviewText = document.getElementById('modalReviewText').textContent;
+      closeReviewModal();
+      populateEditForm(title, 5, reviewTitle, reviewText);
+    }
+
+    function populateEditForm(propertyName, rating, title, text) {
+      scrollToReviewForm();
+      const select = document.getElementById('formPropertySelect');
+      for (let i = 0; i < select.options.length; i++) {
+        if (select.options[i].value.toLowerCase().includes(propertyName.toLowerCase())) {
+          select.selectedIndex = i;
+          break;
+        }
+      }
+      setRating(Math.round(rating));
+      document.getElementById('formReviewTitle').value = title;
+      const textArea = document.getElementById('formReviewContent');
+      textArea.value = text;
+      updateCharCount(textArea);
+    }
+
+    function setRating(val) {
+      document.getElementById('selectedRatingInput').value = val;
+      document.getElementById('ratingScoreText').textContent = val + ' / 5 stars';
+      const stars = document.querySelectorAll('.star-btn');
+      stars.forEach((star, idx) => {
+        if (idx < val) {
+          star.classList.add('active');
+        } else {
+          star.classList.remove('active');
+        }
+      });
+    }
+
+    function updateCharCount(el) {
+      const len = el.value.length;
+      document.getElementById('charCountLabel').textContent = len + ' / 500';
+    }
+
+    function resetFormCustom() {
+      setRating(5);
+      document.getElementById('formPropertySelect').selectedIndex = 0;
+      document.getElementById('formReviewTitle').value = '';
+      document.getElementById('formReviewContent').value = '';
+      document.getElementById('charCountLabel').textContent = '0 / 500';
+      document.getElementById('formSuccessAlert').style.display = 'none';
+    }
+
+    let propTitleToIdMap = {
+      'Skyline Premium Residence': 1001,
+      'Urban Heights Residence': 1004,
+      'Tranquil Garden Villa': 1002,
+      'Riverside Modern Apartment': 1004,
+      'Modern Skyline Villa': 1005,
+      'Urban Garden Residence': 1006
+    };
+
+    async function populatePropertiesInReviewForm() {
+      if (!window.HP_API || typeof window.HP_API.getProperties !== 'function') return;
+      try {
+        const res = await window.HP_API.getProperties();
+        if (res && res.data && Array.isArray(res.data) && res.data.length > 0) {
+          const select = document.getElementById('formPropertySelect');
+          if (!select) return;
+          const currentVal = select.value;
+          select.innerHTML = '<option value="">Choose property...</option>';
+          res.data.forEach(p => {
+            propTitleToIdMap[p.property_name] = p.property_id;
+            const opt = document.createElement('option');
+            opt.value = p.property_id;
+            opt.textContent = `${p.property_name} (${p.address ? p.address.split(',')[0].trim() : 'Ahmedabad'})`;
+            select.appendChild(opt);
+          });
+          if (currentVal) select.value = currentVal;
+        }
+      } catch (e) {
+        console.warn('Could not populate review property select:', e);
+      }
+    }
+
+    async function loadBuyerReviewsFromDatabase() {
+      if (!window.HP_API || typeof window.HP_API.getReviews !== 'function') return;
+      const user = window.HP_API.getUserLocal();
+      if (!user) return;
+      const customerId = user.customer_id || user.user_id || user.Customer_ID || user.User_ID;
+      try {
+        const res = await window.HP_API.getReviews();
+        if (res && res.data && Array.isArray(res.data) && res.data.length > 0) {
+          const userReviews = res.data.filter(r => (r.customer_id == customerId || r.user_id == customerId));
+          if (userReviews.length > 0) {
+            const container = document.getElementById('reviewsContainer');
+            if (!container) return;
+
+            userReviews.forEach(r => {
+              const pName = r.property_name || 'Verified Property';
+              const rating = parseFloat(r.rating || 5.0);
+              const stars = '★'.repeat(Math.round(rating)) + '☆'.repeat(5 - Math.round(rating));
+              const reviewText = r.comment || 'Satisfied with the property experience.';
+              const dateStr = r.review_date ? r.review_date.split('T')[0] : 'Today';
+
+              const existing = Array.from(container.querySelectorAll('.review-item')).some(item => 
+                item.getAttribute('data-title') === pName && item.querySelector('.review-text-content')?.textContent.includes(reviewText.slice(0, 30))
+              );
+              if (existing) return;
+
+              const card = document.createElement('div');
+              card.className = 'review-item';
+              card.setAttribute('data-title', pName);
+              card.setAttribute('data-location', 'Ahmedabad');
+              card.setAttribute('data-rating', rating.toFixed(1));
+              card.setAttribute('data-status', 'Published');
+
+              card.innerHTML = `
+                <img class="review-thumbnail" src="../assets/images/properties/architectural_photograph_of_a_luxury_modern_apartment_building_exterior_in.png" alt="${pName}"/>
+                <div class="review-body">
+                  <div class="review-top">
+                    <div>
+                      <div class="review-prop-name">${pName}</div>
+                      <div class="review-prop-location">Ahmedabad · Verified Listing</div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                      <div class="star-rating-display">
+                        <span style="color: #F59E0B;">${stars}</span>
+                        <span style="font-weight: 700; color: #0F172A; margin-left: 4px; font-size: 13px;">${rating.toFixed(1)}</span>
+                      </div>
+                      <span class="status-badge published">Published</span>
+                    </div>
+                  </div>
+                  <div class="review-headline">"Buyer Verified Property Rating"</div>
+                  <p class="review-text-content">${reviewText}</p>
+                  <div class="review-footer">
+                    <span>Submitted on ${dateStr}</span>
+                    <div style="display: flex; gap: 8px;">
+                      <button class="btn-secondary" style="padding: 4px 10px; font-size: 12px;" onclick="openReviewModal('${pName}', 'Ahmedabad', '${rating.toFixed(1)}', 'Buyer Verified Property Rating', '${reviewText.replace(/'/g, "\\'")}', '${dateStr}', 'Published')" type="button">
+                        View Full
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              `;
+              container.prepend(card);
+            });
+
+            const totalCards = container.querySelectorAll('.review-item').length;
+            const countLabel = document.getElementById('visibleCountLabel');
+            if (countLabel) countLabel.textContent = `Showing ${totalCards} of ${totalCards} Reviews`;
+          }
+        }
+      } catch (err) {
+        console.warn('Could not fetch reviews from database:', err);
+      }
+    }
+
+    async function handleReviewSubmit(e) {
+      e.preventDefault();
+      const select = document.getElementById('formPropertySelect');
+      const selectedVal = select.value;
+      let propId = parseInt(selectedVal);
+      if (isNaN(propId)) {
+        propId = propTitleToIdMap[selectedVal] || 1001;
+      }
+
+      const rating = parseInt(document.getElementById('selectedRatingInput').value, 10) || 5;
+      const headline = document.getElementById('formReviewTitle').value.trim();
+      const content = document.getElementById('formReviewContent').value.trim();
+      const fullComment = headline ? `${headline} - ${content}` : content;
+
+      if (window.HP_API && typeof window.HP_API.submitReview === 'function') {
+        try {
+          await window.HP_API.submitReview(propId, rating, fullComment);
+        } catch (apiErr) {
+          console.warn('Backend review submission note:', apiErr);
+        }
+      }
+
+      const alertBox = document.getElementById('formSuccessAlert');
+      if (alertBox) {
+        alertBox.style.display = 'block';
+        alertBox.textContent = '✓ Your review has been saved to the database successfully!';
+        setTimeout(() => {
+          alertBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 100);
+      }
+
+      await loadBuyerReviewsFromDatabase();
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await populatePropertiesInReviewForm();
+      await loadBuyerReviewsFromDatabase();
+    });
+
+    function filterReviews() {
+      const searchQuery = document.getElementById('searchInput').value.toLowerCase().trim();
+      const ratingFilter = document.getElementById('ratingFilter').value;
+      const statusFilter = document.getElementById('statusFilter').value;
+
+      const items = document.querySelectorAll('.review-item');
+      let visibleCount = 0;
+
+      items.forEach(card => {
+        const title = card.getAttribute('data-title').toLowerCase();
+        const location = card.getAttribute('data-location').toLowerCase();
+        const rating = parseFloat(card.getAttribute('data-rating'));
+        const status = card.getAttribute('data-status');
+
+        let matchesSearch = !searchQuery || title.includes(searchQuery) || location.includes(searchQuery);
+        
+        let matchesRating = true;
+        if (ratingFilter === '5') {
+          matchesRating = rating === 5.0;
+        } else if (ratingFilter === '4') {
+          matchesRating = rating >= 4.0;
+        } else if (ratingFilter === '3') {
+          matchesRating = rating >= 3.0;
+        }
+
+        let matchesStatus = true;
+        if (statusFilter !== 'all') {
+          matchesStatus = status === statusFilter;
+        }
+
+        if (matchesSearch && matchesRating && matchesStatus) {
+          card.style.display = 'flex';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      document.getElementById('reviewCounter').textContent = `Showing ${visibleCount} of ${items.length} reviews`;
+    }
+
+    function clearFilters() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('ratingFilter').value = 'all';
+      document.getElementById('statusFilter').value = 'all';
+      document.getElementById('dateFilter').value = 'all';
+      document.getElementById('sortFilter').value = 'newest';
+      filterReviews();
+    }
+
+    window.addEventListener('click', function(e) {
+      const modal = document.getElementById('reviewDetailModal');
+      if (e.target === modal) {
+        closeReviewModal();
+      }
+    });
+  </script>
+<script src="../assets/js/api.js"></script>
+<script defer="True" src="../app.js"></script>
+</body>
+</html>

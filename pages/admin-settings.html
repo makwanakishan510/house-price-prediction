@@ -1,0 +1,2048 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HOUSEPREDICT 2.0 - Administrator System Settings</title>
+<style>
+    /* Global Reset & Box Sizing */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    /* Layout Framework */
+    .app-container {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* TOP NAVBAR */
+    .top-navbar {
+      background-color: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      padding: 0 2rem;
+    }
+
+    .navbar-inner {
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+      color: #0b192c;
+    }
+
+    .brand-logo-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1rem;
+      box-shadow: 0 2px 6px rgba(14, 165, 233, 0.35);
+    }
+
+    .version-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #0284c7;
+      background: #e0f2fe;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      margin-left: 0.2rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+    }
+
+    .nav-link {
+      font-size: 0.925rem;
+      font-weight: 500;
+      color: #475569;
+      transition: color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      color: #0284c7;
+    }
+
+    .navbar-right {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .notification-btn {
+      position: relative;
+      background: transparent;
+      border: 1px solid #e2e8f0;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #475569;
+      transition: all 0.15s ease;
+    }
+
+    .notification-btn:hover {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+
+    .notif-dot {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 8px;
+      height: 8px;
+      background-color: #ef4444;
+      border: 2px solid #ffffff;
+      border-radius: 50%;
+    }
+
+    .admin-chip {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.3rem 0.6rem 0.3rem 0.3rem;
+      border-radius: 40px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+
+    .avatar-circle {
+      width: 34px;
+      height: 34px;
+      background-color: #0b192c;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .admin-chip-info {
+      line-height: 1.2;
+    }
+
+    .admin-name {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .admin-role {
+      font-size: 0.725rem;
+      color: #64748b;
+    }
+
+    /* BREADCRUMB */
+    .breadcrumb-bar {
+      background-color: #ffffff;
+      border-bottom: 1px solid #f1f5f9;
+      padding: 0.75rem 2rem;
+    }
+
+    .breadcrumb-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      font-size: 0.825rem;
+      color: #64748b;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .breadcrumb-inner a:hover {
+      color: #0284c7;
+    }
+
+    .breadcrumb-sep {
+      color: #cbd5e1;
+    }
+
+    .breadcrumb-active {
+      color: #0284c7;
+      font-weight: 600;
+    }
+
+    /* MAIN CONTENT AREA */
+    .main-wrapper {
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 2rem;
+      flex: 1;
+    }
+
+    /* ADMIN SIDEBAR */
+    .admin-sidebar {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.5rem 1rem;
+      height: fit-content;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+
+    .sidebar-heading {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94a3b8;
+      padding: 0 0.75rem 0.85rem;
+      border-bottom: 1px solid #f1f5f9;
+      margin-bottom: 0.75rem;
+    }
+
+    .sidebar-menu {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .sidebar-item a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.65rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #475569;
+      transition: all 0.15s ease;
+    }
+
+    .sidebar-item-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .sidebar-item svg {
+      width: 18px;
+      height: 18px;
+      stroke-width: 2;
+      color: #64748b;
+    }
+
+    .sidebar-item a:hover {
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+
+    .sidebar-item.active a {
+      background-color: #0284c7;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .sidebar-item.active svg {
+      color: #ffffff;
+    }
+
+    .sidebar-badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.15rem 0.45rem;
+      border-radius: 20px;
+      background: #f1f5f9;
+      color: #64748b;
+    }
+
+    .sidebar-item.active .sidebar-badge {
+      background: rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+    }
+
+    .sidebar-badge.demo-badge {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    /* DASHBOARD CONTENT */
+    .dashboard-content {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+      min-width: 0;
+    }
+
+    /* PAGE HEADER */
+    .page-header {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.75rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+
+    .eyebrow {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #0284c7;
+      margin-bottom: 0.35rem;
+    }
+
+    .page-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.4rem;
+    }
+
+    .page-subtitle {
+      font-size: 0.925rem;
+      color: #64748b;
+      max-width: 680px;
+      margin-bottom: 0.85rem;
+    }
+
+    .header-chips {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.3rem 0.65rem;
+      border-radius: 20px;
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #e2e8f0;
+    }
+
+    .status-chip.demo-config {
+      background: #eff6ff;
+      color: #0284c7;
+      border-color: #bae6fd;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      background-color: #10b981;
+      border-radius: 50%;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.15rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background-color: #0284c7;
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: #0369a1;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.25);
+    }
+
+    .btn-secondary {
+      background-color: #ffffff;
+      color: #334155;
+      border-color: #cbd5e1;
+    }
+
+    .btn-secondary:hover {
+      background-color: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    /* SETTINGS NAVIGATION TABS */
+    .settings-nav-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 0.5rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+
+    .settings-tabs {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .settings-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.25rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #64748b;
+      background: transparent;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: #0f172a;
+      background: #f8fafc;
+    }
+
+    .tab-btn.active {
+      color: #0284c7;
+      background: #e0f2fe;
+    }
+
+    .tab-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* SETTINGS SECTIONS WRAPPER */
+    .settings-panel-content {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    .tab-pane {
+      display: none;
+    }
+
+    .tab-pane.active {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    /* CARDS */
+    .settings-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+
+    .card-header-area {
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 0.25rem;
+    }
+
+    .card-desc {
+      font-size: 0.875rem;
+      color: #64748b;
+    }
+
+    /* FORM STYLES */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .form-grid.full-width {
+      grid-template-columns: 1fr;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .form-group.col-span-2 {
+      grid-column: span 2;
+    }
+
+    .form-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 0.65rem 0.9rem;
+      font-size: 0.9rem;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background-color: #ffffff;
+      color: #0f172a;
+      outline: none;
+      transition: all 0.15s ease;
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #0284c7;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .form-hint {
+      font-size: 0.775rem;
+      color: #64748b;
+    }
+
+    .form-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    /* TOGGLE SWITCHES & ROWS */
+    .toggle-list {
+      display: flex;
+      flex-direction: column;
+      divide-y: 1px solid #f1f5f9;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.15rem 0;
+      gap: 1.5rem;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .toggle-row:last-child {
+      border-bottom: none;
+    }
+
+    .toggle-info {
+      flex: 1;
+    }
+
+    .toggle-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #0f172a;
+      margin-bottom: 0.2rem;
+    }
+
+    .toggle-desc {
+      font-size: 0.825rem;
+      color: #64748b;
+    }
+
+    /* Custom Toggle Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #cbd5e1;
+      transition: .25s;
+      border-radius: 24px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .25s;
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+
+    input:checked + .slider {
+      background-color: #0284c7;
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(22px);
+    }
+
+    /* SECURITY LIST & STATUS BADGES */
+    .security-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .security-table th {
+      text-align: left;
+      font-size: 0.775rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748b;
+      padding: 0.75rem 1rem;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .security-table td {
+      padding: 1rem;
+      font-size: 0.875rem;
+      border-bottom: 1px solid #f1f5f9;
+      color: #1e293b;
+    }
+
+    .security-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 20px;
+    }
+
+    .badge-enabled {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .badge-neutral {
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .badge-warning {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .badge-info {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    /* INFO CALLOUT NOTE */
+    .info-callout {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      margin-top: 1.25rem;
+    }
+
+    .info-callout svg {
+      width: 20px;
+      height: 20px;
+      color: #0284c7;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .info-callout p {
+      font-size: 0.825rem;
+      color: #0369a1;
+      line-height: 1.45;
+    }
+
+    /* ADMIN PROFILE STYLING */
+    .admin-profile-card-grid {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .profile-avatar-display {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 1.5rem;
+      background: #f8fafc;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .avatar-large {
+      width: 84px;
+      height: 84px;
+      background: #0b192c;
+      color: #ffffff;
+      font-size: 2.5rem;
+      font-weight: 800;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.85rem;
+      box-shadow: 0 4px 10px rgba(11, 25, 44, 0.15);
+    }
+
+    .profile-name-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .profile-role-sub {
+      font-size: 0.825rem;
+      color: #64748b;
+      margin-bottom: 0.65rem;
+    }
+
+    .profile-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .meta-label {
+      font-size: 0.775rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #64748b;
+    }
+
+    .meta-value {
+      font-size: 0.925rem;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    /* SYSTEM INFORMATION CARD */
+    .system-info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .sys-info-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .sys-info-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #64748b;
+    }
+
+    .sys-info-value {
+      font-size: 0.925rem;
+      font-weight: 700;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* QUICK ADMIN ACTIONS 2x2 */
+    .quick-actions-section {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.75rem 2rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+
+    .quick-actions-header {
+      margin-bottom: 1.25rem;
+    }
+
+    .quick-actions-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .quick-actions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .action-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.15rem 1.25rem;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+
+    .action-card:hover {
+      background: #ffffff;
+      border-color: #0284c7;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.08);
+      transform: translateY(-1px);
+    }
+
+    .action-card-left {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .action-icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      background: #e0f2fe;
+      color: #0284c7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .action-icon-box svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .action-card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 0.15rem;
+    }
+
+    .action-card-subtitle {
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+
+    .action-arrow {
+      color: #94a3b8;
+      transition: transform 0.15s ease;
+    }
+
+    .action-card:hover .action-arrow {
+      color: #0284c7;
+      transform: translateX(3px);
+    }
+
+    /* STATIC DEMO NOTICE BANNER */
+    .static-demo-notice-card {
+      background-color: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 12px;
+      padding: 1.5rem 2rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+    }
+
+    .demo-icon-wrap {
+      width: 36px;
+      height: 36px;
+      background: #0284c7;
+      color: #ffffff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .demo-icon-wrap svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .demo-notice-title {
+      font-size: 0.875rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #0369a1;
+      margin-bottom: 0.35rem;
+    }
+
+    .demo-notice-body {
+      font-size: 0.875rem;
+      color: #0c4a6e;
+      line-height: 1.55;
+    }
+
+    /* FOOTER */
+    .global-footer {
+      background-color: #0b192c;
+      color: #cbd5e1;
+      padding: 4rem 2rem 2rem;
+      margin-top: 4rem;
+      border-top: 1px solid #1e293b;
+    }
+
+    .footer-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 800;
+      font-size: 1.35rem;
+      color: #ffffff;
+    }
+
+    .footer-logo-badge {
+      background: #0284c7;
+      color: #ffffff;
+      font-size: 0.75rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+    }
+
+    .footer-tagline {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #38bdf8;
+    }
+
+    .footer-desc {
+      font-size: 0.85rem;
+      color: #94a3b8;
+      line-height: 1.6;
+      max-width: 340px;
+    }
+
+    .footer-col-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .footer-links a {
+      font-size: 0.85rem;
+      color: #94a3b8;
+      transition: color 0.15s ease;
+    }
+
+    .footer-links a:hover {
+      color: #38bdf8;
+    }
+
+    .footer-links a.active-footer-link {
+      color: #38bdf8;
+      font-weight: 700;
+    }
+
+    .footer-bottom {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding-top: 2rem;
+      border-top: 1px solid #1e293b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.775rem;
+      color: #64748b;
+    }
+
+    /* TOAST NOTIFICATION */
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .toast {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0.85rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      animation: slideIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      border-left: 4px solid #0284c7;
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateY(20px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 1200px) {
+      .footer-inner {
+        grid-template-columns: 2fr repeat(2, 1fr);
+        gap: 2rem;
+      }
+      .system-info-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 992px) {
+      .main-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .admin-sidebar {
+        display: none; /* Collapsible on mobile/tablet */
+      }
+      .admin-profile-card-grid {
+        grid-template-columns: 1fr;
+      }
+      .profile-avatar-display {
+        flex-direction: row;
+        gap: 1.5rem;
+        text-align: left;
+      }
+      .avatar-large {
+        margin-bottom: 0;
+      }
+      .footer-inner {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .top-navbar {
+        padding: 0 1rem;
+      }
+      .nav-links {
+        display: none;
+      }
+      .main-wrapper {
+        padding: 1rem;
+      }
+      .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1.25rem;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-group.col-span-2 {
+        grid-column: span 1;
+      }
+      .quick-actions-grid {
+        grid-template-columns: 1fr;
+      }
+      .system-info-grid {
+        grid-template-columns: 1fr;
+      }
+      .profile-meta-grid {
+        grid-template-columns: 1fr;
+      }
+      .profile-avatar-display {
+        flex-direction: column;
+        text-align: center;
+      }
+      .footer-inner {
+        grid-template-columns: 1fr;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+      }
+    }
+
+    /* CANONICAL DASHBOARD INTEGRATION */
+    .dashboard-layout { display: flex; width: 100%; max-width: 1400px; margin: 0 auto; padding: 24px 20px; gap: 28px; }
+    .admin-sidebar { width: 240px; flex-shrink: 0; background: transparent; border: none; padding: 0; box-shadow: none; }
+    @media (max-width: 1024px) {
+      .dashboard-layout { flex-direction: column; padding: 16px; }
+      .admin-sidebar { width: 100%; }
+    }
+    .card { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    .badge { display: inline-flex; align-items: center; padding: 3px 8px; font-size: 0.72rem; font-weight: 600; border-radius: 9999px; line-height: 1; }
+    .badge-cyan { background: #E0F2FE; color: #0284C7; }
+    .badge-amber { background: #FFFBEB; color: #B45309; }
+    .header-nav { background: #FFFFFF; border-bottom: 1px solid #E2E8F0; padding: 0 24px; height: 64px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 50; }
+    .brand-logo-canonical { display: flex; align-items: center; gap: 8px; font-size: 1.15rem; font-weight: 800; color: #0B192C; letter-spacing: -0.02em; text-decoration: none; }
+    .brand-pill { background: #E0F2FE; color: #0284C7; font-size: 0.72rem; font-weight: 700; padding: 2px 6px; border-radius: 6px; }
+    .nav-links-canonical { display: flex; gap: 28px; font-size: 0.9rem; font-weight: 500; color: #475569; }
+    .nav-links-canonical a:hover { color: #0284C7; }
+    .nav-user-actions { display: flex; align-items: center; gap: 16px; }
+    .profile-pill-canonical { display: flex; align-items: center; gap: 10px; padding: 4px 10px 4px 4px; border-radius: 9999px; border: 1px solid #E2E8F0; cursor: pointer; }
+    .profile-avatar-canonical { width: 32px; height: 32px; background: #0284C7; color: #FFFFFF; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; }
+    .sidebar-menu-canonical { list-style: none; display: flex; flex-direction: column; gap: 4px; padding: 0; margin: 0; }
+    .sidebar-item-canonical a { display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; border-radius: 6px; color: #475569; font-size: 0.88rem; font-weight: 500; transition: all 0.15s ease; text-decoration: none; }
+    .sidebar-item-canonical a:hover { background: #F1F5F9; color: #0B192C; }
+    .sidebar-item-canonical.active a { background: #E0F2FE; color: #0284C7; font-weight: 600; }
+    .sidebar-item-content { display: flex; align-items: center; gap: 10px; }
+    .icon { width: 18px; height: 18px; flex-shrink: 0; }
+  </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link rel="stylesheet" href="../assets/css/admin.css"/>
+</head>
+<body>
+<div class="app-container">
+<!-- BEGIN: MainHeader -->
+<header class="header-nav" data-purpose="top-navigation">
+  <div style="display: flex; align-items: center; gap: 32px;">
+    <a class="brand-logo" href="../index.html">
+      <svg fill="currentColor" style="width: 24px; height: 24px; color: #0284C7;" viewBox="0 0 24 24">
+        <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"></path>
+      </svg>
+      <span>HOUSEPREDICT</span>
+      <span class="brand-pill">2.0</span>
+    </a>
+    <nav class="nav-links" data-purpose="nav-menu">
+      <a href="../index.html">Home</a>
+      <a href="../pages/properties.html">Properties</a>
+      <a href="../pages/prediction.html">Price Prediction</a>
+      <a href="../index.html#how-it-works">How It Works</a>
+      <a href="../index.html#about">About</a>
+    </nav>
+  </div>
+  <div class="nav-user-actions">
+    <button aria-label="Notifications" style="position: relative; padding: 6px; color: #475569;">
+      <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+      </svg>
+      <span style="position: absolute; top: 4px; right: 5px; width: 8px; height: 8px; background: #0284C7; border-radius: 50%; border: 2px solid #FFF;"></span>
+    </button>
+    <div class="profile-pill" data-purpose="admin-profile-pill">
+      <div class="profile-avatar">M</div>
+      <div style="text-align: left;">
+        <div style="font-size: 0.85rem; font-weight: 700; line-height: 1.1; color: var(--navy-dark);">Manan</div>
+        <div style="font-size: 0.70rem; color: #0284C7; font-weight: 600;">Administrator</div>
+      </div>
+      <svg fill="none" stroke="currentColor" style="width: 14px; height: 14px; color: #94A3B8; margin-left: 2px;" viewBox="0 0 24 24">
+        <path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+      </svg>
+    </div>
+  </div>
+</header>
+<!-- END: MainHeader -->
+
+<!-- BEGIN: DashboardLayout -->
+<div class="dashboard-layout">
+  <!-- BEGIN: AdminSidebar -->
+  <aside class="admin-sidebar" data-purpose="admin-sidebar-nav">
+  <div class="card" style="padding: 16px;">
+    <div style="font-size: 0.7rem; font-weight: 700; color: #94A3B8; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px; padding-left: 8px;">ADMIN DASHBOARD</div>
+    <ul class="sidebar-menu">
+      <li class="sidebar-item">
+        <a href="../pages/admin-dashboard.html">
+          <span class="sidebar-item-content">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            Overview
+          </span>
+        </a>
+      </li>
+      <li class="sidebar-item">
+        <a href="../pages/admin-customers.html">
+          <span class="sidebar-item-content">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            Customers
+          </span>
+        <span class="badge badge-cyan">1,248</span>
+        </a>
+      </li>
+      <li class="sidebar-item">
+        <a href="../pages/admin-property-management.html">
+          <span class="sidebar-item-content">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            Properties
+          </span>
+        <span class="badge badge-cyan">326</span>
+        </a>
+      </li>
+      <li class="sidebar-item">
+        <a href="../pages/admin-categories.html">
+          <span class="sidebar-item-content">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            Categories
+          </span>
+        </a>
+      </li>
+      <li class="sidebar-item">
+        <a href="../pages/admin-locations.html">
+          <span class="sidebar-item-content">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            Locations
+          </span>
+        </a>
+      </li>
+      <li class="sidebar-item">
+        <a href="../pages/admin-predictions.html">
+          <span class="sidebar-item-content">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            Predictions
+          </span>
+        <span class="badge badge-cyan">2,841</span>
+        </a>
+      </li>
+      <li class="sidebar-item">
+        <a href="../pages/admin-payments.html">
+          <span class="sidebar-item-content">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            Payments
+          </span>
+        <span class="badge badge-cyan">86</span>
+        </a>
+      </li>
+      <li class="sidebar-item">
+        <a href="../pages/admin-ml-model.html">
+          <span class="sidebar-item-content">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            ML Model
+          </span>
+        <span class="badge badge-amber">Demo</span>
+        </a>
+      </li>
+      <li class="sidebar-item">
+        <a href="../pages/admin-reports.html">
+          <span class="sidebar-item-content">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            Reports
+          </span>
+        </a>
+      </li>
+      <li class="sidebar-item active">
+        <a href="../pages/admin-settings.html">
+          <span class="sidebar-item-content">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            System Settings
+          </span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</aside>
+  <!-- END: AdminSidebar -->
+
+  <!-- DASHBOARD MAIN BODY -->
+  <main class="dashboard-content" style="flex: 1; min-width: 0;">
+<!-- 4. PAGE HEADER -->
+<div class="page-header">
+<div>
+<div class="eyebrow">System Configuration</div>
+<h1 class="page-title">System Settings</h1>
+<p class="page-subtitle">Manage illustrative platform preferences, notification settings, security preferences, and administrator interface configuration from one place.</p>
+<div class="header-chips">
+<div class="status-chip">
+<span class="pulse-dot"></span>
+<span>Manan · Administrator · Ahmedabad</span>
+</div>
+<div class="status-chip demo-config">
+<svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="14"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="16" y2="12"></line><line x1="12" x2="12.01" y1="8" y2="8"></line></svg>
+<span>Demo Configuration</span>
+</div>
+</div>
+</div>
+<div class="header-actions">
+<button class="btn btn-secondary" onclick="showToast('Configuration template exported as JSON demo.')">
+<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
+<span>Export Config</span>
+</button>
+<button class="btn btn-primary" data-route="admin-settings.html" onclick="showToast('System preferences saved (Illustrative UI demo).')">
+<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+<span>Save All Settings</span>
+</button>
+</div>
+</div>
+<!-- 5. SETTINGS NAVIGATION TABS -->
+<div class="settings-nav-card">
+<nav class="settings-tabs" role="tablist">
+<button class="tab-btn active" onclick="switchTab('general', this)" role="tab">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><rect height="7" width="7" x="3" y="3"></rect><rect height="7" width="7" x="14" y="3"></rect><rect height="7" width="7" x="14" y="14"></rect><rect height="7" width="7" x="3" y="14"></rect></svg>
+<span>General</span>
+</button>
+<button class="tab-btn" onclick="switchTab('notifications', this)" role="tab">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+<span>Notifications</span>
+</button>
+<button class="tab-btn" onclick="switchTab('security', this)" role="tab">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" ry="2" width="18" x="3" y="11"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+<span>Security</span>
+</button>
+<button class="tab-btn" onclick="switchTab('preferences', this)" role="tab">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+<span>Platform Preferences</span>
+</button>
+<button class="tab-btn" onclick="switchTab('profile', this)" role="tab">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+<span>Admin Profile</span>
+</button>
+</nav>
+</div>
+<!-- SETTINGS SECTIONS WRAPPER -->
+<div class="settings-panel-content">
+<!-- 6. GENERAL SETTINGS PANE -->
+<div class="tab-pane active" id="pane-general">
+<div class="settings-card">
+<div class="card-header-area">
+<div>
+<h2 class="card-title">General Settings</h2>
+<p class="card-desc">Configure core platform identity, regional defaults, currency representations, and localization attributes.</p>
+</div>
+<span class="badge-pill badge-info">Active System Scope</span>
+</div>
+<form onsubmit="event.preventDefault(); showToast('General Settings updated successfully (Demo).');">
+<div class="form-grid">
+<div class="form-group">
+<label class="form-label" for="platformName">Platform Name</label>
+<input class="form-input" id="platformName" required="" type="text" value="HOUSEPREDICT 2.0"/>
+<span class="form-hint">Display name applied across platform headers and system communications.</span>
+</div>
+<div class="form-group">
+<label class="form-label" for="defaultLocation">Default Location</label>
+<input class="form-input" id="defaultLocation" required="" type="text" value="Ahmedabad, Gujarat"/>
+<span class="form-hint">Primary geographic hub for model predictions and featured listings.</span>
+</div>
+<div class="form-group col-span-2">
+<label class="form-label" for="platformDesc">Platform Description</label>
+<textarea class="form-textarea" id="platformDesc" rows="2">AI-assisted real-estate property discovery and price intelligence platform.</textarea>
+<span class="form-hint">Public meta description and administrative platform overview statement.</span>
+</div>
+<div class="form-group">
+<label class="form-label" for="currencySelect">Currency</label>
+<select class="form-select" id="currencySelect">
+<option selected="">Indian Rupee (₹)</option>
+<option>US Dollar ($)</option>
+<option>Euro (€)</option>
+</select>
+<span class="form-hint">Standardized currency formatting for listed valuations and price variances.</span>
+</div>
+<div class="form-group">
+<label class="form-label" for="dateFormatSelect">Date Format</label>
+<select class="form-select" id="dateFormatSelect">
+<option selected="">DD MMM YYYY (e.g. 18 Sep 2026)</option>
+<option>YYYY-MM-DD</option>
+<option>MM/DD/YYYY</option>
+</select>
+<span class="form-hint">Format for transaction receipts, audits, and prediction records.</span>
+</div>
+<div class="form-group col-span-2">
+<label class="form-label" for="timezoneSelect">Timezone</label>
+<select class="form-select" id="timezoneSelect">
+<option selected="">Asia/Kolkata (IST · UTC+05:30)</option>
+<option>Asia/Dubai (GST · UTC+04:00)</option>
+<option>UTC (Coordinated Universal Time)</option>
+</select>
+<span class="form-hint">Server timestamp alignment for audit trails and customer activity.</span>
+</div>
+</div>
+<div class="form-actions">
+<button class="btn btn-primary" type="submit">Save Changes</button>
+<button class="btn btn-secondary" onclick="showToast('Form inputs reset to saved defaults.')" type="button">Reset</button>
+</div>
+</form>
+</div>
+</div>
+<!-- 7. NOTIFICATION SETTINGS PANE -->
+<div class="tab-pane" id="pane-notifications">
+<div class="settings-card">
+<div class="card-header-area">
+<div>
+<h2 class="card-title">Notification Preferences</h2>
+<p class="card-desc">Control automated administrator alerts for new inventory, customer engagements, transactions, and system health.</p>
+</div>
+<span class="badge-pill badge-neutral">6 Alert Channels</span>
+</div>
+<div class="toggle-list">
+<div class="toggle-row">
+<div class="toggle-info">
+<div class="toggle-title">New Property Listing</div>
+<div class="toggle-desc">Receive notifications when a new property listing is added.</div>
+</div>
+<label aria-label="New Property Listing notification toggle" class="switch">
+<input checked="" onchange="showToast('Listing notifications updated.')" type="checkbox"/>
+<span class="slider"></span>
+</label>
+</div>
+<div class="toggle-row">
+<div class="toggle-info">
+<div class="toggle-title">Property Enquiry</div>
+<div class="toggle-desc">Notify administrators about new property enquiries.</div>
+</div>
+<label aria-label="Property Enquiry notification toggle" class="switch">
+<input checked="" onchange="showToast('Enquiry alerts updated.')" type="checkbox"/>
+<span class="slider"></span>
+</label>
+</div>
+<div class="toggle-row">
+<div class="toggle-info">
+<div class="toggle-title">Prediction Activity</div>
+<div class="toggle-desc">Receive notifications about new price prediction requests.</div>
+</div>
+<label aria-label="Prediction Activity notification toggle" class="switch">
+<input checked="" onchange="showToast('Prediction alert stream updated.')" type="checkbox"/>
+<span class="slider"></span>
+</label>
+</div>
+<div class="toggle-row">
+<div class="toggle-info">
+<div class="toggle-title">Payment Activity</div>
+<div class="toggle-desc">Receive notifications about payment status changes.</div>
+</div>
+<label aria-label="Payment Activity notification toggle" class="switch">
+<input checked="" onchange="showToast('Financial notification triggers updated.')" type="checkbox"/>
+<span class="slider"></span>
+</label>
+</div>
+<div class="toggle-row">
+<div class="toggle-info">
+<div class="toggle-title">Customer Registration</div>
+<div class="toggle-desc">Notify administrators about new customer registrations.</div>
+</div>
+<label aria-label="Customer Registration notification toggle" class="switch">
+<input onchange="showToast('Registration alerts toggled.')" type="checkbox"/>
+<span class="slider"></span>
+</label>
+</div>
+<div class="toggle-row">
+<div class="toggle-info">
+<div class="toggle-title">System Alerts</div>
+<div class="toggle-desc">Receive important system-level alerts.</div>
+</div>
+<label aria-label="System Alerts notification toggle" class="switch">
+<input checked="" onchange="showToast('System criticality alerts updated.')" type="checkbox"/>
+<span class="slider"></span>
+</label>
+</div>
+</div>
+<div class="form-actions">
+<button class="btn btn-primary" onclick="showToast('Notification channels confirmed (Demo).')" type="button">Save Notification Preferences</button>
+<button class="btn btn-secondary" onclick="showToast('Test notification dispatched.')" type="button">Send Test Alert</button>
+</div>
+</div>
+</div>
+<!-- 8. SECURITY SETTINGS PANE -->
+<div class="tab-pane" id="pane-security">
+<div class="settings-card">
+<div class="card-header-area">
+<div>
+<h2 class="card-title">Security &amp; Access</h2>
+<p class="card-desc">Review administrator session policies, credential requirements, authentication mechanisms, and access verification controls.</p>
+</div>
+<span class="badge-pill badge-warning">Backend Integration Planned</span>
+</div>
+<div style="overflow-x: auto;">
+<table class="security-table">
+<thead>
+<tr>
+<th>Security Control Parameter</th>
+<th>Operational Policy / Threshold</th>
+<th>Implementation State</th>
+<th>Status Indicator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Administrator Login Protection</strong></td>
+<td>Brute-force throttle after 5 consecutive failed attempts</td>
+<td>Standard Sandbox Protection</td>
+<td><span class="badge-pill badge-enabled">Enabled</span></td>
+</tr>
+<tr>
+<td><strong>Session Timeout</strong></td>
+<td>Automatic session expiration upon inactivity</td>
+<td>30 minutes</td>
+<td><span class="badge-pill badge-enabled">30 minutes</span></td>
+</tr>
+<tr>
+<td><strong>Password Policy</strong></td>
+<td>Alphanumeric + special symbol requirement (min 10 chars)</td>
+<td>Strict Cryptographic Verification</td>
+<td><span class="badge-pill badge-enabled">Strong</span></td>
+</tr>
+<tr>
+<td><strong>Two-Factor Authentication (2FA)</strong></td>
+<td>Time-based one-time password (TOTP / SMS Gateway)</td>
+<td>Planned Integration Phase</td>
+<td><span class="badge-pill badge-neutral">Not Connected</span></td>
+</tr>
+<tr>
+<td><strong>Login Activity Monitoring</strong></td>
+<td>IP audit tracking, browser fingerprint, and geo-locality logs</td>
+<td>Administrative Audit Logging</td>
+<td><span class="badge-pill badge-enabled">Enabled</span></td>
+</tr>
+<tr>
+<td><strong>Account Recovery</strong></td>
+<td>Encrypted secondary email fallback dispatch</td>
+<td>Pre-set fallback administrative channel</td>
+<td><span class="badge-pill badge-enabled">Configured</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="info-callout">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="16" y2="12"></line><line x1="12" x2="12.01" y1="8" y2="8"></line></svg>
+<p><strong>Frontend Prototype Notice:</strong> Security controls shown here are illustrative frontend settings and will be connected to the backend authentication system during the integration phase.</p>
+</div>
+<div class="form-actions">
+<button class="btn btn-primary" onclick="showToast('Security policy confirmed (UI simulation).')" type="button">Update Security Policy</button>
+<button class="btn btn-secondary" onclick="showToast('Active demo session refreshed.')" type="button">Refresh Session Tokens</button>
+</div>
+</div>
+</div>
+<!-- 9. PLATFORM PREFERENCES PANE -->
+<div class="tab-pane" id="pane-preferences">
+<div class="settings-card">
+<div class="card-header-area">
+<div>
+<h2 class="card-title">Platform Preferences</h2>
+<p class="card-desc">Configure property listing visibility, default categorization, prediction parameter displays, and inventory browsing metrics.</p>
+</div>
+<span class="badge-pill badge-info">Frontend Defaults</span>
+</div>
+<form onsubmit="event.preventDefault(); showToast('Platform preferences updated successfully (Demo).');">
+<div class="form-grid">
+<div class="form-group">
+<label class="form-label" for="listingVisibility">Property Listing Visibility</label>
+<select class="form-select" id="listingVisibility">
+<option selected="">Public</option>
+<option>Registered Buyers Only</option>
+<option>Private / Admin Review</option>
+</select>
+<span class="form-hint">Controls public discoverability across homepage and search catalogues.</span>
+</div>
+<div class="form-group">
+<label class="form-label" for="defaultStatus">Default Property Status</label>
+<select class="form-select" id="defaultStatus">
+<option selected="">Available</option>
+<option>Active</option>
+<option>Under Review</option>
+</select>
+<span class="form-hint">Initial state applied when sellers submit a new property listing.</span>
+</div>
+<div class="form-group">
+<label class="form-label" for="predictionDisplay">Prediction Display</label>
+<select class="form-select" id="predictionDisplay">
+<option selected="">AI Estimated Value + Confidence</option>
+<option>Estimated Value Only</option>
+<option>Valuation Range + Confidence Score</option>
+</select>
+<span class="form-hint">Information matrix surfaced to buyers and sellers on property detail views.</span>
+</div>
+<div class="form-group">
+<label class="form-label" for="defaultPropType">Default Property Type</label>
+<select class="form-select" id="defaultPropType">
+<option selected="">Apartment</option>
+<option>Villa</option>
+<option>Premium Home</option>
+<option>Independent House</option>
+</select>
+<span class="form-hint">Preselected category on listing filters and prediction forms.</span>
+</div>
+<div class="form-group">
+<label class="form-label" for="resultsPerPage">Search Results Per Page</label>
+<select class="form-select" id="resultsPerPage">
+<option selected="">8 Properties</option>
+<option>12 Properties</option>
+<option>16 Properties</option>
+</select>
+<span class="form-hint">Standard pagination size across Properties Listing and Shortlist catalogues.</span>
+</div>
+<div class="form-group">
+<label class="form-label" for="demoModeSelect">Enable Demo Mode</label>
+<select class="form-select" id="demoModeSelect">
+<option selected="">Enabled</option>
+<option>Disabled (Production Standby)</option>
+</select>
+<span class="form-hint">Ensures static prototype disclaimer badges remain active across all platform screens.</span>
+</div>
+</div>
+<div class="form-actions">
+<button class="btn btn-primary" type="submit">Save Preferences</button>
+<button class="btn btn-secondary" onclick="showToast('Platform preferences restored to defaults.')" type="button">Reset to Defaults</button>
+</div>
+</form>
+</div>
+</div>
+<!-- 10. ADMIN PROFILE PANE -->
+<div class="tab-pane" id="pane-profile">
+<div class="settings-card">
+<div class="card-header-area">
+<div>
+<h2 class="card-title">Administrator Profile</h2>
+<p class="card-desc">Overview of the primary platform administrator credentials, identity attributes, jurisdiction, and access authorization.</p>
+</div>
+<span class="badge-pill badge-enabled">Active Session</span>
+</div>
+<div class="admin-profile-card-grid">
+<div class="profile-avatar-display">
+<div class="avatar-large">M</div>
+<div class="profile-name-title">Manan</div>
+<div class="profile-role-sub">Administrator</div>
+<span class="badge-pill badge-enabled" style="margin-top: 0.25rem;">Active Account</span>
+</div>
+<div class="profile-meta-grid">
+<div class="meta-item">
+<span class="meta-label">Full Name</span>
+<span class="meta-value">Manan</span>
+</div>
+<div class="meta-item">
+<span class="meta-label">Administrative Role</span>
+<span class="meta-value">Administrator</span>
+</div>
+<div class="meta-item">
+<span class="meta-label">Jurisdiction / Location</span>
+<span class="meta-value">Ahmedabad, Gujarat</span>
+</div>
+<div class="meta-item">
+<span class="meta-label">Registered Admin Email</span>
+<span class="meta-value">admin@housepredict.demo</span>
+</div>
+<div class="meta-item">
+<span class="meta-label">Account Status</span>
+<span class="meta-value" style="color: #166534; display: flex; align-items: center; gap: 0.35rem;">
+<span class="pulse-dot"></span> Active
+                    </span>
+</div>
+<div class="meta-item">
+<span class="meta-label">Last Login Audit</span>
+<span class="meta-value">18 Sep 2026 · 09:42 AM</span>
+</div>
+</div>
+</div>
+<div class="form-actions">
+<button class="btn btn-primary" onclick="showToast('Edit profile modal (UI demonstration only).')" type="button">
+<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+<span>Edit Profile</span>
+</button>
+<button class="btn btn-secondary" onclick="showToast('Password change dialogue (Planned backend integration).')" type="button">Change Password</button>
+</div>
+</div>
+</div>
+</div>
+<!-- 11. SYSTEM INFORMATION COMPACT CARD -->
+<div class="settings-card" style="padding: 1.75rem 2rem;">
+<div class="card-header-area" style="margin-bottom: 1.25rem;">
+<div>
+<h2 class="card-title" style="font-size: 1.15rem;">System Information</h2>
+<p class="card-desc">Architecture and technology stack blueprint outlining the current frontend demonstration phase and planned service integrations.</p>
+</div>
+<span class="badge-pill badge-info">Architecture Overview</span>
+</div>
+<div class="system-info-grid">
+<div class="sys-info-box">
+<span class="sys-info-label">Platform Version</span>
+<span class="sys-info-value">HOUSEPREDICT 2.0</span>
+</div>
+<div class="sys-info-box">
+<span class="sys-info-label">Frontend</span>
+<span class="sys-info-value">HTML5 · CSS3 · Vanilla JS</span>
+</div>
+<div class="sys-info-box">
+<span class="sys-info-label">ML Integration</span>
+<span class="sys-info-value" style="color: #0284c7;">Python Backend — Planned</span>
+</div>
+<div class="sys-info-box">
+<span class="sys-info-label">Database</span>
+<span class="sys-info-value" style="color: #0284c7;">MySQL — Planned</span>
+</div>
+<div class="sys-info-box">
+<span class="sys-info-label">Authentication</span>
+<span class="sys-info-value" style="color: #0284c7;">Username / Password — Planned</span>
+</div>
+<div class="sys-info-box">
+<span class="sys-info-label">Payment Gateway</span>
+<span class="sys-info-value" style="color: #0284c7;">Integration — Planned</span>
+</div>
+<div class="sys-info-box">
+<span class="sys-info-label">Environment</span>
+<span class="sys-info-value">Frontend Demo</span>
+</div>
+<div class="sys-info-box" style="grid-column: span 2;">
+<span class="sys-info-label">Operational Status</span>
+<span class="sys-info-value">
+<span class="badge-pill badge-neutral" style="font-size: 0.8rem; padding: 0.2rem 0.6rem;">Demo / Not Connected</span>
+<span style="font-size: 0.8rem; font-weight: 400; color: #64748b;">(Static frontend demonstration for academic evaluation)</span>
+</span>
+</div>
+</div>
+</div>
+<!-- 12. QUICK ADMIN ACTIONS (2x2 Grid) -->
+<div class="quick-actions-section">
+<div class="quick-actions-header">
+<h2 class="quick-actions-title">Quick Admin Actions</h2>
+</div>
+<div class="quick-actions-grid">
+<div class="action-card" onclick="showToast('Navigating to Customer Management (1,248 accounts)...')">
+<div class="action-card-left">
+<div class="action-icon-box">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+</div>
+<div>
+<div class="action-card-title">Manage Customers</div>
+<div class="action-card-subtitle">1,248 accounts registered</div>
+</div>
+</div>
+<svg class="action-arrow" fill="none" height="20" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg>
+</div>
+<div class="action-card" onclick="showToast('Navigating to Property Management (326 listings)...')">
+<div class="action-card-left">
+<div class="action-icon-box">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+</div>
+<div>
+<div class="action-card-title">Manage Properties</div>
+<div class="action-card-subtitle">326 listings verified</div>
+</div>
+</div>
+<svg class="action-arrow" fill="none" height="20" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg>
+</div>
+<div class="action-card" onclick="showToast('Navigating to Prediction Management (2,841 valuations)...')">
+<div class="action-card-left">
+<div class="action-icon-box">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+</div>
+<div>
+<div class="action-card-title">View Predictions</div>
+<div class="action-card-subtitle">2,841 valuations logged</div>
+</div>
+</div>
+<svg class="action-arrow" fill="none" height="20" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg>
+</div>
+<div class="action-card" onclick="showToast('Navigating to Reports Management (24 views)...')">
+<div class="action-card-left">
+<div class="action-icon-box">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+</div>
+<div>
+<div class="action-card-title">View Reports</div>
+<div class="action-card-subtitle">24 report views available</div>
+</div>
+</div>
+<svg class="action-arrow" fill="none" height="20" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg>
+</div>
+</div>
+</div>
+
+<!-- Bottom Page Logout -->
+<div style="display: flex; justify-content: flex-end; margin: 1.5rem 0;">
+  <button type="button" class="btn btn-secondary" onclick="window.HP_AUTH_LOGOUT()" style="color: #DC2626; border-color: #FECACA; background: #FEF2F2; font-weight: 600; padding: 0.65rem 1.4rem; display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer; border-radius: 6px;">
+    <svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="16"><path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+    <span>Log Out</span>
+  </button>
+</div>
+
+<!-- 13. STATIC DEMO NOTICE -->
+<div class="static-demo-notice-card">
+<div class="demo-icon-wrap">
+<svg fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="16" y2="12"></line><line x1="12" x2="12.01" y1="8" y2="8"></line></svg>
+</div>
+<div>
+<div class="demo-notice-title">STATIC DEMO NOTICE</div>
+<p class="demo-notice-body">All configuration values, account information, system preferences, security statuses, notification settings, and platform information displayed on this page are illustrative frontend demo data. Real configuration persistence, authentication, database settings, notification services, security controls, and backend integrations will be implemented during the backend integration phase.</p>
+</div>
+</div>
+</main>
+</div>
+<!-- END: DashboardLayout -->
+
+<!-- BEGIN: MainFooter -->
+<footer class="app-footer" data-purpose="platform-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="brand-logo" style="color: #FFFFFF; margin-bottom: 12px;">
+        <svg fill="currentColor" style="width: 22px; height: 22px; color: #0284C7;" viewBox="0 0 24 24">
+          <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"></path>
+        </svg>
+        <span>HOUSEPREDICT</span>
+      </div>
+      <div style="font-size: 0.72rem; font-weight: 800; color: #0284C7; letter-spacing: 0.06em; margin-bottom: 10px;">
+        DISCOVER. UNDERSTAND. DECIDE.
+      </div>
+      <p style="font-size: 0.8rem; line-height: 1.5; color: #94A3B8; margin-bottom: 16px;">
+        AI-powered real estate insights for smarter property decisions. Delivering transparency to home buyers, sellers, and property owners.
+      </p>
+      <div style="font-size: 0.8rem; display: flex; flex-direction: column; gap: 6px; color: #94A3B8;">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <svg class="icon" fill="none" stroke="currentColor" style="width: 14px; height: 14px;" viewBox="0 0 24 24">
+            <path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+          </svg>
+          Ahmedabad, Gujarat, India
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <svg class="icon" fill="none" stroke="currentColor" style="width: 14px; height: 14px;" viewBox="0 0 24 24">
+            <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+          </svg>
+          hello@housepredict.co
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <svg class="icon" fill="none" stroke="currentColor" style="width: 14px; height: 14px;" viewBox="0 0 24 24">
+            <path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+          </svg>
+          +91 79 4000 0000
+        </div>
+      </div>
+    </div>
+    <div>
+      <div style="color: #FFFFFF; font-weight: 700; font-size: 0.88rem; margin-bottom: 14px;">PLATFORM</div>
+      <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px;">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../pages/properties.html">Properties</a></li>
+        <li><a href="../pages/prediction.html">Price Prediction</a></li>
+        <li><a href="../index.html#how-it-works">How It Works</a></li>
+        <li><a href="../index.html#about">About Us</a></li>
+      </ul>
+    </div>
+    <div>
+      <div style="color: #FFFFFF; font-weight: 700; font-size: 0.88rem; margin-bottom: 14px;">FOR BUYERS</div>
+      <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px;">
+        <li><a href="../pages/properties.html">Browse Properties</a></li>
+        <li><a href="../pages/compare.html">Compare Properties</a></li>
+        <li><a href="../pages/shortlist.html">Shortlisted Properties</a></li>
+        <li><a href="../pages/prediction-history.html">Prediction History</a></li>
+      </ul>
+    </div>
+    <div>
+      <div style="color: #FFFFFF; font-weight: 700; font-size: 0.88rem; margin-bottom: 14px;">FOR SELLERS</div>
+      <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px;">
+        <li><a href="../pages/add-property.html">List Your Property</a></li>
+        <li><a href="../pages/seller-properties.html">Manage Properties</a></li>
+        <li><a href="../pages/seller-enquiries.html">Property Enquiries</a></li>
+        <li><a href="../pages/prediction.html">Price Prediction</a></li>
+      </ul>
+    </div>
+    <div>
+      <div style="color: #FFFFFF; font-weight: 700; font-size: 0.88rem; margin-bottom: 14px;">ADMIN PORTAL</div>
+      <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px;">
+        <li><a href="../pages/admin-dashboard.html">Overview</a></li>
+        <li><a href="../pages/admin-customers.html">Customers</a></li>
+        <li><a href="../pages/admin-property-management.html">Properties</a></li>
+        <li><a href="../pages/admin-settings.html">System Settings</a></li>
+      </ul>
+    </div>
+  </div>
+  <div style="border-top: 1px solid #1E293B; padding: 18px 24px; font-size: 0.76rem; color: #64748B;">
+    <div style="max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+      <div>© 2026 HOUSEPREDICT. All rights reserved.</div>
+      <div>AI-powered real estate platform</div>
+    </div>
+  </div>
+</footer>
+<!-- END: MainFooter -->
+</div>
+<!-- Toast Notification Container -->
+<div class="toast-container" id="toastContainer"></div>
+<!-- Vanilla JavaScript for UI-Only Interactions -->
+<script>
+    // Tab Switching Logic
+    function switchTab(tabKey, btnElement) {
+      // Deactivate all tab buttons
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      tabButtons.forEach(btn => btn.classList.remove('active'));
+
+      // Deactivate all tab panes
+      const tabPanes = document.querySelectorAll('.tab-pane');
+      tabPanes.forEach(pane => pane.classList.remove('active'));
+
+      // Activate clicked button and target pane
+      if (btnElement) {
+        btnElement.classList.add('active');
+      }
+      const targetPane = document.getElementById('pane-' + tabKey);
+      if (targetPane) {
+        targetPane.classList.add('active');
+      }
+    }
+
+    // UI Toast Notification Simulation
+    function showToast(message) {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.innerHTML = `
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+        <span>${message}</span>
+      `;
+
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(10px)';
+        toast.style.transition = 'all 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+  </script>
+<script src="../assets/js/api.js"></script>
+  <script defer="True" src="../app.js"></script></body></html>
